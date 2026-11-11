@@ -1,23 +1,23 @@
 import { menus, menuBySlug, type MenuSlug } from "./menus";
 
-const weekdayToIndex: Record<string, number> = {
-  Mon: 0,
-  Tue: 1,
-  Wed: 2,
-  Thu: 3,
-  Fri: 4,
-  Sat: 5,
-  Sun: 6,
+const weekdayToDay: Record<string, string> = {
+  Mon: "월",
+  Tue: "화",
+  Wed: "수",
+  Thu: "목",
+  Fri: "금",
+  Sat: "토",
+  Sun: "일",
 };
 
-/** 서울 요일 기준. 월 Lino → 일 Orchidea. 빌드할 때마다 그 날의 꽃이 정해져요. */
+/** 서울 요일. 요일은 꽃에 붙어 있어요. 월 Lino, 화 Girasole, 수 Cosmea, 목 Giaggiolo, 금 Rosa, 토 Tulipano, 일 Orchidea. */
 export function flowerSlugForDate(date = new Date()): MenuSlug {
   const weekday = new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Seoul",
     weekday: "short",
   }).format(date);
-  const index = weekdayToIndex[weekday] ?? 0;
-  return menus[index]?.slug ?? "lino";
+  const day = weekdayToDay[weekday] ?? "월";
+  return menus.find((menu) => menu.day === day)?.slug ?? "lino";
 }
 
 export function flowerForDate(date = new Date()) {

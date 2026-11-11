@@ -440,6 +440,23 @@ img.art {
   margin-top: 1rem;
 }
 
+.subcategory-block {
+  margin-top: 1.5rem;
+}
+
+.subcategory-block h3 {
+  margin: 0;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.subcategory-block .empty {
+  margin-top: 0.55rem;
+}
+
 .empty {
   margin: 0.8rem 0 0;
   color: var(--ink-soft);
@@ -477,6 +494,14 @@ img.art {
 .reason {
   margin: 0.4rem 0 0;
   max-width: 40rem;
+}
+
+.topic-label {
+  margin: 0.9rem 0 0;
+}
+
+.topic-label + .topic-list {
+  margin-top: 0.35rem;
 }
 
 .topic-list {
