@@ -248,22 +248,6 @@ input {
   }
 }
 
-.dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--sage);
-  flex: none;
-}
-
-.dot[data-flower="lino"] { background: #6f9fd8; }
-.dot[data-flower="girasole"] { background: #f2b807; }
-.dot[data-flower="cosmea"] { background: #f48fb1; }
-.dot[data-flower="giaggiolo"] { background: #5c4bb0; }
-.dot[data-flower="rosa"] { background: #c62f3b; }
-.dot[data-flower="tulipano"] { background: #f37a2a; }
-.dot[data-flower="orchidea"] { background: #a23b9a; }
-
 main {
   padding-bottom: 3rem;
 }

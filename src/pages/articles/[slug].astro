@@ -59,10 +59,7 @@ const jsonLd = article.data.draft
         )
       }
       <p class="article-kicker">
-        <a href={`/${menu.slug}`}>
-          <span class="dot" data-flower={menu.slug} aria-hidden="true"></span>
-          {menu.name}
-        </a>
+        <a href={`/${menu.slug}`}>{menu.name}</a>
         <span aria-hidden="true">·</span>
         <span>{menu.topic}</span>
         {
