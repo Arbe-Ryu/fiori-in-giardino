@@ -1,34 +1,39 @@
-import { defineMdastPlugin } from "satteri";
-
 /** Turn [12] markers into links to the numbered source list. */
-export const citationLinks = defineMdastPlugin({
-  name: "fiori-citations",
-  text(node, context) {
-    if (!/\[\d+\]/.test(node.value)) return;
-    const parent = context.parent(node);
-    if (parent?.type === "link") return;
+export function remarkCitations() {
+  return (tree) => {
+    walk(tree);
+  };
+}
 
-    const parts = node.value.split(/(\[\d+\])/).flatMap((part) => {
-      if (!part) return [];
-      const match = part.match(/^\[(\d+)\]$/);
-      if (!match) return [{ type: "text", value: part }];
-      const number = match[1];
-      return [
-        {
-          type: "link",
-          url: `#source-${number}`,
-          title: null,
-          children: [{ type: "text", value: number }],
-          data: {
-            hProperties: {
-              class: "cite",
-              "aria-label": `출처 ${number}`,
+function walk(node) {
+  if (!node || typeof node !== "object" || !Array.isArray(node.children)) return;
+  for (let index = 0; index < node.children.length; index += 1) {
+    const child = node.children[index];
+    if (child?.type === "text" && node.type !== "link" && /\[\d+\]/.test(child.value)) {
+      const next = child.value.split(/(\[\d+\])/).flatMap((part) => {
+        if (!part) return [];
+        const match = part.match(/^\[(\d+)\]$/);
+        if (!match) return [{ type: "text", value: part }];
+        const number = match[1];
+        return [
+          {
+            type: "link",
+            url: `#source-${number}`,
+            title: null,
+            data: {
+              hProperties: {
+                class: "cite",
+                "aria-label": `출처 ${number}`,
+              },
             },
+            children: [{ type: "text", value: number }],
           },
-        },
-      ];
-    });
-
-    context.replaceNode(node, parts);
-  },
-});
+        ];
+      });
+      node.children.splice(index, 1, ...next);
+      index += next.length - 1;
+      continue;
+    }
+    walk(child);
+  }
+}

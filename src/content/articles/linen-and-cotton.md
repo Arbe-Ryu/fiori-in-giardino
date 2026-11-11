@@ -5,8 +5,6 @@ date: 2026-11-11
 summary: "둘 다 셀룰로스지만 리넨은 아마 줄기에서, 면은 목화씨에서 온다. 섬유 길이, 수분, 열, 강도, 구김, 염색, 관리, 환경 발자국을 연구 자료와 업계 자료로 나란히 비교한다."
 author: "편집부"
 authorRole: "소재 에디터"
-hero: ../../assets/illustrations/lino.png
-heroAlt: "흰 종이 위, 가는 줄기 끝에 핀 하늘색 아마꽃 수채화"
 heroCaption: "가는 줄기 끝에 핀 하늘색 아마꽃."
 blogUrl: ""
 topics:

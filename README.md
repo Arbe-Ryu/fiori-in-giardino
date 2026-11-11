@@ -95,9 +95,9 @@ date: 2026-11-12    # YYYY-MM-DD
 summary: "목록과 공유에 쓰일 두세 문장"
 author: "편집부"
 authorRole: "소재 에디터"   # 없어도 돼요
-hero: "/images/example.webp" # public 경로 또는 https 주소. 없으면 꽃 자리표시
-heroAlt: "그림 설명"         # hero가 있으면 필요해요
-heroCaption: "그림 출처를 포함한 캡션"
+hero: ../../assets/articles/linen-and-cotton/hero.png # 이 기사만의 그림. 없으면 그 꽃의 수채화가 대신 나와요
+heroAlt: "그림 설명"         # hero가 있으면 꼭 적어요
+heroCaption: "그림 캡션"
 blogUrl: "https://example.wordpress.com/post" # 있을 때만 블로그 카드가 보여요
 topics:
   - 섬유
@@ -112,6 +112,14 @@ draft: false
 ```
 
 본문은 제목(h1)을 다시 쓰지 않아요. 페이지가 프런트매터의 `title`을 제목으로 그려요. 소제목은 `##`부터 시작해요.
+
+기사의 그림은 `src/assets/articles/<slug>/`에 둬요. 대표 이미지는 `hero.png`(또는 WebP)이고, 프런트매터 `hero`는 그 파일의 상대 경로예요. `heroAlt`는 필수예요. 본문 가운데 넣는 그림도 같은 폴더에 두고 마크다운으로 적어요.
+
+```md
+![직물 조직을 확대한 수채화](../../assets/articles/linen-and-cotton/weave.png)
+```
+
+`alt`에 해당하는 대괄호 안은 비우지 않아요. 빌드가 AVIF와 WebP로 줄여요. 숫자 범위는 `1~4cm`처럼 물결 하나면 돼요. `~~이렇게~~` 두 개만 취소선이 됩니다.
 
 확인하지 않은 수치, 연도, 인명은 적지 않아요. 출처가 없는 발행 글은 만들지 않는 쪽이 이 매거진의 원칙이에요.
 
@@ -142,7 +150,7 @@ draft: false
 - `/rss.xml` RSS
 - `/sitemap-index.xml` 사이트맵
 
-첫 글 `src/content/articles/linen-and-cotton.md`는 Lino의 자리표시 초고예요. 리넨과 면을 비교할 자리만 잡아 두었고, 사실과 인용은 넣지 않았어요.
+첫 글 `src/content/articles/linen-and-cotton.md`는 Lino의 리넨과 면 비교예요.
 
 ## 서체와 그림
 
@@ -150,6 +158,6 @@ draft: false
 - 한글은 [Pretendard](https://github.com/orioncactus/pretendard) Regular 한 벌이에요 (SIL Open Font License 1.1, 저작권 길형진, Reserved Font Name Pretendard). 제목의 더 무거운 단계는 이 글꼴로 그려요.
 - 파일은 `public/fonts/`에 직접 두었어요. 라이선스 전문은 `public/fonts/OFL-BodoniModa.txt`, `public/fonts/OFL-Pretendard.txt`예요.
 
-꽃 그림은 이 저장소에서 만든 SVG 자리표시예요. 저작권이 있는 그림은 쓰지 않아요. 나중에 수채화를 넣을 때는 `public/`에 WebP를 두고 프런트매터 `hero`에 그 경로를 적으면 돼요.
+꽃 메뉴의 헤더는 `src/assets/illustrations/`의 수채화예요. 기사 그림은 그 파일을 재사용하지 않고, 위 규칙대로 기사 폴더에 따로 둬요. 기사에 대표 이미지가 없으면 그 꽃의 수채화가 대신 나와요.
 
 인스타그램, 링크드인, 블로그의 공통 주소는 `src/config.ts`의 `socials`에 `{ label, href }`를 넣으면 바닥글에 링크가 생겨요.
