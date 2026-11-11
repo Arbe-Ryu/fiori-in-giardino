@@ -44,14 +44,14 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  background-color: #ffffff;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--paper);
-  background-image: radial-gradient(rgba(31, 31, 31, 0.035) 0.6px, transparent 0.65px);
-  background-size: 3px 3px;
+  background-color: #ffffff;
+  background-image: none;
   color: var(--ink);
   font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   font-weight: 400;
@@ -129,6 +129,7 @@ input {
 .site-header {
   position: relative;
   z-index: 2;
+  background: #ffffff;
 }
 
 .utility {
@@ -204,7 +205,7 @@ input {
   position: sticky;
   top: 0;
   z-index: 3;
-  background: rgba(255, 255, 255, 0.94);
+  background: #ffffff;
   border-bottom: 1px solid var(--ink);
 }
 
@@ -358,7 +359,7 @@ img.art {
   line-height: 1.4;
   letter-spacing: 0.04em;
   color: var(--ink-soft);
-  background: rgba(255, 255, 255, 0.9);
+  background: #ffffff;
   border: 1px solid var(--rule);
   padding: 0.12rem 0.45rem;
 }
@@ -515,13 +516,14 @@ img.art {
   max-width: 100%;
   margin-inline: auto;
   padding-top: 1.75rem;
+  background: #ffffff;
 }
 
 .draft-banner {
   margin: 0 0 1rem;
   padding: 0.7rem 0.9rem;
   border-left: 3px solid var(--leaf);
-  background: rgba(255, 255, 255, 0.72);
+  background: #ffffff;
   font-size: 0.95rem;
 }
 
@@ -560,10 +562,7 @@ img.art {
   position: relative;
   aspect-ratio: 16 / 10;
   border: 1px solid var(--rule);
-  background:
-    radial-gradient(ellipse at 28% 36%, color-mix(in srgb, var(--wash) 34%, white), transparent 60%),
-    radial-gradient(ellipse at 74% 68%, rgba(157, 184, 154, 0.32), transparent 56%),
-    #fff;
+  background: #ffffff;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -590,13 +589,14 @@ figcaption {
   color: var(--ink-soft);
   font-size: 0.84rem;
   line-height: 1.6;
+  background: #ffffff;
 }
 
 .points {
   margin: 1.4rem 0 0;
   padding: 0.9rem 1rem 1rem;
   border: 1px solid var(--rule);
-  background: rgba(255, 255, 255, 0.66);
+  background: #ffffff;
 }
 
 .points h2,
@@ -741,6 +741,7 @@ button:disabled {
   margin-top: 1.6rem;
   padding: 1rem 1.05rem 1.05rem;
   border: 1px solid var(--leaf);
+  background: #ffffff;
   text-decoration: none;
 }
 
@@ -824,6 +825,7 @@ button:disabled {
   margin-top: 1rem;
   border-top: 1px solid var(--ink);
   padding: 1rem 0 2.4rem;
+  background: #ffffff;
 }
 
 .flower-band {
