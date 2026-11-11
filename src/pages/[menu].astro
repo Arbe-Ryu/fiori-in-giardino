@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import ArticleCard from "../components/ArticleCard.astro";
-import Flower from "../components/Flower.astro";
+import MenuArt from "../components/MenuArt.astro";
 import { articlesInMenu } from "../lib/articles";
 import { menus, type Menu } from "../lib/menus";
 
@@ -25,6 +25,10 @@ const description = `${menu.name}, ${menu.topic}. ${menu.reason}`;
   <main id="content">
     <div class="wrap">
       <header class="category-hero">
+        <figure class="category-banner">
+          <MenuArt menu={menu.slug} sizes="(min-width: 960px) 1080px, 100vw" loading="eager" />
+          <figcaption>{menu.scene}</figcaption>
+        </figure>
         <div>
           <p class="eyebrow">{menu.day}요일의 꽃 · {menu.ko}</p>
           <h1>{menu.name}</h1>
@@ -33,10 +37,6 @@ const description = `${menu.name}, ${menu.topic}. ${menu.reason}`;
           <ul class="topic-list" aria-label="이 꽃에서 다루는 주제">
             {menu.topics.map((topic) => <li>{topic}</li>)}
           </ul>
-        </div>
-        <div class="category-flower">
-          <Flower name={menu.slug} id={`category-${menu.slug}`} />
-          <p class="meta">플레이스홀더 · {menu.scene}</p>
         </div>
       </header>
 

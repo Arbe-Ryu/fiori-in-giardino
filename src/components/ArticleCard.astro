@@ -3,7 +3,8 @@ import type { Article } from "../lib/articles";
 import { articlePath } from "../lib/articles";
 import { formatArticleDate, isoDate } from "../lib/dates";
 import { menuBySlug } from "../lib/menus";
-import Flower from "./Flower.astro";
+import { Picture } from "astro:assets";
+import MenuArt from "./MenuArt.astro";
 
 interface Props {
   article: Article;
@@ -22,9 +23,19 @@ const href = articlePath(article.id);
     <div class="card-media">
       {
         article.data.hero ? (
-          <img src={article.data.hero} alt={article.data.heroAlt ?? ""} />
+          <Picture
+            src={article.data.hero}
+            alt={article.data.heroAlt ?? ""}
+            formats={["avif", "webp"]}
+            fallbackFormat="webp"
+            widths={[640, 960, 1280]}
+            sizes={featured ? "(min-width: 960px) 680px, 100vw" : "(min-width: 960px) 360px, 100vw"}
+            quality={82}
+            loading={featured ? "eager" : "lazy"}
+            class="art"
+          />
         ) : (
-          <Flower name={menu.slug} id={`card-${article.id}-${level}`} />
+          <MenuArt menu={menu.slug} sizes="(min-width: 960px) 360px, 100vw" />
         )
       }
       {article.data.draft && <span class="badge">초고</span>}

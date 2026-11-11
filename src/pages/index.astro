@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import ArticleCard from "../components/ArticleCard.astro";
-import Flower from "../components/Flower.astro";
+import MenuArt from "../components/MenuArt.astro";
 import { site } from "../config";
 import { publishedArticles } from "../lib/articles";
 import { flowerForDate } from "../lib/dates";
@@ -35,7 +35,7 @@ const grouped = menus.map((menu) => ({
             side.length < 2 && (
               <aside class="today-card">
                 <p class="eyebrow">오늘의 꽃</p>
-                <Flower name={today.slug} id="today-rail" />
+                <MenuArt menu={today.slug} sizes="(min-width: 960px) 320px, 100vw" widths={[480, 768, 1280]} />
                 <h2>{today.name}</h2>
                 <p>{today.topic}</p>
                 <p>{today.reason}</p>

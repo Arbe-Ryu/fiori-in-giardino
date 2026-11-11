@@ -1,0 +1,35 @@
+---
+import { Picture } from "astro:assets";
+import { illustrationAlt, illustrations } from "../lib/illustrations";
+import type { MenuSlug } from "../lib/menus";
+
+interface Props {
+  menu: MenuSlug;
+  alt?: string;
+  sizes: string;
+  widths?: number[];
+  loading?: "eager" | "lazy";
+  class?: string;
+}
+
+const {
+  menu,
+  alt,
+  sizes,
+  widths = [640, 960, 1280],
+  loading = "lazy",
+  class: className = "art",
+} = Astro.props;
+---
+
+<Picture
+  src={illustrations[menu]}
+  alt={alt ?? illustrationAlt[menu]}
+  formats={["avif", "webp"]}
+  fallbackFormat="webp"
+  widths={widths}
+  sizes={sizes}
+  quality={82}
+  loading={loading}
+  class={className}
+/>
