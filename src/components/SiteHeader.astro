@@ -39,7 +39,6 @@ const edition = formatSeoulDate();
           <a class="wordmark" href="/">Fiori in giardino</a>
         )
       }
-      <p class="tagline">정원의 꽃들</p>
     </div>
     <hr class="rule" />
     <nav class="site-nav" aria-label="꽃 메뉴">
@@ -51,12 +50,7 @@ const edition = formatSeoulDate();
               const current = currentMenu === menu.slug || pathname === href;
               return (
                 <li>
-                  <a
-                    href={href}
-                    aria-current={current ? "page" : undefined}
-                    class:list={{ "is-today": menu.slug === today.slug }}
-                  >
-                    <span class="dot" data-flower={menu.slug} aria-hidden="true"></span>
+                  <a href={href} aria-current={current ? "page" : undefined}>
                     {menu.name}
                   </a>
                 </li>
