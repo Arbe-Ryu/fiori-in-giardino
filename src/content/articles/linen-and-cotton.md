@@ -8,7 +8,7 @@ authorRole: "소재 에디터"
 hero: ../../assets/articles/linen-and-cotton/hero.png
 heroAlt: "흰 수채화 종이 위에 그린 보태니컬 일러스트. 왼쪽에는 하늘색 꽃이 핀 아마 줄기와 씨앗 꼬투리가, 오른쪽에는 하얀 솜이 열린 목화다래와 닫힌 다래가 있으며, 가운데 아래에는 성기게 짠 리넨 스와치와 더 고운 면 스와치가 나란히 놓여 있다."
 heroCaption: "리넨의 원료인 아마(왼쪽)와 면의 원료인 목화(오른쪽). 아래 작은 천 두 장은 성긴 리넨과 더 고운 면의 스와치로 그렸다."
-blogUrl: ""
+blogUrl: "https://fioriingiardino.wordpress.com/2026/11/11/linen-and-cotton/"
 topics:
   - 섬유
   - 셀룰로스
