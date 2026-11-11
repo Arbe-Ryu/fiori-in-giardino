@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import Flower from "../components/Flower.astro";
+import { site } from "../config";
+import { publishedArticles } from "../lib/articles";
+import { flowerForDate } from "../lib/dates";
+import { menus } from "../lib/menus";
+
+const articles = await publishedArticles();
+const [lead, ...rest] = articles;
+const side = rest.slice(0, 2);
+const today = flowerForDate();
+const grouped = menus.map((menu) => ({
+  menu,
+  articles: articles.filter((article) => article.data.menu === menu.slug).slice(0, 3),
+}));
+---
+
+<Base title={site.name} description={site.description} engage>
+  <main id="content">
+    <div class="wrap">
+      <section class="lead" aria-labelledby="issue-title">
+        <h2 id="issue-title" class="sr-only">이번 호</h2>
+        {
+          lead ? (
+            <ArticleCard article={lead} level="h2" featured />
+          ) : (
+            <p class="empty">아직 올라온 기사가 없어요. 첫 글이 오면 이 칸이 채워져요.</p>
+          )
+        }
+        <div class="lead-side">
+          {side.map((article) => <ArticleCard article={article} />)}
+          {
+            side.length < 2 && (
+              <aside class="today-card">
+                <p class="eyebrow">오늘의 꽃</p>
+                <Flower name={today.slug} id="today-rail" />
+                <h2>{today.name}</h2>
+                <p>{today.topic}</p>
+                <p>{today.reason}</p>
+                <a class="text-link" href={`/${today.slug}`}>이 꽃의 기사</a>
+              </aside>
+            )
+          }
+        </div>
+      </section>
+
+      {
+        grouped.map(({ menu, articles: items }) => (
+          <section class="garden-section" aria-labelledby={`section-${menu.slug}`}>
+            <div class="section-head">
+              <h2 id={`section-${menu.slug}`}>
+                {menu.name}
+                <span>{menu.topic}</span>
+              </h2>
+              <a class="section-link" href={`/${menu.slug}`}>더 보기</a>
+            </div>
+            {
+              items.length > 0 ? (
+                <div class="card-grid">
+                  {items.map((article) => <ArticleCard article={article} />)}
+                </div>
+              ) : (
+                <p class="empty">아직 이 꽃의 기사가 없어요.</p>
+              )
+            }
+          </section>
+        ))
+      }
+    </div>
+  </main>
+</Base>
