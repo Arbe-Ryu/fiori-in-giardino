@@ -1,6 +1,6 @@
 # Fiori in giardino
 
-흰 종이 위에 올리는 패션 지식 매거진이에요. 소재, 패턴, 봉제, 도식화, 복식사, 컬러, 디테일을 이탈리아어 꽃 이름 일곱 개로 나누어 읽어요.
+흰 종이 위에 올리는 패션 지식 매거진이에요. 소재, 옷 만들기, 복식사, 컬러, 디테일, 브랜드, 스타일과 실루엣을 이탈리아어 꽃 이름 일곱 개로 나누어 읽어요.
 
 글은 마크다운 파일이고, 사이트는 Astro가 정적 파일로 만들어요. Cloudflare Pages 무료 플랜에 올릴 수 있어요. 조회수와 좋아요는 Pages Function과 D1이 담당하고, 데이터베이스를 아직 연결하지 않아도 글은 그대로 열려요. 그때는 숫자만 숨겨요.
 
@@ -90,11 +90,12 @@ npm run preview
 ```yaml
 ---
 title: "글 제목"
-menu: lino          # lino | girasole | cosmea | giaggiolo | rosa | tulipano | orchidea
+menu: lino          # lino | girasole | rosa | tulipano | orchidea | cosmea | giaggiolo
 date: 2026-11-12    # YYYY-MM-DD
 summary: "목록과 공유에 쓰일 두세 문장"
 author: "편집부"
 authorRole: "소재 에디터"   # 없어도 돼요
+# subcategory: "패턴과 인체 치수"  # 없어도 돼요. girasole은 패턴과 인체 치수, 봉제와 생산, 도식화와 테크팩. cosmea는 브랜드에 대하여, 브랜드 비즈니스.
 hero: ../../assets/articles/linen-and-cotton/hero.png # 이 기사만의 그림. 없으면 그 꽃의 수채화가 대신 나와요
 heroAlt: "그림 설명"         # hero가 있으면 꼭 적어요
 heroCaption: "그림 캡션"
@@ -132,14 +133,16 @@ draft: false
 | 주소 | 이름 | 주제 | 요일 |
 | --- | --- | --- | --- |
 | `/lino` | Lino | 소재와 원단 | 월 |
-| `/girasole` | Girasole | 패턴과 인체 치수 | 화 |
-| `/cosmea` | Cosmea | 봉제와 생산 | 수 |
-| `/giaggiolo` | Giaggiolo | 도식화와 테크팩 | 목 |
-| `/rosa` | Rosa | 복식사와 실루엣 | 금 |
+| `/girasole` | Girasole | 옷 만들기 | 화 |
+| `/rosa` | Rosa | 복식사 | 금 |
 | `/tulipano` | Tulipano | 컬러 | 토 |
 | `/orchidea` | Orchidea | 디테일 요소 | 일 |
+| `/cosmea` | Cosmea | 브랜드 이야기 | 수 |
+| `/giaggiolo` | Giaggiolo | 스타일과 실루엣 | 목 |
 
-홈 맨 위의 날짜와 ‘오늘의 꽃’은 **빌드 시각의 서울 요일**이에요. 매일 배포되면 그 날의 꽃으로 바뀌어요.
+표의 순서는 메뉴 순서예요. 요일은 꽃에 붙어 있어서 메뉴 순서와 같지 않아요. 홈 맨 위의 날짜와 ‘오늘의 꽃’은 **빌드 시각의 서울 요일**이에요. 매일 배포되면 그 날의 꽃으로 바뀌어요.
+
+Girasole의 갈래는 패턴과 인체 치수, 봉제와 생산, 도식화와 테크팩이에요. Cosmea의 갈래는 브랜드에 대하여, 브랜드 비즈니스예요. 기사에 `subcategory`를 적으면 그 꽃 페이지에서 갈래별로 묶여요. Giaggiolo의 무드, 프레피룩, 히피 스타일, 엘레강스 스타일, 소피스티케이트 무드는 갈래 페이지가 아니라 꼬리표예요.
 
 ## 화면
 

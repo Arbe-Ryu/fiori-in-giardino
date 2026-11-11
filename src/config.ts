@@ -1,7 +1,7 @@
 export const site = {
   name: "Fiori in giardino",
   description:
-    "소재, 패턴, 봉제, 도식화, 복식사, 컬러, 디테일을 일곱 송이 꽃으로 나누어 읽는 패션 지식 매거진.",
+    "소재, 옷 만들기, 복식사, 컬러, 디테일, 브랜드, 스타일과 실루엣을 일곱 송이 꽃으로 나누어 읽는 패션 지식 매거진.",
   locale: "ko_KR",
   lang: "ko",
 } as const;

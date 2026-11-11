@@ -64,6 +64,14 @@ const jsonLd = article.data.draft
         <span aria-hidden="true">·</span>
         <span>{menu.topic}</span>
         {
+          article.data.subcategory && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{article.data.subcategory}</span>
+            </>
+          )
+        }
+        {
           article.data.topics.map((topic) => (
             <>
               <span aria-hidden="true">·</span>

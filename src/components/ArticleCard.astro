@@ -44,6 +44,14 @@ const href = articlePath(article.id);
       {menu.name}
       <span aria-hidden="true"> · </span>
       {menu.topic}
+      {
+        article.data.subcategory && (
+          <>
+            <span aria-hidden="true"> · </span>
+            {article.data.subcategory}
+          </>
+        )
+      }
     </p>
     <Heading>{article.data.title}</Heading>
     {featured && <p class="summary">{article.data.summary}</p>}
