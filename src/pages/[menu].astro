@@ -19,13 +19,6 @@ interface Props {
 const { menu } = Astro.props;
 const articles = await articlesInMenu(menu.slug);
 const description = `${menu.name}, ${menu.topic}. ${menu.reason}`;
-const tags = menu.subcategories.length > 0 ? menu.subcategories : menu.topics;
-const tagLabel = menu.subcategories.length > 0 ? "갈래" : menu.topicsLabel;
-const grouped = menu.subcategories.map((name) => ({
-  name,
-  articles: articles.filter((article) => article.data.subcategory === name),
-}));
-const uncategorized = articles.filter((article) => !article.data.subcategory);
 ---
 
 <Base title={`${menu.name} · ${menu.topic}`} description={description} currentMenu={menu.slug} engage>
@@ -36,15 +29,11 @@ const uncategorized = articles.filter((article) => !article.data.subcategory);
           <MenuArt menu={menu.slug} sizes="(min-width: 960px) 1080px, 100vw" loading="eager" />
           <figcaption>{menu.scene}</figcaption>
         </figure>
-        <div>
-          <p class="eyebrow">{menu.day}요일의 꽃 · {menu.ko}</p>
+        <div class="category-intro">
+          <p class="category-day">{menu.day}요일의 꽃 · {menu.ko}</p>
           <h1>{menu.name}</h1>
-          <p class="topic-line">{menu.topic}</p>
-          <p class="reason">{menu.reason}</p>
-          {tagLabel && <p class="eyebrow topic-label">{tagLabel}</p>}
-          <ul class="topic-list" aria-label={tagLabel || "이 꽃에서 다루는 주제"}>
-            {tags.map((topic) => <li>{topic}</li>)}
-          </ul>
+          <p class="category-topic">{menu.topic}</p>
+          <p class="category-reason">{menu.reason}</p>
         </div>
       </header>
 
@@ -53,34 +42,7 @@ const uncategorized = articles.filter((article) => !article.data.subcategory);
           <h2 id="category-list">기사</h2>
         </div>
         {
-          grouped.length > 0 ? (
-            <>
-              {grouped.map((group) => (
-                <div class="subcategory-block">
-                  <h3>{group.name}</h3>
-                  {
-                    group.articles.length > 0 ? (
-                      <div class="card-grid">
-                        {group.articles.map((article) => <ArticleCard article={article} />)}
-                      </div>
-                    ) : (
-                      <p class="empty">아직 이 갈래의 기사가 없어요.</p>
-                    )
-                  }
-                </div>
-              ))}
-              {
-                uncategorized.length > 0 && (
-                  <div class="subcategory-block">
-                    <h3>갈래 없이</h3>
-                    <div class="card-grid">
-                      {uncategorized.map((article) => <ArticleCard article={article} />)}
-                    </div>
-                  </div>
-                )
-              }
-            </>
-          ) : articles.length > 0 ? (
+          articles.length > 0 ? (
             <div class="card-grid">
               {articles.map((article) => <ArticleCard article={article} />)}
             </div>
