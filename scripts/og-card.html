@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Bodoni Moda";
+        src: url("../public/fonts/bodoni-moda-500.woff2") format("woff2");
+        font-weight: 500;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Pretendard";
+        src: url("../public/fonts/pretendard-400.woff2") format("woff2");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "Pretendard";
+        src: url("../public/fonts/pretendard-500.woff2") format("woff2");
+        font-weight: 500;
+      }
+      html, body { margin: 0; width: 1200px; height: 630px; background: #fff; }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #1f1f1f;
+        font-family: "Pretendard", sans-serif;
+      }
+      .rule { position: absolute; left: 72px; right: 72px; height: 1px; background: #1f1f1f; }
+      .top { top: 64px; }
+      .bottom { bottom: 64px; }
+      .eyebrow { margin: 0; letter-spacing: 0.14em; font-size: 22px; color: #6b6b6b; }
+      h1 {
+        margin: 18px 0 8px;
+        font-family: "Bodoni Moda", "Times New Roman", serif;
+        font-weight: 500;
+        font-size: 108px;
+        line-height: 0.9;
+        letter-spacing: -0.03em;
+      }
+      .tag { margin: 0; font-size: 28px; color: #6b6b6b; }
+      .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; margin: 0 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="rule top"></div>
+    <p class="eyebrow">패션 지식 매거진</p>
+    <h1>Fiori in giardino</h1>
+    <p class="tag">정원의 꽃들</p>
+    <p class="tag" style="margin-top: 28px;">
+      <span class="dot" style="background:#6f9fd8"></span>
+      <span class="dot" style="background:#f2b807"></span>
+      <span class="dot" style="background:#f48fb1"></span>
+      <span class="dot" style="background:#5c4bb0"></span>
+      <span class="dot" style="background:#c62f3b"></span>
+      <span class="dot" style="background:#f37a2a"></span>
+      <span class="dot" style="background:#a23b9a"></span>
+    </p>
+    <div class="rule bottom"></div>
+  </body>
+</html>

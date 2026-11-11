@@ -1,1 +1,155 @@
-# fiori-in-giardino
+# Fiori in giardino
+
+흰 종이 위에 올리는 패션 지식 매거진이에요. 소재, 패턴, 봉제, 도식화, 복식사, 컬러, 디테일을 이탈리아어 꽃 이름 일곱 개로 나누어 읽어요.
+
+글은 마크다운 파일이고, 사이트는 Astro가 정적 파일로 만들어요. Cloudflare Pages 무료 플랜에 올릴 수 있어요. 조회수와 좋아요는 Pages Function과 D1이 담당하고, 데이터베이스를 아직 연결하지 않아도 글은 그대로 열려요. 그때는 숫자만 숨겨요.
+
+## 로컬에서 보기
+
+Node.js 22 이상이 필요해요.
+
+```bash
+npm install
+npm run dev
+```
+
+브라우저에서 `http://localhost:4321` 을 열어요.
+
+```bash
+npm run build
+npm run preview
+```
+
+`npm run build`가 만드는 결과 폴더는 `dist`예요.
+
+## Cloudflare Pages에 연결
+
+1. 이 저장소를 GitHub에 두고, Cloudflare 계정으로 [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages)에 들어가요.
+2. **Create** → **Pages** → **Connect to Git**에서 저장소를 고르고, 프로덕션 브랜치는 `main`으로 둬요.
+3. 빌드 설정은 이렇게 맞춰요.
+
+| 항목 | 값 |
+| --- | --- |
+| 프레임워크 프리셋 | Astro |
+| 빌드 명령 | `npm run build` |
+| 빌드 출력 디렉터리 | `dist` |
+| 루트 디렉터리 | `/` (저장소 루트) |
+
+4. 환경 변수 `SITE_URL`을 실제 주소로 넣어요. 예: `https://fiori-in-giardino.pages.dev`. 끝에 슬래시는 붙이지 않아요. 사이트맵, RSS, 공유 주소가 이 값을 써요. 비워 두면 기본값 `https://fiori-in-giardino.pages.dev`를 써요.
+5. 저장하면 첫 배포가 시작돼요. 끝나면 `*.pages.dev` 주소로 열려요. 도메인은 나중에 연결해도 돼요.
+
+정적 페이지는 `public/_routes.json` 때문에 Functions를 타지 않아요. 글 트래픽은 Pages의 무료 정적 요청으로 남고, `/api/*`만 함수가 받아요. 함수 호출 한도를 넘긴 날에도 글이 계속 열리게 하려면 Pages 프로젝트의 **Settings → Runtime → Fail open / closed**에서 Fail open을 고르세요. 그날은 조회수와 좋아요 기록만 멈춰요.
+
+`main`에 글을 올리면 Pages가 다시 빌드해요. 하루 두 번 배포해도 무료 빌드 월 500회 안에 들어가요.
+
+## D1 데이터베이스와 바인딩
+
+조회수와 좋아요는 D1 테이블 세 개에 저장해요. 스키마는 저장소 루트의 [`schema.sql`](schema.sql)이에요.
+
+1. 컴퓨터에서 Cloudflare에 로그인해요.
+
+   ```bash
+   npx wrangler login
+   ```
+
+2. 데이터베이스를 만들어요.
+
+   ```bash
+   npx wrangler d1 create fiori-engagement
+   ```
+
+3. 명령이 출력한 `database_id`를 [`wrangler.jsonc`](wrangler.jsonc)의 `d1_databases[0].database_id`에 붙여 넣어요. 바인딩 이름은 **`DB`** 그대로 두세요. 함수가 `env.DB`를 봐요.
+4. 원격 데이터베이스에 표를 만들어요.
+
+   ```bash
+   npx wrangler d1 execute fiori-engagement --remote --file=./schema.sql
+   ```
+
+5. Git으로 배포하는 Pages 프로젝트는 이 `wrangler.jsonc`의 D1 바인딩을 읽어요. 대시보드에서 직접 넣을 때는 **Settings → Bindings → Add → D1 database**에서 변수 이름을 `DB`로, 방금 만든 `fiori-engagement`를 선택해요. 바인딩을 바꾼 뒤에는 한 번 더 배포해야 반영돼요.
+6. 로컬에서 함수까지 보려면 로컬 데이터베이스에 같은 스키마를 적용한 뒤 Pages 개발 서버를 켜요.
+
+   ```bash
+   npm run build
+   npm run d1:migrate:local
+   npm run pages:dev
+   ```
+
+바인딩이 없거나, 표가 아직 없거나, 조회가 실패하면 API는 `{ "available": false }`를 돌려줘요. 화면의 조회수와 좋아요는 숨기고 기사와 공유 버튼은 그대로 둬요. `astro preview`처럼 함수가 없는 정적 서버에서도 같아요.
+
+### 숫자가 세어지는 방식
+
+- 기사 페이지가 열리면 `POST /api/articles/:slug`가 조회를 1 올려요. 브라우저에는 `fiori_vid`라는 HTTP-only 쿠키가 생겨요. 같은 브라우저에서 그 글을 새로고침하면 다시 세지 않아요.
+- 하트는 로그인 없이 눌러요. 같은 브라우저에서는 한 번 누르면 좋아요, 다시 누르면 취소예요.
+- 홈과 목록의 숫자는 `GET /api/articles?slugs=...`로 가져와요.
+- 쿠키를 지우면 새 방문으로 세요. 계정이나 IP는 저장하지 않아요.
+
+## 새 기사 올리기
+
+`src/content/articles/`에 마크다운(`.md`) 또는 MDX(`.mdx`) 파일을 하나 추가해요. 파일 이름이 주소가 돼요. `linen-and-cotton.md`는 `/articles/linen-and-cotton`이에요. 파일 이름은 소문자 영어와 하이픈만 써요.
+
+```yaml
+---
+title: "글 제목"
+menu: lino          # lino | girasole | cosmea | giaggiolo | rosa | tulipano | orchidea
+date: 2026-11-12    # YYYY-MM-DD
+summary: "목록과 공유에 쓰일 두세 문장"
+author: "편집부"
+authorRole: "소재 에디터"   # 없어도 돼요
+hero: "/images/example.webp" # public 경로 또는 https 주소. 없으면 꽃 자리표시
+heroAlt: "그림 설명"         # hero가 있으면 필요해요
+heroCaption: "그림 출처를 포함한 캡션"
+blogUrl: "https://example.wordpress.com/post" # 있을 때만 블로그 카드가 보여요
+topics:
+  - 섬유
+points:
+  - "이 글에서 다루는 것"
+sources:
+  - title: "자료 이름"
+    url: "https://example.org/paper"
+    note: "읽은 판본이나 쪽"
+draft: false
+---
+```
+
+본문은 제목(h1)을 다시 쓰지 않아요. 페이지가 프런트매터의 `title`을 제목으로 그려요. 소제목은 `##`부터 시작해요.
+
+확인하지 않은 수치, 연도, 인명은 적지 않아요. 출처가 없는 발행 글은 만들지 않는 쪽이 이 매거진의 원칙이에요.
+
+`draft: true`인 글은 사이트에 **초고** 배너와 함께 보이지만 `noindex`이고, 사이트맵과 RSS에는 들어가지 않아요. 발행할 때 `draft: false`로 바꿔요. 초고를 화면에서도 빼려면 `src/config.ts`의 `showDrafts`를 `false`로 바꿔요.
+
+커밋해서 `main`에 푸시하면 Cloudflare Pages가 다시 빌드해요. 하루 한 편이면 파일 하나와 배포 한 번이에요. 블로그 요약 주소는 발행된 뒤에 `blogUrl`을 채워 한 번 더 배포하면 기사 끝에 카드가 붙어요.
+
+### 꽃 메뉴
+
+| 주소 | 이름 | 주제 | 요일 |
+| --- | --- | --- | --- |
+| `/lino` | Lino | 소재와 원단 | 월 |
+| `/girasole` | Girasole | 패턴과 인체 치수 | 화 |
+| `/cosmea` | Cosmea | 봉제와 생산 | 수 |
+| `/giaggiolo` | Giaggiolo | 도식화와 테크팩 | 목 |
+| `/rosa` | Rosa | 복식사와 실루엣 | 금 |
+| `/tulipano` | Tulipano | 컬러 | 토 |
+| `/orchidea` | Orchidea | 디테일 요소 | 일 |
+
+홈 맨 위의 날짜와 ‘오늘의 꽃’은 **빌드 시각의 서울 요일**이에요. 매일 배포되면 그 날의 꽃으로 바뀌어요.
+
+## 화면
+
+- `/` 홈. 가장 최근 글과 꽃별 목록
+- `/lino`처럼 꽃마다 목록
+- `/articles/파일-이름` 기사. 마스트헤드, 대표 이미지, 본문, 출처, 조회·좋아요, 블로그 카드
+- `/about` 소개와 편집 원칙
+- `/rss.xml` RSS
+- `/sitemap-index.xml` 사이트맵
+
+첫 글 `src/content/articles/linen-and-cotton.md`는 Lino의 자리표시 초고예요. 리넨과 면을 비교할 자리만 잡아 두었고, 사실과 인용은 넣지 않았어요.
+
+## 서체와 그림
+
+- 마스트헤드와 꽃 이름의 영문은 [Bodoni Moda](https://fonts.google.com/specimen/Bodoni+Moda) (SIL Open Font License 1.1).
+- 한글은 [Pretendard](https://github.com/orioncactus/pretendard) Regular 한 벌이에요 (SIL Open Font License 1.1, 저작권 길형진, Reserved Font Name Pretendard). 제목의 더 무거운 단계는 이 글꼴로 그려요.
+- 파일은 `public/fonts/`에 직접 두었어요. 라이선스 전문은 `public/fonts/OFL-BodoniModa.txt`, `public/fonts/OFL-Pretendard.txt`예요.
+
+꽃 그림은 이 저장소에서 만든 SVG 자리표시예요. 저작권이 있는 그림은 쓰지 않아요. 나중에 수채화를 넣을 때는 `public/`에 WebP를 두고 프런트매터 `hero`에 그 경로를 적으면 돼요.
+
+인스타그램, 링크드인, 블로그의 공통 주소는 `src/config.ts`의 `socials`에 `{ label, href }`를 넣으면 바닥글에 링크가 생겨요.

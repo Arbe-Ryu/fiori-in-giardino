@@ -1,0 +1,184 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import Flower from "../../components/Flower.astro";
+import { articlePath, getArticle, publishedArticles, relatedArticles } from "../../lib/articles";
+import { formatArticleDate, isoDate, readingMinutes } from "../../lib/dates";
+import { menuBySlug } from "../../lib/menus";
+import { site } from "../../config";
+
+export async function getStaticPaths() {
+  const articles = await publishedArticles();
+  return articles.map((article) => ({ params: { slug: article.id } }));
+}
+
+const slug = Astro.params.slug;
+if (!slug) throw new Error("기사 주소가 없어요.");
+const article = await getArticle(slug);
+if (!article) throw new Error(`기사를 찾지 못했어요: ${slug}`);
+
+const menu = menuBySlug(article.data.menu);
+const related = await relatedArticles(article);
+const { Content } = await render(article);
+const minutes = readingMinutes(article.body ?? "");
+const canonical = new URL(articlePath(article.id), Astro.site ?? Astro.url).href;
+const shareText = encodeURIComponent(article.data.title);
+const shareUrl = encodeURIComponent(canonical);
+const xHref = `https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`;
+const linkedInHref = `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`;
+const jsonLd = article.data.draft
+  ? null
+  : JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: article.data.title,
+      description: article.data.summary,
+      datePublished: article.data.date.toISOString(),
+      inLanguage: "ko",
+      author: { "@type": "Organization", name: article.data.author },
+      publisher: { "@type": "Organization", name: site.name },
+      mainEntityOfPage: canonical,
+    }).replace(/</g, "\\u003c");
+---
+
+<Base
+  title={article.data.title}
+  description={article.data.summary}
+  ogType="article"
+  published={article.data.date}
+  noindex={article.data.draft}
+  currentMenu={menu.slug}
+  engage
+>
+  <main id="content">
+    <article class="wrap article" data-article-slug={article.id} style={`--wash:${menu.color}`}>
+      {
+        article.data.draft && (
+          <p class="draft-banner" role="note">초고 · 자리표시 글이에요. 확인하지 않은 사실과 출처는 들어 있지 않아요.</p>
+        )
+      }
+      <p class="article-kicker">
+        <a href={`/${menu.slug}`}>{menu.name}</a>
+        <span aria-hidden="true">·</span>
+        <span>{menu.topic}</span>
+        {
+          article.data.topics.map((topic) => (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{topic}</span>
+            </>
+          ))
+        }
+      </p>
+      <h1>{article.data.title}</h1>
+      <p class="byline">
+        <span>{article.data.author}</span>
+        {article.data.authorRole && <span> · {article.data.authorRole}</span>}
+        <span>
+          {" "}· <time datetime={isoDate(article.data.date)}>{formatArticleDate(article.data.date)}</time>
+        </span>
+        <span> · 읽는 시간 {minutes}분</span>
+        <span data-view-inline hidden> · 조회 <span data-view-count>0</span></span>
+      </p>
+
+      <figure class="hero">
+        {
+          article.data.hero ? (
+            <img src={article.data.hero} alt={article.data.heroAlt ?? ""} />
+          ) : (
+            <div class="hero-frame">
+              <Flower name={menu.slug} id={`hero-${article.id}`} />
+              <p class="placeholder-flag">플레이스홀더</p>
+            </div>
+          )
+        }
+        {
+          article.data.heroCaption && <figcaption>{article.data.heroCaption}</figcaption>
+        }
+      </figure>
+
+      {
+        article.data.points.length > 0 && (
+          <section class="points" aria-labelledby="points-title">
+            <h2 id="points-title">이 글에서 다루는 것</h2>
+            <ol>
+              {article.data.points.map((point) => <li>{point}</li>)}
+            </ol>
+          </section>
+        )
+      }
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title" class="block-title">참고문헌 · 출처</h2>
+        {
+          article.data.sources.length > 0 ? (
+            <ol>
+              {article.data.sources.map((source) => (
+                <li>
+                  {source.url ? <a href={source.url}>{source.title}</a> : source.title}
+                  {source.note && <span> · {source.note}</span>}
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p>
+              {article.data.draft
+                ? "이 초고에는 아직 출처가 없어요. 발행 글에는 학술 자료와 기관 자료를 적어요."
+                : "출처를 정리하는 중이에요."}
+            </p>
+          )
+        }
+      </section>
+
+      <div class="share">
+        <button type="button" class="like" data-like hidden aria-pressed="false">
+          <span aria-hidden="true" data-heart>♡</span>
+          <span data-like-label>좋아요</span>
+          <span data-like-count></span>
+        </button>
+        <button type="button" data-native-share hidden>공유</button>
+        <button type="button" data-copy>링크 복사</button>
+        <button type="button" data-kakao>카카오톡</button>
+        <a data-share-x href={xHref} target="_blank" rel="noopener noreferrer">X</a>
+        <a data-share-in href={linkedInHref} target="_blank" rel="noopener noreferrer">링크드인</a>
+        <p class="share-status" data-share-status role="status"></p>
+      </div>
+
+      {
+        article.data.blogUrl && (
+          <a class="blog-card" href={article.data.blogUrl}>
+            <span>블로그에서 쉽게 읽기</span>
+            <strong>요약 글로 이동</strong>
+          </a>
+        )
+      }
+
+      {
+        related.length > 0 && (
+          <section class="related" aria-labelledby="related-title">
+            <h2 id="related-title">같은 꽃의 다른 기사</h2>
+            <div class="card-grid">
+              {related.map((item) => <ArticleCard article={item} />)}
+            </div>
+          </section>
+        )
+      }
+
+      <div class="dock" aria-label="기사 도구">
+        <button type="button" class="like" data-like hidden aria-pressed="false">
+          <span aria-hidden="true" data-heart>♡</span>
+          <span data-like-label>좋아요</span>
+        </button>
+        <button type="button" data-native-share hidden>공유</button>
+        <button type="button" data-copy>링크 복사</button>
+        <button type="button" data-kakao>카카오톡</button>
+      </div>
+    </article>
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+  </main>
+</Base>

@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "fiori-in-giardino",
+  "compatibility_date": "2026-11-11",
+  "pages_build_output_dir": "./dist",
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true
+    }
+  },
+  // `npx wrangler d1 create fiori-engagement` 가 출력한 database_id 로 바꾸세요.
+  // 바인딩 이름 DB 는 함수 코드와 같아야 해요.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fiori-engagement",
+      "database_id": "00000000-0000-4000-8000-000000000000"
+    }
+  ]
+}

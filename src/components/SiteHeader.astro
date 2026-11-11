@@ -1,0 +1,64 @@
+---
+import { menus, type MenuSlug } from "../lib/menus";
+import { flowerForDate, formatSeoulDate } from "../lib/dates";
+import Flower from "./Flower.astro";
+
+interface Props {
+  currentMenu?: MenuSlug;
+}
+
+const { currentMenu } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isHome = pathname === "/";
+const today = flowerForDate();
+const todayIndex = menus.findIndex((menu) => menu.slug === today.slug);
+const companion = menus[(todayIndex + 3) % menus.length] ?? menus[0];
+const edition = formatSeoulDate();
+---
+
+<header class="site-header">
+  <div class="wrap utility">
+    <p>
+      <time datetime={new Date().toISOString()}>{edition}</time>
+      <span aria-hidden="true"> · </span>
+      오늘의 꽃 <a href={`/${today.slug}`}>{today.name}</a>
+    </p>
+    <a href="/about">소개</a>
+  </div>
+  <div class="wrap">
+    <div class:list={["masthead", { "is-compact": !isHome }]}>
+      <div class="masthead-flowers">
+        <Flower name={companion.slug} id="mast-left" class="flower-left" />
+        <Flower name={today.slug} id="mast-right" class="flower-right" />
+      </div>
+      <p class="eyebrow">패션 지식 매거진</p>
+      {
+        isHome ? (
+          <h1 class="wordmark">Fiori in giardino</h1>
+        ) : (
+          <a class="wordmark" href="/">Fiori in giardino</a>
+        )
+      }
+    </div>
+    <hr class="rule" />
+    <nav class="site-nav" aria-label="꽃 메뉴">
+      <div class="nav-scroll">
+        <ul class="nav-list">
+          {
+            menus.map((menu) => {
+              const href = `/${menu.slug}`;
+              const current = currentMenu === menu.slug || pathname === href;
+              return (
+                <li>
+                  <a href={href} aria-current={current ? "page" : undefined}>
+                    {menu.name}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>

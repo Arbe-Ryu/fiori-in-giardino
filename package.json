@@ -1,0 +1,31 @@
+{
+  "name": "fiori-in-giardino",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Fiori in giardino — 패션 지식을 전하는 정원 매거진",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --experimental-strip-types --test functions/lib/validate.test.ts",
+    "pages:dev": "wrangler pages dev dist",
+    "d1:migrate:local": "wrangler d1 execute fiori-engagement --local --file=./schema.sql"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.4",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^7.4.10"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261110.1",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.160.0"
+  }
+}

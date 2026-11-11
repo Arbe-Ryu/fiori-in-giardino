@@ -1,0 +1,47 @@
+---
+import type { Article } from "../lib/articles";
+import { articlePath } from "../lib/articles";
+import { formatArticleDate, isoDate } from "../lib/dates";
+import { menuBySlug } from "../lib/menus";
+import Flower from "./Flower.astro";
+
+interface Props {
+  article: Article;
+  level?: "h2" | "h3";
+  featured?: boolean;
+}
+
+const { article, level = "h3", featured = false } = Astro.props;
+const menu = menuBySlug(article.data.menu);
+const Heading = level;
+const href = articlePath(article.id);
+---
+
+<article class:list={["card", { featured }]} style={`--wash:${menu.color}`}>
+  <a href={href}>
+    <div class="card-media">
+      {
+        article.data.hero ? (
+          <img src={article.data.hero} alt={article.data.heroAlt ?? ""} />
+        ) : (
+          <Flower name={menu.slug} id={`card-${article.id}-${level}`} />
+        )
+      }
+      {article.data.draft && <span class="badge">초고</span>}
+    </div>
+    <p class="card-kicker">
+      {menu.name}
+      <span aria-hidden="true"> · </span>
+      {menu.topic}
+    </p>
+    <Heading>{article.data.title}</Heading>
+    {featured && <p class="summary">{article.data.summary}</p>}
+    <p class="meta">
+      <time datetime={isoDate(article.data.date)}>{formatArticleDate(article.data.date)}</time>
+    </p>
+  </a>
+  <p class="card-stats" data-stat-slug={article.id} hidden>
+    <span>조회 <span data-view-count>0</span></span>
+    <span>좋아요 <span data-like-count>0</span></span>
+  </p>
+</article>
