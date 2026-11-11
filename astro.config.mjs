@@ -2,9 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
-import { satteri } from "@astrojs/markdown-satteri";
+import { unified } from "@astrojs/markdown-remark";
 import { defineConfig } from "astro/config";
-import { citationLinks } from "./src/lib/citations.mjs";
+import remarkGfm from "remark-gfm";
+import { remarkCitations } from "./src/lib/citations.mjs";
 
 function draftArticlePaths() {
   const dir = path.join(process.cwd(), "src/content/articles");
@@ -31,9 +32,12 @@ export default defineConfig({
   site,
   trailingSlash: "never",
   markdown: {
-    processor: satteri({
-      features: { gfm: true, smartPunctuation: true },
-      mdastPlugins: [citationLinks],
+    processor: unified({
+      // remark-gfm's default treats a single ~ as strikethrough, which breaks
+      // Korean ranges such as 1~4cm. Only ~~double tildes~~ should strike.
+      gfm: false,
+      smartypants: true,
+      remarkPlugins: [[remarkGfm, { singleTilde: false }], remarkCitations],
     }),
   },
   integrations: [

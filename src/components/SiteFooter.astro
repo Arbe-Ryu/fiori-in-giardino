@@ -1,23 +1,32 @@
 ---
 import { menus } from "../lib/menus";
 import { site, socials } from "../config";
-import Flower from "./Flower.astro";
+import MenuArt from "./MenuArt.astro";
 ---
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="flower-band" aria-hidden="true">
-      {menus.map((menu) => <Flower name={menu.slug} id={`foot-${menu.slug}`} soft={false} />)}
-    </div>
+    <ul class="flower-band">
+      {
+        menus.map((menu) => (
+          <li>
+            <a href={`/${menu.slug}`}>
+              <MenuArt
+                menu={menu.slug}
+                alt=""
+                sizes="72px"
+                widths={[160, 320]}
+                loading="eager"
+                class="thumb"
+              />
+              <span>{menu.name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
     <nav class="footer-nav" aria-label="바닥 메뉴">
       <ul>
-        {
-          menus.map((menu) => (
-            <li>
-              <a href={`/${menu.slug}`}>{menu.name}</a>
-            </li>
-          ))
-        }
         <li><a href="/about">소개</a></li>
         <li><a href="/rss.xml">RSS</a></li>
         {
