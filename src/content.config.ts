@@ -1,6 +1,6 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
-import { menuSlugs, subcategoriesFor } from "./lib/menus";
+import { menuSlugs } from "./lib/menus";
 
 const optionalText = z
   .string()
@@ -41,7 +41,6 @@ const articles = defineCollection({
         )
         .default([]),
       topics: z.array(z.string().trim().min(1)).default([]),
-      subcategory: optionalText,
       points: z.array(z.string().trim().min(1)).default([]),
       draft: z.boolean().default(false),
     })
@@ -51,17 +50,6 @@ const articles = defineCollection({
           code: "custom",
           path: ["heroAlt"],
           message: "hero가 있으면 heroAlt도 적어요.",
-        });
-      }
-      if (!data.subcategory) return;
-      const allowed = subcategoriesFor(data.menu);
-      if (!allowed.includes(data.subcategory)) {
-        ctx.addIssue({
-          code: "custom",
-          path: ["subcategory"],
-          message: allowed.length
-            ? `${data.menu}의 갈래는 ${allowed.join(", ")} 중에서 골라요.`
-            : `${data.menu}에는 갈래를 적지 않아요.`,
         });
       }
     }),

@@ -440,23 +440,6 @@ img.art {
   margin-top: 1rem;
 }
 
-.subcategory-block {
-  margin-top: 1.5rem;
-}
-
-.subcategory-block h3 {
-  margin: 0;
-  padding-top: 0.7rem;
-  border-top: 1px solid var(--rule);
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.subcategory-block .empty {
-  margin-top: 0.55rem;
-}
-
 .empty {
   margin: 0.8rem 0 0;
   color: var(--ink-soft);
@@ -464,8 +447,11 @@ img.art {
 
 .category-hero {
   display: grid;
-  gap: 1.15rem;
   padding-top: 1.35rem;
+}
+
+.category-hero + .garden-section {
+  margin-top: 0;
 }
 
 .category-banner {
@@ -476,48 +462,49 @@ img.art {
   border: 1px solid var(--rule);
 }
 
-.category-hero h1 {
+.category-banner figcaption {
+  text-align: center;
+}
+
+.category-intro {
+  max-width: 36rem;
+  margin: 2.15rem auto 2.15rem;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.category-day {
   margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+.category-intro h1 {
+  margin: 0.7rem 0 0.2rem;
   font-family: "Bodoni Moda", "Times New Roman", serif;
   font-weight: 500;
-  font-size: clamp(3.4rem, 10vw, 6rem);
-  line-height: 0.88;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.6rem, 11vw, 5.4rem);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
 }
 
-.topic-line {
-  margin: 0.35rem 0 0;
-  font-size: 1.2rem;
-  font-weight: 600;
+.category-topic {
+  margin: 0.2rem 0 0;
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
 }
 
-.reason {
-  margin: 0.4rem 0 0;
-  max-width: 40rem;
-}
-
-.topic-label {
-  margin: 0.9rem 0 0;
-}
-
-.topic-label + .topic-list {
-  margin-top: 0.35rem;
-}
-
-.topic-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.9rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.topic-list li {
-  border: 1px solid var(--rule);
-  padding: 0.05rem 0.55rem;
-  font-size: 0.86rem;
-  color: var(--ink-soft);
+.category-reason {
+  max-width: 32rem;
+  margin: 0.85rem auto 0;
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
 }
 
 .prose a.cite {

@@ -95,7 +95,6 @@ date: 2026-11-12    # YYYY-MM-DD
 summary: "목록과 공유에 쓰일 두세 문장"
 author: "편집부"
 authorRole: "소재 에디터"   # 없어도 돼요
-# subcategory: "패턴과 인체 치수"  # 없어도 돼요. girasole은 패턴과 인체 치수, 봉제와 생산, 도식화와 테크팩. cosmea는 브랜드에 대하여, 브랜드 비즈니스.
 hero: ../../assets/articles/linen-and-cotton/hero.png # 이 기사만의 그림. 없으면 그 꽃의 수채화가 대신 나와요
 heroAlt: "그림 설명"         # hero가 있으면 꼭 적어요
 heroCaption: "그림 캡션"
@@ -141,8 +140,6 @@ draft: false
 | `/giaggiolo` | Giaggiolo | 스타일과 실루엣 | 목 |
 
 표의 순서는 메뉴 순서예요. 요일은 꽃에 붙어 있어서 메뉴 순서와 같지 않아요. 홈 맨 위의 날짜와 ‘오늘의 꽃’은 **빌드 시각의 서울 요일**이에요. 매일 배포되면 그 날의 꽃으로 바뀌어요.
-
-Girasole의 갈래는 패턴과 인체 치수, 봉제와 생산, 도식화와 테크팩이에요. Cosmea의 갈래는 브랜드에 대하여, 브랜드 비즈니스예요. 기사에 `subcategory`를 적으면 그 꽃 페이지에서 갈래별로 묶여요. Giaggiolo의 무드, 프레피룩, 히피 스타일, 엘레강스 스타일, 소피스티케이트 무드는 갈래 페이지가 아니라 꼬리표예요.
 
 ## 화면
 
