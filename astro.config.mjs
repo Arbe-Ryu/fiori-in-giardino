@@ -2,7 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
+import { satteri } from "@astrojs/markdown-satteri";
 import { defineConfig } from "astro/config";
+import { citationLinks } from "./src/lib/citations.mjs";
 
 function draftArticlePaths() {
   const dir = path.join(process.cwd(), "src/content/articles");
@@ -28,6 +30,12 @@ const site = (process.env.SITE_URL || "https://fiori-in-giardino.pages.dev").rep
 export default defineConfig({
   site,
   trailingSlash: "never",
+  markdown: {
+    processor: satteri({
+      features: { gfm: true, smartPunctuation: true },
+      mdastPlugins: [citationLinks],
+    }),
+  },
   integrations: [
     mdx(),
     sitemap({

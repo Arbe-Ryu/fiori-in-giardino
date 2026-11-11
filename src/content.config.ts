@@ -13,7 +13,8 @@ const articles = defineCollection({
     pattern: "**/*.{md,mdx}",
     base: "./src/content/articles",
   }),
-  schema: z
+  schema: ({ image }) =>
+    z
     .object({
       title: z.string().trim().min(1),
       menu: z.enum(menuSlugs),
@@ -21,7 +22,7 @@ const articles = defineCollection({
       summary: z.string().trim().min(1),
       author: z.string().trim().min(1),
       authorRole: optionalText,
-      hero: optionalText,
+      hero: image().optional(),
       heroAlt: optionalText,
       heroCaption: optionalText,
       blogUrl: z
@@ -44,13 +45,6 @@ const articles = defineCollection({
       draft: z.boolean().default(false),
     })
     .superRefine((data, ctx) => {
-      if (data.hero && !data.hero.startsWith("/") && !data.hero.startsWith("https://")) {
-        ctx.addIssue({
-          code: "custom",
-          path: ["hero"],
-          message: "hero는 /로 시작하는 공개 경로이거나 https 주소여야 해요.",
-        });
-      }
       if (data.hero && !data.heroAlt) {
         ctx.addIssue({
           code: "custom",
