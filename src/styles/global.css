@@ -469,25 +469,40 @@ img.art {
 .category-intro h1 {
   width: 100cqi;
   max-width: 100cqi;
-  margin: 0.7rem 0 0.2rem;
+  margin: 0.6rem 0 calc(0.803rem - 0.195em);
   margin-left: calc(50% - 50cqi);
   box-sizing: border-box;
   padding-left: 0.02em;
   font-family: "Bodoni Moda", "Times New Roman", serif;
   font-weight: 500;
   font-size: min(5.4rem, 11cqi, calc((100cqi - 1.5rem) / 4.8));
-  line-height: 1.08;
+  line-height: 1;
+  /* Trim to cap and descender, then offset the bottom so the ink gap above the caps matches the ink gap below the descenders at both title sizes. */
+  text-box-trim: trim-both;
+  text-box-edge: cap text;
   letter-spacing: 0.02em;
   text-align: center;
   white-space: nowrap;
 }
 
 .category-topic {
-  margin: 0.2rem 0 0;
+  margin: 0;
   font-size: 1.12rem;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.02em;
+}
+
+@supports not (text-box-trim: trim-both) {
+  .category-intro h1 {
+    margin: 0.7rem 0 0.2rem;
+    margin-left: calc(50% - 50cqi);
+    line-height: 1.08;
+  }
+
+  .category-topic {
+    margin: 0.2rem 0 0;
+  }
 }
 
 .category-reason {
