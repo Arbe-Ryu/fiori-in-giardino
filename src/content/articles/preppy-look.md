@@ -6,8 +6,8 @@ summary: "버튼다운 셔츠와 네이비 블레이저, 치노와 페니 로퍼
 author: "편집부"
 authorRole: "스타일 에디터"
 hero: ../../assets/articles/preppy-look/hero.png
-heroAlt: "흰 수채화 종이 위에 그린 수채화 정물. 오른쪽에는 노란 수염이 있는 보랏빛 붓꽃 한 송이와 칼 모양 잎이 서 있고, 왼쪽에는 단추로 칼라 끝을 고정한 하늘색 옥스퍼드 버튼다운 셔츠가 접혀 있으며, 그 아래에 갈색 페니 로퍼 한 짝과 사진이 붙은 연두색 표지의 사진집이 놓여 있다."
-heroCaption: "보랏빛 붓꽃 한 줄기 곁에 접어 둔 옥스퍼드 버튼다운 셔츠와 페니 로퍼, 오래된 사진집을 수채화로 그렸다."
+heroAlt: "네이비 엠블럼 블레이저와 타탄체크 스커트를 입고 석조 계단에 앉은 여성"
+heroCaption: "프레피룩: 엠블럼 블레이저, 셔츠 칼라, 타탄 스커트, 니삭스"
 blogUrl: "https://fioriingiardino.wordpress.com/2026/11/11/preppy-look/"
 topics:
   - 프레피룩
