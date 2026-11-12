@@ -1,7 +1,6 @@
 ---
 import { menus, type MenuSlug } from "../lib/menus";
 import { flowerForDate, formatSeoulDate } from "../lib/dates";
-import Flower from "./Flower.astro";
 
 interface Props {
   currentMenu?: MenuSlug;
@@ -11,8 +10,6 @@ const { currentMenu } = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isHome = pathname === "/";
 const today = flowerForDate();
-const todayIndex = menus.findIndex((menu) => menu.slug === today.slug);
-const companion = menus[(todayIndex + 3) % menus.length] ?? menus[0];
 const edition = formatSeoulDate();
 ---
 
@@ -27,10 +24,6 @@ const edition = formatSeoulDate();
   </div>
   <div class="wrap">
     <div class:list={["masthead", { "is-compact": !isHome }]}>
-      <div class="masthead-flowers">
-        <Flower name={companion.slug} id="mast-left" class="flower-left" />
-        <Flower name={today.slug} id="mast-right" class="flower-right" />
-      </div>
       <p class="eyebrow">패션 지식 매거진</p>
       {
         isHome ? (
