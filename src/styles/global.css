@@ -689,6 +689,32 @@ figcaption {
   vertical-align: top;
 }
 
+.brand-section {
+  margin-top: 2.6rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--ink);
+}
+
+.brand-section > h2 {
+  margin: 0;
+  color: var(--leaf);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.brand-title {
+  margin: 0.45rem 0 0;
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.brand-section .prose {
+  margin-top: 0.2rem;
+}
+
 .sources {
   margin-top: 2.4rem;
   padding-top: 1rem;

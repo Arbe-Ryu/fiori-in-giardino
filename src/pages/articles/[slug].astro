@@ -1,9 +1,11 @@
 ---
-import { render } from "astro:content";
+import { getEntry, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
+import BrandSection from "../../components/BrandSection.astro";
 import MenuArt from "../../components/MenuArt.astro";
 import { Picture } from "astro:assets";
+import { mergeSources, remapCitations, renderBrandMarkdown } from "../../lib/brand";
 import { articlePath, getArticle, publishedArticles, relatedArticles } from "../../lib/articles";
 import { formatArticleDate, isoDate, readingMinutes } from "../../lib/dates";
 import { menuBySlug } from "../../lib/menus";
@@ -22,6 +24,17 @@ if (!article) throw new Error(`기사를 찾지 못했어요: ${slug}`);
 const menu = menuBySlug(article.data.menu);
 const related = await relatedArticles(article);
 const { Content } = await render(article);
+
+const brandRef = article.data.brand;
+const brandEntry = brandRef ? await getEntry("brands", brandRef.ref) : undefined;
+if (brandRef && !brandEntry) {
+  throw new Error(`브랜드 글을 찾지 못했어요: ${brandRef.ref}`);
+}
+const merged = mergeSources(article.data.sources, brandEntry?.data.sources ?? []);
+const sources = merged.sources;
+const brandHtml = brandEntry
+  ? await renderBrandMarkdown(remapCitations(brandEntry.body ?? "", merged.citationMap))
+  : "";
 const minutes = readingMinutes(article.body ?? "");
 const canonical = new URL(articlePath(article.id), Astro.site ?? Astro.url).href;
 const shareText = encodeURIComponent(article.data.title);
@@ -123,12 +136,26 @@ const jsonLd = article.data.draft
         <Content />
       </div>
 
+      {
+        brandRef && brandEntry && (
+          <BrandSection
+            id={brandRef.id}
+            label={brandRef.label}
+            title={brandEntry.data.title}
+            hero={brandEntry.data.hero}
+            heroAlt={brandEntry.data.heroAlt}
+            heroCaption={brandEntry.data.heroCaption}
+            html={brandHtml}
+          />
+        )
+      }
+
       <section class="sources" aria-labelledby="sources-title">
         <h2 id="sources-title" class="block-title">참고문헌 · 출처</h2>
         {
-          article.data.sources.length > 0 ? (
+          sources.length > 0 ? (
             <ol>
-              {article.data.sources.map((source, index) => (
+              {sources.map((source, index) => (
                 <li id={`source-${index + 1}`}>
                   {source.url ? <a href={source.url}>{source.title}</a> : source.title}
                   {source.note && <span> · {source.note}</span>}
