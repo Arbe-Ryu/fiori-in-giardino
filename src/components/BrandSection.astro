@@ -6,32 +6,44 @@ interface Props {
   id: string;
   label: string;
   title: string;
+  display: string;
+  lede: string;
   hero: ImageMetadata;
   heroAlt: string;
   heroCaption?: string;
   html: string;
 }
 
-const { id, label, title, hero, heroAlt, heroCaption, html } = Astro.props;
-const headingId = `${id}-title`;
+const { id, label, title, display, lede, hero, heroAlt, heroCaption, html } = Astro.props;
 ---
 
-<section class="brand-section" id={id} aria-labelledby={headingId}>
-  <h2 id={headingId}>{label}</h2>
-  <h3 class="brand-title">{title}</h3>
-  <figure class="hero">
-    <Picture
-      src={hero}
-      alt={heroAlt}
-      formats={["avif", "webp"]}
-      fallbackFormat="webp"
-      widths={[640, 960, 1280]}
-      sizes="(min-width: 720px) 42rem, calc(100vw - 2.5rem)"
-      quality={82}
-      loading="lazy"
-      class="art"
-    />
-    {heroCaption && <figcaption>{heroCaption}</figcaption>}
-  </figure>
-  <div class="prose" set:html={html} />
+<section class="brand" id={id} aria-label={label}>
+  <div class="sechead">
+    <h2>Connessioni</h2>
+    <span class="caps">{label}</span>
+  </div>
+  <div class="grid">
+    <div class="pic">
+      <Picture
+        src={hero}
+        alt={heroAlt}
+        formats={["avif", "webp"]}
+        fallbackFormat="webp"
+        widths={[640, 960, 1280]}
+        sizes="(min-width: 900px) 62vw, 100vw"
+        quality={82}
+        loading="lazy"
+        class="art"
+      />
+    </div>
+    <div class="bt rv">
+      <p class="display" aria-hidden="true">{display}</p>
+      <p class="kick caps"><span class="it">{display}</span></p>
+      <h3>{title}</h3>
+      {lede && <p class="s">{lede}</p>}
+      <a class="more caps" href={`#${id}-text`}>연결 기사 읽기</a>
+    </div>
+  </div>
+  {heroCaption && <p class="cap caps" style="padding-inline:0"><b>Plate</b><span style="text-transform:none;letter-spacing:.02em;font-size:.76rem">{heroCaption}</span></p>}
+  <div class="prose" id={`${id}-text`} set:html={html} />
 </section>

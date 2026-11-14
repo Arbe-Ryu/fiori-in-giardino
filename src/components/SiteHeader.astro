@@ -1,57 +1,52 @@
 ---
 import { menus, type MenuSlug } from "../lib/menus";
-import { flowerForDate, formatSeoulDate } from "../lib/dates";
+import { publishedArticles } from "../lib/articles";
+import { editionFrom, numericDate } from "../lib/edition";
 
 interface Props {
   currentMenu?: MenuSlug;
+  home?: boolean;
 }
 
-const { currentMenu } = Astro.props;
+const { currentMenu, home = false } = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isHome = pathname === "/";
-const today = flowerForDate();
-const edition = formatSeoulDate();
+const edition = editionFrom(await publishedArticles());
+const today = edition.flower;
 ---
 
-<header class="site-header">
-  <div class="wrap utility">
-    <p>
-      <time datetime={new Date().toISOString()}>{edition}</time>
-      <span aria-hidden="true"> · </span>
-      오늘의 꽃 <a href={`/${today.slug}`}>{today.name}</a>
-    </p>
-    <a href="/about">소개</a>
-  </div>
-  <div class="wrap">
-    <div class:list={["masthead", { "is-compact": !isHome }]}>
-      <p class="eyebrow">패션 지식 매거진</p>
+{
+  !home && (
+    <header class="ihead caps">
+      <span>{edition.stamp}</span>
+      <a class="wm" href="/">Fiori in giardino</a>
+      <span>
+        {numericDate(edition.date)} · 오늘의 꽃{" "}
+        <a class="it" href={`/${today.slug}`} style="font-size:.95rem;letter-spacing:0;text-transform:none">
+          {today.name}
+        </a>
+      </span>
+    </header>
+  )
+}
+<nav class="nav" aria-label="꽃 메뉴">
+  <div class="in">
+    <a class="mark" href="/">Fiori in giardino</a>
+    <ul>
       {
-        isHome ? (
-          <h1 class="wordmark">Fiori in giardino</h1>
-        ) : (
-          <a class="wordmark" href="/">Fiori in giardino</a>
-        )
+        menus.map((menu) => {
+          const href = `/${menu.slug}`;
+          const current = currentMenu === menu.slug || pathname === href;
+          return (
+            <li>
+              <a href={href} aria-current={current ? "page" : undefined}>
+                <span class="it">{menu.name}</span>
+                <small>{menu.topic}</small>
+              </a>
+            </li>
+          );
+        })
       }
-    </div>
-    <hr class="rule" />
-    <nav class="site-nav" aria-label="꽃 메뉴">
-      <div class="nav-scroll">
-        <ul class="nav-list">
-          {
-            menus.map((menu) => {
-              const href = `/${menu.slug}`;
-              const current = currentMenu === menu.slug || pathname === href;
-              return (
-                <li>
-                  <a href={href} aria-current={current ? "page" : undefined}>
-                    {menu.name}
-                  </a>
-                </li>
-              );
-            })
-          }
-        </ul>
-      </div>
-    </nav>
+    </ul>
+    <a class="caps" href="/about" style="white-space:nowrap">소개</a>
   </div>
-</header>
+</nav>

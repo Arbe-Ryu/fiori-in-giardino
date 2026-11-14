@@ -1,73 +1,234 @@
 ---
+import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
-import ArticleCard from "../components/ArticleCard.astro";
 import MenuArt from "../components/MenuArt.astro";
 import { site } from "../config";
-import { publishedArticles } from "../lib/articles";
-import { flowerForDate } from "../lib/dates";
-import { menus } from "../lib/menus";
+import { publishedArticles, articlePath } from "../lib/articles";
+import { articleCount, closingLine, displayWord, editionFrom, folio, menusByWeekday, numericDate } from "../lib/edition";
+import { readingMinutes } from "../lib/dates";
+import { menuBySlug } from "../lib/menus";
+import type { Article } from "../lib/articles";
 
 const articles = await publishedArticles();
-const [lead, ...rest] = articles;
-const side = rest.slice(0, 2);
-const today = flowerForDate();
-const grouped = menus.map((menu) => ({
-  menu,
-  articles: articles.filter((article) => article.data.menu === menu.slug).slice(0, 3),
-}));
+const edition = editionFrom(articles);
+const [lead, next, ...older] = articles;
+const quote = lead ? closingLine(lead.body ?? "") : "";
+const garden = menusByWeekday();
+
+function credits(article: Article) {
+  const menu = menuBySlug(article.data.menu);
+  return { menu, minutes: readingMinutes(article.body ?? "") };
+}
 ---
 
-<Base title={site.name} description={site.description} engage>
+<Base title={site.name} description={site.description} home engage tintMenu={lead?.data.menu ?? edition.flower.slug}>
   <main id="content">
-    <div class="wrap">
-      <section class="lead" aria-labelledby="issue-title">
-        <h2 id="issue-title" class="sr-only">이번 호</h2>
+    <section class="cover" aria-label="표지">
+      <div class="wash" aria-hidden="true"></div>
+      <div class="breeze" aria-hidden="true"></div>
+      <div class="issue caps">
+        <span>패션 지식 매거진</span>
+        <span class="no">{edition.label}</span>
+        <span>{edition.dateLine}</span>
+      </div>
+      <h1 class="wordmark">Fiori in giardino</h1>
+      <div class="rule2 caps">
+        <span>흰 종이 위에 올리는 패션 지식</span>
+        <span>{edition.season}</span>
+        <span>Edizione del giorno · 오늘의 꽃</span>
+      </div>
+      <div class="lines">
+        <div class="today">
+          <p class="day caps rv d1">{edition.flower.day}요일의 꽃 · {edition.flower.ko}</p>
+          <h2 class="rv d2">{edition.flower.name}</h2>
+          <p class="topic rv d2">{edition.flower.topic}</p>
+          <p class="desc rv d3">{edition.flower.reason}</p>
+        </div>
         {
-          lead ? (
-            <ArticleCard article={lead} level="h2" featured />
-          ) : (
-            <p class="empty">아직 올라온 기사가 없어요. 첫 글이 오면 이 칸이 채워져요.</p>
+          lead && (
+            <div class="headline rv d3">
+              <a href={articlePath(lead.id)}>
+                <span class="caps">La copertina · 오늘의 기사</span><br />
+                <p class="t">{lead.data.title}</p>
+              </a>
+            </div>
           )
         }
-        <div class="lead-side">
-          {side.map((article) => <ArticleCard article={article} />)}
+        <ul class="colines rv d4">
           {
-            side.length < 2 && (
-              <aside class="today-card">
-                <p class="eyebrow">오늘의 꽃</p>
-                <MenuArt menu={today.slug} sizes="(min-width: 960px) 320px, 100vw" widths={[480, 768, 1280]} />
-                <h2>{today.name}</h2>
-                <p>{today.topic}</p>
-                <p>{today.reason}</p>
-                <a class="text-link" href={`/${today.slug}`}>이 꽃의 기사</a>
-              </aside>
-            )
+            articles.slice(1, 4).map((article) => {
+              const menu = menuBySlug(article.data.menu);
+              return (
+                <li>
+                  <a href={articlePath(article.id)}>
+                    <span class="it">{menu.name}</span>
+                    <span class="caps" style="color:#6e6d69">{menu.topic}</span>
+                    <span class="k">{article.data.title}</span>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+      <span class="vert caps" aria-hidden="true">Fiori in giardino — {edition.label} — {edition.monthYear}</span>
+      <span class="folio caps" aria-hidden="true">p. 01</span>
+    </section>
+
+    <div class="wrap">
+      {
+        lead && (
+          <section class="sec" style="margin-top:6rem">
+            <div class="sechead">
+              <h2>La copertina</h2>
+              <span class="caps">이번 호 · p. {folio(articles, lead.id)}</span>
+            </div>
+            <a class="spread" href={articlePath(lead.id)}>
+              <p class="display rv" aria-hidden="true">{displayWord(lead.id)}</p>
+              <div class="pic">
+                {
+                  lead.data.hero ? (
+                    <Picture src={lead.data.hero} alt={lead.data.heroAlt ?? ""} formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 960, 1280]} sizes="(min-width: 900px) 70vw, 100vw" quality={82} loading="eager" class="art" />
+                  ) : (
+                    <MenuArt menu={lead.data.menu} sizes="70vw" loading="eager" />
+                  )
+                }
+              </div>
+              <div class="txt rv">
+                <p class="kick caps">
+                  <span class="it">{credits(lead).menu.name}</span>
+                  <span>{credits(lead).menu.topic}</span>
+                  {lead.data.topics.map((topic) => <span>{topic}</span>)}
+                </p>
+                <h3>{lead.data.title}</h3>
+                <p class="sum">{lead.data.summary}</p>
+                <dl class="credits caps">
+                  <dt>Words</dt><dd>{lead.data.author}{lead.data.authorRole ? ` · ${lead.data.authorRole}` : ""}</dd>
+                  <dt>Date</dt><dd>{numericDate(lead.data.date)}</dd>
+                  <dt>Read</dt><dd>{credits(lead).minutes}분</dd>
+                </dl>
+                <span class="more caps">기사 읽기</span>
+              </div>
+            </a>
+            {lead.data.heroCaption && <p class="cap caps"><b>Plate I</b><span style="text-transform:none;letter-spacing:.02em;font-size:.76rem">{lead.data.heroCaption}</span></p>}
+          </section>
+        )
+      }
+    </div>
+
+    {
+      quote && lead && (
+        <section class="band rv">
+          <blockquote>
+            <span class="q" aria-hidden="true">“</span>
+            <p>{quote}</p>
+            <cite class="caps">『{lead.data.title}』에서</cite>
+          </blockquote>
+        </section>
+      )
+    }
+
+    <div class="wrap">
+      {
+        next && (
+          <section class="sec">
+            <div class="sechead">
+              <h2>{menuBySlug(next.data.menu).name}</h2>
+              <span class="caps">{menuBySlug(next.data.menu).topic} · p. {folio(articles, next.id)}</span>
+            </div>
+            <a class="spread rev" href={articlePath(next.id)}>
+              <p class="display rv" aria-hidden="true">{displayWord(next.id)}</p>
+              <div class="pic">
+                {
+                  next.data.hero ? (
+                    <Picture src={next.data.hero} alt={next.data.heroAlt ?? ""} formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 960, 1280]} sizes="(min-width: 900px) 60vw, 100vw" quality={82} class="art" />
+                  ) : (
+                    <MenuArt menu={next.data.menu} sizes="60vw" />
+                  )
+                }
+              </div>
+              <div class="txt rv">
+                <p class="kick caps">
+                  <span class="it">{menuBySlug(next.data.menu).name}</span>
+                  <span>{menuBySlug(next.data.menu).topic}</span>
+                  {next.data.topics.map((topic) => <span>{topic}</span>)}
+                </p>
+                <h3>{next.data.title}</h3>
+                <p class="sum">{next.data.summary}</p>
+                <dl class="credits caps">
+                  <dt>Words</dt><dd>{next.data.author}{next.data.authorRole ? ` · ${next.data.authorRole}` : ""}</dd>
+                  <dt>Date</dt><dd>{numericDate(next.data.date)}</dd>
+                  <dt>Read</dt><dd>{readingMinutes(next.body ?? "")}분</dd>
+                </dl>
+                <span class="more caps">기사 읽기</span>
+              </div>
+            </a>
+          </section>
+        )
+      }
+
+      {
+        older.length > 0 && (
+          <section class="sec">
+            <div class="sechead">
+              <h2>Ultimi fiori</h2>
+              <span class="caps">최근 기사</span>
+            </div>
+            <div class="duo">
+              {
+                older.map((article) => {
+                  const menu = menuBySlug(article.data.menu);
+                  return (
+                    <a href={articlePath(article.id)} class="rv">
+                      <div class="pic">
+                        {
+                          article.data.hero ? (
+                            <Picture src={article.data.hero} alt={article.data.heroAlt ?? ""} formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 960, 1280]} sizes="(min-width: 900px) 40vw, 100vw" quality={82} class="art" />
+                          ) : (
+                            <MenuArt menu={article.data.menu} sizes="40vw" />
+                          )
+                        }
+                      </div>
+                      <p class="no caps">
+                        <span><span class="it" style="font-size:1rem;letter-spacing:0;text-transform:none;color:#111">{menu.name}</span> &nbsp;{menu.topic}</span>
+                        <span>p. {folio(articles, article.id)}</span>
+                      </p>
+                      <h3>{article.data.title}</h3>
+                      <p class="s">{article.data.summary}</p>
+                    </a>
+                  );
+                })
+              }
+            </div>
+          </section>
+        )
+      }
+
+      <section class="sec">
+        <div class="sechead">
+          <h2>Il giardino</h2>
+          <span class="caps">요일마다 피는 일곱 송이</span>
+        </div>
+        <div class="cal">
+          {
+            garden.map((menu) => {
+              const count = articleCount(articles, menu.slug);
+              const isToday = menu.slug === edition.flower.slug;
+              return (
+                <a href={`/${menu.slug}`} class:list={[{ today: isToday }]}>
+                  <span class="wd caps">{menu.day}요일의 꽃 · {menu.ko}</span>
+                  <div class="pic">
+                    <MenuArt menu={menu.slug} alt="" sizes="180px" widths={[320, 640]} />
+                  </div>
+                  <span class="it">{menu.name}</span>
+                  <span class="kt">{menu.topic}</span>
+                  <span class="n caps">{count === 0 ? "Prossimamente" : isToday ? `오늘의 꽃 · 기사 ${count}편` : `기사 ${count}편`}</span>
+                </a>
+              );
+            })
           }
         </div>
       </section>
-
-      {
-        grouped.map(({ menu, articles: items }) => (
-          <section class="garden-section" aria-labelledby={`section-${menu.slug}`}>
-            <div class="section-head">
-              <h2 id={`section-${menu.slug}`}>
-                {menu.name}
-                <span>{menu.topic}</span>
-              </h2>
-              <a class="section-link" href={`/${menu.slug}`}>더 보기</a>
-            </div>
-            {
-              items.length > 0 ? (
-                <div class="card-grid">
-                  {items.map((article) => <ArticleCard article={article} />)}
-                </div>
-              ) : (
-                <p class="empty">아직 이 꽃의 기사가 없어요.</p>
-              )
-            }
-          </section>
-        ))
-      }
     </div>
   </main>
 </Base>

@@ -69,6 +69,7 @@ const brands = defineCollection({
     z
       .object({
         title: z.string().trim().min(1),
+        summary: optionalText,
         hero: image(),
         heroAlt: z.string().trim().min(1),
         heroCaption: optionalText,

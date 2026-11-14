@@ -1,47 +1,17 @@
 ---
 import { menus } from "../lib/menus";
-import { site, socials } from "../config";
-import MenuArt from "./MenuArt.astro";
+import { site } from "../config";
 ---
 
-<footer class="site-footer">
-  <div class="wrap">
-    <ul class="flower-band">
-      {
-        menus.map((menu) => (
-          <li>
-            <a href={`/${menu.slug}`}>
-              <MenuArt
-                menu={menu.slug}
-                alt=""
-                sizes="72px"
-                widths={[160, 320]}
-                loading="eager"
-                class="thumb"
-              />
-              <span>{menu.name}</span>
-            </a>
-          </li>
-        ))
-      }
+<footer class="foot">
+  <div class="row">
+    <ul>
+      {menus.map((menu) => (
+        <li><a class="it" href={`/${menu.slug}`}>{menu.name}</a></li>
+      ))}
+      <li><a class="caps" href="/about">소개</a></li>
     </ul>
-    <nav class="footer-nav" aria-label="바닥 메뉴">
-      <ul>
-        <li><a href="/about">소개</a></li>
-        {
-          socials.map((item) => (
-            <li>
-              <a href={item.href} rel="me noopener noreferrer">{item.label}</a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-    <p class="colophon">{site.name}. 흰 종이 위에 올리는 패션 지식.</p>
-    {
-      socials.length === 0 && (
-        <p class="social-note">인스타그램, 링크드인, 블로그 주소는 연결되면 여기에 표시돼요. 글 끝의 요약 카드는 기사마다 따로 붙여요.</p>
-      )
-    }
+    <p>{site.name}. 흰 종이 위에 올리는 패션 지식.</p>
   </div>
+  <a class="wordmark" href="/" aria-label="Fiori in giardino 홈">Fiori in giardino</a>
 </footer>
