@@ -36,6 +36,14 @@ const { id, label, title, display, lede, hero, heroAlt, heroCaption, html } = As
         class="art"
       />
     </div>
+    {
+      heroCaption && (
+        <p class="cap">
+          <b>Plate</b>
+          <span>{heroCaption}</span>
+        </p>
+      )
+    }
     <div class="bt rv">
       <p class="display" aria-hidden="true">{display}</p>
       <p class="kick caps"><span class="it">{display}</span></p>
@@ -44,6 +52,5 @@ const { id, label, title, display, lede, hero, heroAlt, heroCaption, html } = As
       <a class="more caps" href={`#${id}-text`}>연결 기사 읽기</a>
     </div>
   </div>
-  {heroCaption && <p class="cap caps" style="padding-inline:0"><b>Plate</b><span style="text-transform:none;letter-spacing:.02em;font-size:.76rem">{heroCaption}</span></p>}
   <div class="prose" id={`${id}-text`} set:html={html} />
 </section>
