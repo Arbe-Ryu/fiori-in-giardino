@@ -8,6 +8,12 @@ const optionalText = z
   .optional()
   .transform((value) => (value ? value : undefined));
 
+const sourceSchema = z.object({
+  title: z.string().trim().min(1),
+  url: z.url().optional(),
+  note: z.string().trim().optional(),
+});
+
 const articles = defineCollection({
   loader: glob({
     pattern: "**/*.{md,mdx}",
@@ -31,15 +37,14 @@ const articles = defineCollection({
         .optional()
         .transform((value) => (value ? value : undefined))
         .pipe(z.url().optional()),
-      sources: z
-        .array(
-          z.object({
-            title: z.string().trim().min(1),
-            url: z.url().optional(),
-            note: z.string().trim().optional(),
-          }),
-        )
-        .default([]),
+      sources: z.array(sourceSchema).default([]),
+      brand: z
+        .object({
+          id: z.string().trim().min(1),
+          label: z.string().trim().min(1),
+          ref: z.string().trim().min(1),
+        })
+        .optional(),
       topics: z.array(z.string().trim().min(1)).default([]),
       points: z.array(z.string().trim().min(1)).default([]),
       draft: z.boolean().default(false),
@@ -55,4 +60,21 @@ const articles = defineCollection({
     }),
 });
 
-export const collections = { articles };
+const brands = defineCollection({
+  loader: glob({
+    pattern: "**/*.{md,mdx}",
+    base: "./src/content/brands",
+  }),
+  schema: ({ image }) =>
+    z
+      .object({
+        title: z.string().trim().min(1),
+        hero: image(),
+        heroAlt: z.string().trim().min(1),
+        heroCaption: optionalText,
+        sources: z.array(sourceSchema).default([]),
+      })
+      .strict(),
+});
+
+export const collections = { articles, brands };
