@@ -1,13 +1,13 @@
 ---
 import { getEntry, render } from "astro:content";
+import { Picture } from "astro:assets";
 import Base from "../../layouts/Base.astro";
-import ArticleCard from "../../components/ArticleCard.astro";
 import BrandSection from "../../components/BrandSection.astro";
 import MenuArt from "../../components/MenuArt.astro";
-import { Picture } from "astro:assets";
 import { mergeSources, remapCitations, renderBrandMarkdown } from "../../lib/brand";
-import { articlePath, getArticle, publishedArticles, relatedArticles } from "../../lib/articles";
-import { formatArticleDate, isoDate, readingMinutes } from "../../lib/dates";
+import { articlePath, getArticle, publishedArticles } from "../../lib/articles";
+import { readingMinutes } from "../../lib/dates";
+import { displayWord, editionFrom, folio, numericDate } from "../../lib/edition";
 import { menuBySlug } from "../../lib/menus";
 import { site } from "../../config";
 
@@ -21,21 +21,24 @@ if (!slug) throw new Error("기사 주소가 없어요.");
 const article = await getArticle(slug);
 if (!article) throw new Error(`기사를 찾지 못했어요: ${slug}`);
 
+const all = await publishedArticles();
+const edition = editionFrom(all);
 const menu = menuBySlug(article.data.menu);
-const related = await relatedArticles(article);
-const { Content } = await render(article);
+const { Content, headings } = await render(article);
+const toc = headings.filter((heading) => heading.depth === 2);
 
 const brandRef = article.data.brand;
 const brandEntry = brandRef ? await getEntry("brands", brandRef.ref) : undefined;
-if (brandRef && !brandEntry) {
-  throw new Error(`브랜드 글을 찾지 못했어요: ${brandRef.ref}`);
-}
+if (brandRef && !brandEntry) throw new Error(`브랜드 글을 찾지 못했어요: ${brandRef.ref}`);
 const merged = mergeSources(article.data.sources, brandEntry?.data.sources ?? []);
 const sources = merged.sources;
 const brandHtml = brandEntry
   ? await renderBrandMarkdown(remapCitations(brandEntry.body ?? "", merged.citationMap))
   : "";
+const brandLede = brandEntry?.data.summary ?? "";
 const minutes = readingMinutes(article.body ?? "");
+const page = folio(all, article.id);
+const next = all.filter((item) => item.id !== article.id).slice(0, 2);
 const canonical = new URL(articlePath(article.id), Astro.site ?? Astro.url).href;
 const shareText = encodeURIComponent(article.data.title);
 const shareUrl = encodeURIComponent(canonical);
@@ -64,76 +67,98 @@ const jsonLd = article.data.draft
   noindex={article.data.draft}
   currentMenu={menu.slug}
   engage
+  progress
+  tintMenu={menu.slug}
 >
   <main id="content">
-    <article class="wrap article" data-article-slug={article.id} style={`--wash:${menu.color}`}>
+    <article data-article-slug={article.id}>
+      <header class="opener">
+        <div class="txt">
+          <div>
+            {
+              article.data.draft && (
+                <p class="draft-note caps" role="note">초고 · 자리표시 글이에요. 확인하지 않은 사실과 출처는 들어 있지 않아요.</p>
+              )
+            }
+            <p class="kick caps">
+              <span class="it">{menu.name}</span>
+              <span>{menu.topic}</span>
+              {article.data.topics.map((topic) => <span>{topic}</span>)}
+              {page && <span>p. {page}</span>}
+            </p>
+            <p class="display rv d1" aria-hidden="true">{displayWord(article.id)}</p>
+            <h1 class="rv d2">{article.data.title}</h1>
+            <p class="stand rv d3">{article.data.summary}</p>
+          </div>
+          <dl class="credits caps">
+            <dt>Words</dt>
+            <dd>{article.data.author}{article.data.authorRole ? ` · ${article.data.authorRole}` : ""}</dd>
+            <dt>Date</dt>
+            <dd>{numericDate(article.data.date)}</dd>
+            <dt>Read</dt>
+            <dd>{minutes}분</dd>
+            <div class="viewrow" data-view-inline hidden>
+              <dt>Views</dt>
+              <dd>조회 <span data-view-count>0</span></dd>
+            </div>
+          </dl>
+        </div>
+        <div class="pic">
+          {
+            article.data.hero ? (
+              <Picture
+                src={article.data.hero}
+                alt={article.data.heroAlt ?? ""}
+                formats={["avif", "webp"]}
+                fallbackFormat="webp"
+                widths={[640, 960, 1280]}
+                sizes="(min-width: 900px) 58vw, 100vw"
+                quality={82}
+                loading="eager"
+                class="art"
+              />
+            ) : (
+              <MenuArt menu={menu.slug} sizes="58vw" loading="eager" />
+            )
+          }
+        </div>
+      </header>
       {
-        article.data.draft && (
-          <p class="draft-banner" role="note">초고 · 자리표시 글이에요. 확인하지 않은 사실과 출처는 들어 있지 않아요.</p>
+        article.data.heroCaption && (
+          <p class="plate caps">
+            <span>Plate I · Illustrazione ad acquerello</span>
+            <span>{article.data.heroCaption}</span>
+          </p>
         )
       }
-      <p class="article-kicker">
-        <a href={`/${menu.slug}`}>{menu.name}</a>
-        <span aria-hidden="true">·</span>
-        <span>{menu.topic}</span>
-        {
-          article.data.topics.map((topic) => (
-            <>
-              <span aria-hidden="true">·</span>
-              <span>{topic}</span>
-            </>
-          ))
-        }
-      </p>
-      <h1>{article.data.title}</h1>
-      <p class="byline">
-        <span>{article.data.author}</span>
-        {article.data.authorRole && <span> · {article.data.authorRole}</span>}
-        <span>
-          {" "}· <time datetime={isoDate(article.data.date)}>{formatArticleDate(article.data.date)}</time>
-        </span>
-        <span> · 읽는 시간 {minutes}분</span>
-        <span data-view-inline hidden> · 조회 <span data-view-count>0</span></span>
-      </p>
 
-      <figure class="hero">
+      <div class="abody">
         {
-          article.data.hero ? (
-            <Picture
-              src={article.data.hero}
-              alt={article.data.heroAlt ?? ""}
-              formats={["avif", "webp"]}
-              fallbackFormat="webp"
-              widths={[640, 960, 1280]}
-              sizes="(min-width: 720px) 42rem, calc(100vw - 2.5rem)"
-              quality={82}
-              loading="eager"
-              class="art"
-            />
-          ) : (
-            <MenuArt
-              menu={menu.slug}
-              sizes="(min-width: 720px) 42rem, calc(100vw - 2.5rem)"
-              loading="eager"
-            />
+          toc.length > 0 && (
+            <nav class="toc" aria-label="목차">
+              <h2 class="caps">Sommario</h2>
+              <ol>
+                {toc.map((heading) => (
+                  <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+                ))}
+              </ol>
+            </nav>
           )
         }
-        {article.data.heroCaption && <figcaption>{article.data.heroCaption}</figcaption>}
-      </figure>
-
-      {
-        article.data.points.length > 0 && (
-          <section class="points" aria-labelledby="points-title">
-            <h2 id="points-title">이 글에서 다루는 것</h2>
-            <ol>
-              {article.data.points.map((point) => <li>{point}</li>)}
-            </ol>
-          </section>
-        )
-      }
-
-      <div class="prose">
-        <Content />
+        <div class="prose">
+          {
+            article.data.points.length > 0 && (
+              <>
+                <p class="caps" style="color:var(--soft)">이 글에서 다루는 것</p>
+                <ul>
+                  {article.data.points.map((point) => <li>{point}</li>)}
+                </ul>
+              </>
+            )
+          }
+          <Content />
+        </div>
+        <p class="side caps">{menu.name} — {edition.label}</p>
       </div>
 
       {
@@ -142,6 +167,8 @@ const jsonLd = article.data.draft
             id={brandRef.id}
             label={brandRef.label}
             title={brandEntry.data.title}
+            display={displayWord(brandRef.ref)}
+            lede={brandLede ?? ""}
             hero={brandEntry.data.hero}
             heroAlt={brandEntry.data.heroAlt}
             heroCaption={brandEntry.data.heroCaption}
@@ -151,7 +178,7 @@ const jsonLd = article.data.draft
       }
 
       <section class="sources" aria-labelledby="sources-title">
-        <h2 id="sources-title" class="block-title">참고문헌 · 출처</h2>
+        <h2 id="sources-title" class="caps">참고문헌 · 출처</h2>
         {
           sources.length > 0 ? (
             <ol>
@@ -163,16 +190,23 @@ const jsonLd = article.data.draft
               ))}
             </ol>
           ) : (
-            <p>
-              {article.data.draft
-                ? "이 초고에는 아직 출처가 없어요. 발행 글에는 학술 자료와 기관 자료를 적어요."
-                : "출처를 정리하는 중이에요."}
-            </p>
+            <p>{article.data.draft ? "이 초고에는 아직 출처가 없어요." : "출처를 정리하는 중이에요."}</p>
           )
         }
       </section>
 
-      <div class="share">
+      {
+        article.data.blogUrl && (
+          <div class="pad">
+            <a class="blog" href={article.data.blogUrl}>
+              <span class="caps">블로그에서 쉽게 읽기</span>
+              <strong>요약 글로 이동</strong>
+            </a>
+          </div>
+        )
+      }
+
+      <div class="tools pad">
         <button type="button" class="like" data-like hidden aria-pressed="false">
           <span aria-hidden="true" data-heart>♡</span>
           <span data-like-label>좋아요</span>
@@ -185,37 +219,46 @@ const jsonLd = article.data.draft
         <a data-share-in href={linkedInHref} target="_blank" rel="noopener noreferrer">링크드인</a>
         <p class="share-status" data-share-status role="status"></p>
       </div>
+    </article>
 
-      {
-        article.data.blogUrl && (
-          <a class="blog-card" href={article.data.blogUrl}>
-            <span>블로그에서 쉽게 읽기</span>
-            <strong>요약 글로 이동</strong>
-          </a>
-        )
-      }
-
-      {
-        related.length > 0 && (
-          <section class="related" aria-labelledby="related-title">
-            <h2 id="related-title">같은 꽃의 다른 기사</h2>
-            <div class="card-grid">
-              {related.map((item) => <ArticleCard article={item} />)}
+    {
+      next.length > 0 && (
+        <div class="wrap">
+          <section class="sec">
+            <div class="sechead">
+              <h2>Continua a leggere</h2>
+              <span class="caps">다음으로 읽기</span>
+            </div>
+            <div class="duo">
+              {
+                next.map((item) => {
+                  const itemMenu = menuBySlug(item.data.menu);
+                  return (
+                    <a href={articlePath(item.id)} class="rv">
+                      <div class="pic">
+                        {
+                          item.data.hero ? (
+                            <Picture src={item.data.hero} alt={item.data.heroAlt ?? ""} formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 960]} sizes="(min-width: 900px) 40vw, 100vw" quality={82} class="art" />
+                          ) : (
+                            <MenuArt menu={item.data.menu} sizes="40vw" />
+                          )
+                        }
+                      </div>
+                      <p class="no caps">
+                        <span><span class="it" style="font-size:1rem;letter-spacing:0;text-transform:none;color:#111">{itemMenu.name}</span> &nbsp;{itemMenu.topic}</span>
+                        <span>p. {folio(all, item.id)}</span>
+                      </p>
+                      <h3>{item.data.title}</h3>
+                      <p class="s">{item.data.summary}</p>
+                    </a>
+                  );
+                })
+              }
             </div>
           </section>
-        )
-      }
-
-      <div class="dock" aria-label="기사 도구">
-        <button type="button" class="like" data-like hidden aria-pressed="false">
-          <span aria-hidden="true" data-heart>♡</span>
-          <span data-like-label>좋아요</span>
-        </button>
-        <button type="button" data-native-share hidden>공유</button>
-        <button type="button" data-copy>링크 복사</button>
-        <button type="button" data-kakao>카카오톡</button>
-      </div>
-    </article>
+        </div>
+      )
+    }
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
   </main>
 </Base>
