@@ -1,0 +1,14 @@
+---
+import Category from "../[menu].astro";
+import { menus, menuBySlug } from "../../lib/menus";
+
+export function getStaticPaths() {
+  return menus.map((menu) => ({ params: { menu: menu.slug } }));
+}
+
+const slug = Astro.params.menu;
+if (!slug) throw new Error("Missing menu.");
+const menu = menuBySlug(slug);
+---
+
+<Category locale="en" menu={menu} />

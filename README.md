@@ -125,6 +125,21 @@ draft: false
 
 `draft: true`인 글은 사이트에 **초고** 배너와 함께 보이지만 `noindex`이고, 사이트맵과 RSS에는 들어가지 않아요. 발행할 때 `draft: false`로 바꿔요. 초고를 화면에서도 빼려면 `src/config.ts`의 `showDrafts`를 `false`로 바꿔요.
 
+### 영어판 기사
+
+한국어 주소는 그대로 두고, 같은 글을 영어로 올리려면 **같은 파일 이름**으로 옆에 하나 더 만들어요.
+
+| 언어 | 파일 | 주소 |
+| --- | --- | --- |
+| 한국어 | `src/content/articles/<slug>.md` | `/articles/<slug>` |
+| 영어 | `src/content/articles-en/<slug>.md` | `/en/articles/<slug>` |
+
+예: `src/content/articles/nylon.md` 옆에 `src/content/articles-en/nylon.md`를 두면 `/en/articles/nylon`이 생겨요. 프런트매터 항목은 한국어 파일과 같아요. `hero` 경로는 기사 폴더와 깊이가 같아서 그대로 `../../assets/articles/<slug>/hero.png`예요. 그림 파일은 공유해요. `title`, `summary`, `heroAlt`, `heroCaption`, `authorRole`, `topics`, `points`, 본문은 영어로 적고, `sources`의 제목과 `url`은 한국어 파일과 같게 둬요. 인용 번호 `[1]`은 그 파일의 `sources` 순서와 맞춰요. 본문에서 다른 기사를 가리킬 때는 `/en/articles/<slug>`를 써요.
+
+브랜드 연결 기사도 같아요. 한국어 `src/content/brands/<ref>.md` 옆에 `src/content/brands-en/<ref>.md`를 두고, 영어 기사의 `brand.ref`는 같은 `ref`를 가리켜요. 브랜드 스키마도 같고, 히어로 경로는 `../../assets/brands/<ref>/hero.png`예요.
+
+영어 파일이 없으면 그 글의 `/en/articles/<slug>`는 만들어지지 않아요. 매일 글을 올릴 때 한국어 파일과 영어 파일을 함께 넣어요.
+
 커밋해서 `main`에 푸시하면 Cloudflare Pages가 다시 빌드해요. 하루 한 편이면 파일 하나와 배포 한 번이에요. 블로그 요약 주소는 발행된 뒤에 `blogUrl`을 채워 한 번 더 배포하면 기사 끝에 카드가 붙어요.
 
 ### 꽃 메뉴

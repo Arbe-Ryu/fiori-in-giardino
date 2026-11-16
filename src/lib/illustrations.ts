@@ -27,3 +27,13 @@ export const illustrationAlt: Record<MenuSlug, string> = {
   tulipano: "흰 종이 위, 컵 모양 튤립과 넓은 잎 수채화",
   orchidea: "흰 종이 위, 휘어진 줄기의 난초 수채화",
 };
+
+export const illustrationAltEn: Record<MenuSlug, string> = {
+  lino: "Watercolor of sky-blue flax flowers at the tip of a slender stem, on white paper",
+  girasole: "Watercolor of a single sunflower, tipped slightly, on white paper",
+  cosmea: "Watercolor of cosmos stirred by the wind, on white paper",
+  giaggiolo: "Watercolor of an iris with drooping petals and sword-shaped leaves, on white paper",
+  rosa: "Watercolor of a half-open rose and a bud, on white paper",
+  tulipano: "Watercolor of a cup-shaped tulip and a broad leaf, on white paper",
+  orchidea: "Watercolor of an orchid on a curved stem, on white paper",
+};

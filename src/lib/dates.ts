@@ -48,12 +48,16 @@ export function isoDate(date: Date) {
   return date.toISOString().slice(0, 10);
 }
 
-export function readingMinutes(markdown: string) {
+export function readingMinutes(markdown: string, locale: "ko" | "en" = "ko") {
   const text = markdown
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/!\[[^\]]*]\([^)]*\)/g, " ")
     .replace(/\[[^\]]*]\([^)]*\)/g, " ")
     .replace(/[#>*_~`-]/g, " ");
+  if (locale === "en") {
+    const words = text.split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.round(words / 230));
+  }
   const chars = text.replace(/\s/g, "").length;
   return Math.max(1, Math.round(chars / 450));
 }

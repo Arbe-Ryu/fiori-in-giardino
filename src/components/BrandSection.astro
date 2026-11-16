@@ -2,6 +2,9 @@
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
+import type { Locale } from "../lib/i18n";
+import { copy } from "../lib/i18n";
+
 interface Props {
   id: string;
   label: string;
@@ -12,9 +15,11 @@ interface Props {
   heroAlt: string;
   heroCaption?: string;
   html: string;
+  locale?: Locale;
 }
 
-const { id, label, title, display, lede, hero, heroAlt, heroCaption, html } = Astro.props;
+const { id, label, title, display, lede, hero, heroAlt, heroCaption, html, locale = "ko" } = Astro.props;
+const t = copy[locale];
 ---
 
 <section class="brand" id={id} aria-label={label}>
@@ -49,7 +54,7 @@ const { id, label, title, display, lede, hero, heroAlt, heroCaption, html } = As
       <p class="kick caps"><span class="it">{display}</span></p>
       <h3>{title}</h3>
       {lede && <p class="s">{lede}</p>}
-      <a class="more caps" href={`#${id}-text`}>연결 기사 읽기</a>
+      <a class="more caps" href={`#${id}-text`}>{t.readBrand}</a>
     </div>
   </div>
   <div class="prose" id={`${id}-text`} set:html={html} />

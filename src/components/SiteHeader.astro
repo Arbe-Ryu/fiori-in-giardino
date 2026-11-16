@@ -2,51 +2,66 @@
 import { menus, type MenuSlug } from "../lib/menus";
 import { publishedArticles } from "../lib/articles";
 import { editionFrom, numericDate } from "../lib/edition";
+import { copy, menuText, withLocale, type Locale } from "../lib/i18n";
 
 interface Props {
   currentMenu?: MenuSlug;
   home?: boolean;
+  locale?: Locale;
 }
 
-const { currentMenu, home = false } = Astro.props;
+const { currentMenu, home = false, locale = "ko" } = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
-const edition = editionFrom(await publishedArticles());
+const edition = editionFrom(await publishedArticles(locale), locale);
 const today = edition.flower;
+const todayText = menuText(today, locale);
+const t = copy[locale];
+const homeHref = withLocale("/", locale);
+const aboutHref = withLocale("/about", locale);
+const koHref = withLocale(pathname, "ko");
+const enHref = withLocale(pathname, "en");
 ---
 
 {
   !home && (
     <header class="ihead caps">
       <span>{edition.stamp}</span>
-      <a class="wm" href="/">Fiori in giardino</a>
+      <a class="wm" href={homeHref}>Fiori in giardino</a>
       <span>
-        {numericDate(edition.date)} · 오늘의 꽃{" "}
-        <a class="it" href={`/${today.slug}`} style="font-size:.95rem;letter-spacing:0;text-transform:none">
+        {numericDate(edition.date)} · {t.todayFlower}{" "}
+        <a class="it" href={withLocale(`/${today.slug}`, locale)} style="font-size:.95rem;letter-spacing:0;text-transform:none">
           {today.name}
         </a>
       </span>
     </header>
   )
 }
-<nav class="nav" aria-label="꽃 메뉴">
+<nav class="nav" aria-label={t.navLabel}>
   <div class="in">
-    <a class="mark" href="/">Fiori in giardino</a>
+    <a class="mark" href={homeHref}>Fiori in giardino</a>
     <ul>
       {
         menus.map((menu) => {
-          const href = `/${menu.slug}`;
+          const href = withLocale(`/${menu.slug}`, locale);
+          const text = menuText(menu, locale);
           const current = currentMenu === menu.slug || pathname === href;
           return (
             <li>
               <a href={href} aria-current={current ? "page" : undefined}>
                 <span class="it">{menu.name}</span>
-                <small>{menu.topic}</small>
+                <small>{text.topic}</small>
               </a>
             </li>
           );
         })
       }
     </ul>
-    <a class="caps" href="/about" style="white-space:nowrap">소개</a>
+    <div class="nav-tools">
+      <a class="caps" href={aboutHref} style="white-space:nowrap">{t.about}</a>
+      <span class="lang-switch" role="group" aria-label={t.langLabel}>
+        <a href={koHref} hreflang="ko" lang="ko" data-set-lang="ko" aria-current={locale === "ko" ? "true" : undefined}>KO</a>
+        <a href={enHref} hreflang="en" lang="en" data-set-lang="en" aria-current={locale === "en" ? "true" : undefined}>EN</a>
+      </span>
+    </div>
   </div>
 </nav>

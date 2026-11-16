@@ -14,13 +14,8 @@ const sourceSchema = z.object({
   note: z.string().trim().optional(),
 });
 
-const articles = defineCollection({
-  loader: glob({
-    pattern: "**/*.{md,mdx}",
-    base: "./src/content/articles",
-  }),
-  schema: ({ image }) =>
-    z
+function articleSchema(image: () => z.ZodTypeAny) {
+  return z
     .object({
       title: z.string().trim().min(1),
       menu: z.enum(menuSlugs),
@@ -57,7 +52,36 @@ const articles = defineCollection({
           message: "hero가 있으면 heroAlt도 적어요.",
         });
       }
-    }),
+    });
+}
+
+function brandSchema(image: () => z.ZodTypeAny) {
+  return z
+    .object({
+      title: z.string().trim().min(1),
+      summary: optionalText,
+      hero: image(),
+      heroAlt: z.string().trim().min(1),
+      heroCaption: optionalText,
+      sources: z.array(sourceSchema).default([]),
+    })
+    .strict();
+}
+
+const articles = defineCollection({
+  loader: glob({
+    pattern: "**/*.{md,mdx}",
+    base: "./src/content/articles",
+  }),
+  schema: ({ image }) => articleSchema(image),
+});
+
+const articlesEn = defineCollection({
+  loader: glob({
+    pattern: "**/*.{md,mdx}",
+    base: "./src/content/articles-en",
+  }),
+  schema: ({ image }) => articleSchema(image),
 });
 
 const brands = defineCollection({
@@ -65,17 +89,15 @@ const brands = defineCollection({
     pattern: "**/*.{md,mdx}",
     base: "./src/content/brands",
   }),
-  schema: ({ image }) =>
-    z
-      .object({
-        title: z.string().trim().min(1),
-        summary: optionalText,
-        hero: image(),
-        heroAlt: z.string().trim().min(1),
-        heroCaption: optionalText,
-        sources: z.array(sourceSchema).default([]),
-      })
-      .strict(),
+  schema: ({ image }) => brandSchema(image),
 });
 
-export const collections = { articles, brands };
+const brandsEn = defineCollection({
+  loader: glob({
+    pattern: "**/*.{md,mdx}",
+    base: "./src/content/brands-en",
+  }),
+  schema: ({ image }) => brandSchema(image),
+});
+
+export const collections = { articles, articlesEn, brands, brandsEn };

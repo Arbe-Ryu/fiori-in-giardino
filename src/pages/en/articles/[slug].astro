@@ -1,0 +1,14 @@
+---
+import Article from "../../articles/[slug].astro";
+import { publishedArticles } from "../../../lib/articles";
+
+export async function getStaticPaths() {
+  const articles = await publishedArticles("en");
+  return articles.map((article) => ({ params: { slug: article.id } }));
+}
+
+const slug = Astro.params.slug;
+if (!slug) throw new Error("Missing article.");
+---
+
+<Article locale="en" slug={slug} />

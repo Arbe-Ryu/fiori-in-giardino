@@ -1,5 +1,6 @@
 import type { Article } from "./articles";
 import { flowerForDate, isoDate } from "./dates";
+import type { Locale } from "./i18n";
 import { menuBySlug, menus, type Menu, type MenuSlug } from "./menus";
 
 const WEEKDAYS = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"] as const;
@@ -16,6 +17,22 @@ const MONTHS = [
   "Ottobre",
   "Novembre",
   "Dicembre",
+] as const;
+
+const EN_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
+const EN_MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ] as const;
 
 const WEEKDAY_ORDER = ["월", "화", "수", "목", "금", "토", "일"] as const;
@@ -48,8 +65,14 @@ export function italianDate(date: Date) {
 }
 
 /** Primavera, Estate, Autunno, Inverno from the edition date. */
-export function seasonName(date: Date) {
+export function seasonName(date: Date, locale: Locale = "ko") {
   const month = date.getUTCMonth() + 1;
+  if (locale === "en") {
+    if (month >= 3 && month <= 5) return "Spring";
+    if (month >= 6 && month <= 8) return "Summer";
+    if (month >= 9 && month <= 11) return "Autumn";
+    return "Winter";
+  }
   if (month >= 3 && month <= 5) return "Primavera";
   if (month >= 6 && month <= 8) return "Estate";
   if (month >= 9 && month <= 11) return "Autunno";
@@ -60,20 +83,29 @@ export function seasonName(date: Date) {
  * N° is the count of distinct publication dates from the first article
  * through the newest one. 2026-11-11 is N° 01 when it is the first date.
  */
-export function editionFrom(articles: Article[]): Edition {
+export function editionFrom(articles: Article[], locale: Locale = "ko"): Edition {
   const dates = [...new Set(articles.map((article) => isoDate(article.data.date)))].sort();
   const iso = dates.at(-1) ?? "2026-11-11";
   const date = utcDate(iso);
   const number = Math.max(1, dates.length);
-  const { weekday, day, month, year } = italianDate(date);
+  const year = date.getUTCFullYear();
   const label = `N° ${padIssue(number)}`;
+  const named =
+    locale === "en"
+      ? {
+          weekday: EN_WEEKDAYS[date.getUTCDay()],
+          day: date.getUTCDate(),
+          month: EN_MONTHS[date.getUTCMonth()],
+        }
+      : italianDate(date);
+  const { weekday, day, month } = named;
   const dateLine = `${weekday} · ${day} ${month} ${year}`;
   return {
     number,
     label,
     stamp: `${label} · ${weekday} ${day} ${month} ${year}`,
     dateLine,
-    season: `${seasonName(date)} ${year}`,
+    season: `${seasonName(date, locale)} ${year}`,
     monthYear: `${month} ${year}`,
     date,
     flower: flowerForDate(date),
