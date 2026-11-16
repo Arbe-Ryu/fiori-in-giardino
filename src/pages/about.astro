@@ -1,10 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
+import { copy, type Locale } from "../lib/i18n";
 
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "ko" } = Astro.props;
 const description = "Information is like flowers, for your beauty.";
 ---
 
-<Base title="소개" description={description} showFooter={false}>
+<Base title={copy[locale].aboutTitle} description={description} showFooter={false} locale={locale}>
   <main id="content" class="about-main">
     <div class="about-scroll" data-about>
       <div class="about-stage">

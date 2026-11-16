@@ -6,49 +6,61 @@ import { site } from "../config";
 import { publishedArticles, articlePath } from "../lib/articles";
 import { articleCount, closingLine, displayWord, editionFrom, folio, menusByWeekday, numericDate } from "../lib/edition";
 import { readingMinutes } from "../lib/dates";
+import { articleCountLabel, copy, menuText, readLabel, type Locale } from "../lib/i18n";
 import { menuBySlug } from "../lib/menus";
 import type { Article } from "../lib/articles";
 
-const articles = await publishedArticles();
-const edition = editionFrom(articles);
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "ko" } = Astro.props;
+const t = copy[locale];
+const articles = await publishedArticles(locale);
+const edition = editionFrom(articles, locale);
+const flower = menuText(edition.flower, locale);
 const [lead, next, ...older] = articles;
 const quote = lead ? closingLine(lead.body ?? "") : "";
 const garden = menusByWeekday();
 
 function credits(article: Article) {
   const menu = menuBySlug(article.data.menu);
-  return { menu, minutes: readingMinutes(article.body ?? "") };
+  return { menu, text: menuText(menu, locale), minutes: readingMinutes(article.body ?? "", locale) };
+}
+
+function href(id: string) {
+  return articlePath(id, locale);
 }
 ---
 
-<Base title={site.name} description={site.description} home engage tintMenu={lead?.data.menu ?? edition.flower.slug}>
+<Base title={site.name} description={t.description} home engage tintMenu={lead?.data.menu ?? edition.flower.slug} locale={locale}>
   <main id="content">
-    <section class="cover" aria-label="표지">
+    <section class="cover" aria-label={t.coverLabel}>
       <div class="wash" aria-hidden="true"></div>
       <div class="breeze" aria-hidden="true"></div>
       <div class="issue caps">
-        <span>패션 지식 매거진</span>
+        <span>{t.masthead}</span>
         <span class="no">{edition.label}</span>
         <span>{edition.dateLine}</span>
       </div>
       <h1 class="wordmark">Fiori in giardino</h1>
       <div class="rule2 caps">
-        <span>흰 종이 위에 올리는 패션 지식</span>
+        <span>{t.tagline}</span>
         <span>{edition.season}</span>
-        <span>Edizione del giorno · 오늘의 꽃</span>
+        <span>{t.editionFlower}</span>
       </div>
       <div class="lines">
         <div class="today">
-          <p class="day caps rv d1">{edition.flower.day}요일의 꽃 · {edition.flower.ko}</p>
+          <p class="day caps rv d1">{flower.dayLine}</p>
           <h2 class="rv d2">{edition.flower.name}</h2>
-          <p class="topic rv d2">{edition.flower.topic}</p>
-          <p class="desc rv d3">{edition.flower.reason}</p>
+          <p class="topic rv d2">{flower.topic}</p>
+          <p class="desc rv d3">{flower.reason}</p>
         </div>
         {
           lead && (
             <div class="headline rv d3">
-              <a href={articlePath(lead.id)}>
-                <span class="caps">La copertina · 오늘의 기사</span><br />
+              <a href={href(lead.id)}>
+                <span class="caps">{t.coverKicker}</span><br />
                 <p class="t">{lead.data.title}</p>
               </a>
             </div>
@@ -58,11 +70,12 @@ function credits(article: Article) {
           {
             articles.slice(1, 4).map((article) => {
               const menu = menuBySlug(article.data.menu);
+              const text = menuText(menu, locale);
               return (
                 <li>
-                  <a href={articlePath(article.id)}>
+                  <a href={href(article.id)}>
                     <span class="it">{menu.name}</span>
-                    <span class="caps" style="color:#6e6d69">{menu.topic}</span>
+                    <span class="caps" style="color:#6e6d69">{text.topic}</span>
                     <span class="k">{article.data.title}</span>
                   </a>
                 </li>
@@ -81,23 +94,23 @@ function credits(article: Article) {
           <section class="sec" style="margin-top:6rem">
             <div class="sechead">
               <h2>La copertina</h2>
-              <span class="caps">이번 호 · p. {folio(articles, lead.id)}</span>
+              <span class="caps">{t.thisIssue} · p. {folio(articles, lead.id)}</span>
             </div>
-            <a class="spread" href={articlePath(lead.id)}>
+            <a class="spread" href={href(lead.id)}>
               <p class="display rv" aria-hidden="true">{displayWord(lead.id)}</p>
               <div class="pic">
                 {
                   lead.data.hero ? (
                     <Picture src={lead.data.hero} alt={lead.data.heroAlt ?? ""} formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 960, 1280]} sizes="(min-width: 900px) 70vw, 100vw" quality={82} loading="eager" class="art" />
                   ) : (
-                    <MenuArt menu={lead.data.menu} sizes="70vw" loading="eager" />
+                    <MenuArt menu={lead.data.menu} locale={locale} sizes="70vw" loading="eager" />
                   )
                 }
               </div>
               <div class="txt rv">
                 <p class="kick caps">
                   <span class="it">{credits(lead).menu.name}</span>
-                  <span>{credits(lead).menu.topic}</span>
+                  <span>{credits(lead).text.topic}</span>
                   {lead.data.topics.map((topic) => <span>{topic}</span>)}
                 </p>
                 <h3>{lead.data.title}</h3>
@@ -105,9 +118,9 @@ function credits(article: Article) {
                 <dl class="credits caps">
                   <dt>Words</dt><dd>{lead.data.author}{lead.data.authorRole ? ` · ${lead.data.authorRole}` : ""}</dd>
                   <dt>Date</dt><dd>{numericDate(lead.data.date)}</dd>
-                  <dt>Read</dt><dd>{credits(lead).minutes}분</dd>
+                  <dt>Read</dt><dd>{readLabel(credits(lead).minutes, locale)}</dd>
                 </dl>
-                <span class="more caps">기사 읽기</span>
+                <span class="more caps">{t.readArticle}</span>
               </div>
             </a>
             {lead.data.heroCaption && <p class="cap"><b>Plate I</b><span>{lead.data.heroCaption}</span></p>}
@@ -122,7 +135,7 @@ function credits(article: Article) {
           <blockquote>
             <span class="q" aria-hidden="true">“</span>
             <p>{quote}</p>
-            <cite class="caps">『{lead.data.title}』에서</cite>
+            <cite class="caps">{t.fromArticle(lead.data.title)}</cite>
           </blockquote>
         </section>
       )
@@ -134,23 +147,23 @@ function credits(article: Article) {
           <section class="sec">
             <div class="sechead">
               <h2>{menuBySlug(next.data.menu).name}</h2>
-              <span class="caps">{menuBySlug(next.data.menu).topic} · p. {folio(articles, next.id)}</span>
+              <span class="caps">{menuText(menuBySlug(next.data.menu), locale).topic} · p. {folio(articles, next.id)}</span>
             </div>
-            <a class="spread rev" href={articlePath(next.id)}>
+            <a class="spread rev" href={href(next.id)}>
               <p class="display rv" aria-hidden="true">{displayWord(next.id)}</p>
               <div class="pic">
                 {
                   next.data.hero ? (
                     <Picture src={next.data.hero} alt={next.data.heroAlt ?? ""} formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 960, 1280]} sizes="(min-width: 900px) 60vw, 100vw" quality={82} class="art" />
                   ) : (
-                    <MenuArt menu={next.data.menu} sizes="60vw" />
+                    <MenuArt menu={next.data.menu} locale={locale} sizes="60vw" />
                   )
                 }
               </div>
               <div class="txt rv">
                 <p class="kick caps">
                   <span class="it">{menuBySlug(next.data.menu).name}</span>
-                  <span>{menuBySlug(next.data.menu).topic}</span>
+                  <span>{menuText(menuBySlug(next.data.menu), locale).topic}</span>
                   {next.data.topics.map((topic) => <span>{topic}</span>)}
                 </p>
                 <h3>{next.data.title}</h3>
@@ -158,9 +171,9 @@ function credits(article: Article) {
                 <dl class="credits caps">
                   <dt>Words</dt><dd>{next.data.author}{next.data.authorRole ? ` · ${next.data.authorRole}` : ""}</dd>
                   <dt>Date</dt><dd>{numericDate(next.data.date)}</dd>
-                  <dt>Read</dt><dd>{readingMinutes(next.body ?? "")}분</dd>
+                  <dt>Read</dt><dd>{readLabel(readingMinutes(next.body ?? "", locale), locale)}</dd>
                 </dl>
-                <span class="more caps">기사 읽기</span>
+                <span class="more caps">{t.readArticle}</span>
               </div>
             </a>
           </section>
@@ -172,25 +185,26 @@ function credits(article: Article) {
           <section class="sec">
             <div class="sechead">
               <h2>Ultimi fiori</h2>
-              <span class="caps">최근 기사</span>
+              <span class="caps">{t.recent}</span>
             </div>
             <div class="duo">
               {
                 older.map((article) => {
                   const menu = menuBySlug(article.data.menu);
+                  const text = menuText(menu, locale);
                   return (
-                    <a href={articlePath(article.id)} class="rv">
+                    <a href={href(article.id)} class="rv">
                       <div class="pic">
                         {
                           article.data.hero ? (
                             <Picture src={article.data.hero} alt={article.data.heroAlt ?? ""} formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 960, 1280]} sizes="(min-width: 900px) 40vw, 100vw" quality={82} class="art" />
                           ) : (
-                            <MenuArt menu={article.data.menu} sizes="40vw" />
+                            <MenuArt menu={article.data.menu} locale={locale} sizes="40vw" />
                           )
                         }
                       </div>
                       <p class="no caps">
-                        <span><span class="it" style="font-size:1rem;letter-spacing:0;text-transform:none;color:#111">{menu.name}</span> &nbsp;{menu.topic}</span>
+                        <span><span class="it" style="font-size:1rem;letter-spacing:0;text-transform:none;color:#111">{menu.name}</span> &nbsp;{text.topic}</span>
                         <span>p. {folio(articles, article.id)}</span>
                       </p>
                       <h3>{article.data.title}</h3>
@@ -207,22 +221,23 @@ function credits(article: Article) {
       <section class="sec">
         <div class="sechead">
           <h2>Il giardino</h2>
-          <span class="caps">요일마다 피는 일곱 송이</span>
+          <span class="caps">{t.gardenCaption}</span>
         </div>
         <div class="cal">
           {
             garden.map((menu) => {
               const count = articleCount(articles, menu.slug);
               const isToday = menu.slug === edition.flower.slug;
+              const text = menuText(menu, locale);
               return (
-                <a href={`/${menu.slug}`} class:list={[{ today: isToday }]}>
-                  <span class="wd caps">{menu.day}요일의 꽃 · {menu.ko}</span>
+                <a href={`/${locale === "en" ? "en/" : ""}${menu.slug}`} class:list={[{ today: isToday }]}>
+                  <span class="wd caps">{text.dayLine}</span>
                   <div class="pic">
-                    <MenuArt menu={menu.slug} alt="" sizes="180px" widths={[320, 640]} />
+                    <MenuArt menu={menu.slug} locale={locale} alt="" sizes="180px" widths={[320, 640]} />
                   </div>
                   <span class="it">{menu.name}</span>
-                  <span class="kt">{menu.topic}</span>
-                  <span class="n caps">{count === 0 ? "Prossimamente" : isToday ? `오늘의 꽃 · 기사 ${count}편` : `기사 ${count}편`}</span>
+                  <span class="kt">{text.topic}</span>
+                  <span class="n caps">{articleCountLabel(count, locale, isToday)}</span>
                 </a>
               );
             })

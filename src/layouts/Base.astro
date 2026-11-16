@@ -5,6 +5,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import { site } from "../config";
 import type { MenuSlug } from "../lib/menus";
 import { menuTint } from "../lib/edition";
+import { absoluteUrl, copy, localeMeta, otherLocale, withLocale, type Locale } from "../lib/i18n";
 
 interface Props {
   title: string;
@@ -18,6 +19,7 @@ interface Props {
   home?: boolean;
   progress?: boolean;
   tintMenu?: MenuSlug;
+  locale?: Locale;
 }
 
 const {
@@ -32,17 +34,25 @@ const {
   home = false,
   progress = false,
   tintMenu,
+  locale = "ko",
 } = Astro.props;
 
+const meta = localeMeta[locale];
+const t = copy[locale];
+const origin = Astro.site ?? Astro.url;
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const canonical = new URL(pathname, origin);
+const image = new URL("/og.png", origin);
+const rss = new URL(locale === "en" ? "/en/rss.xml" : "/rss.xml", origin);
+const koHref = absoluteUrl(withLocale(pathname, "ko"), origin);
+const enHref = absoluteUrl(withLocale(pathname, "en"), origin);
 const fullTitle = title === site.name ? site.name : `${title} · ${site.name}`;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
-const image = new URL("/og.png", Astro.site ?? Astro.url);
-const rss = new URL("/rss.xml", Astro.site ?? Astro.url);
 const tint = menuTint(tintMenu ?? currentMenu ?? "tulipano");
+const alternate = localeMeta[otherLocale(locale)];
 ---
 
 <!doctype html>
-<html lang={site.lang}>
+<html lang={meta.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -51,6 +61,9 @@ const tint = menuTint(tintMenu ?? currentMenu ?? "tulipano");
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ko" href={koHref} />
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="x-default" href={koHref} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href={rss} />
     <link rel="preload" href="/fonts/bodoni-moda-400-italic.woff2" as="font" type="font/woff2" crossorigin />
@@ -59,7 +72,8 @@ const tint = menuTint(tintMenu ?? currentMenu ?? "tulipano");
     <meta name="theme-color" content="#ffffff" />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content={site.locale} />
+    <meta property="og:locale" content={meta.og} />
+    <meta property="og:locale:alternate" content={alternate.og} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -67,7 +81,7 @@ const tint = menuTint(tintMenu ?? currentMenu ?? "tulipano");
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Fiori in giardino, 흰 종이 위의 패션 지식 매거진" />
+    <meta property="og:image:alt" content={t.ogAlt} />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
@@ -75,12 +89,91 @@ const tint = menuTint(tintMenu ?? currentMenu ?? "tulipano");
     <meta name="twitter:image" content={image} />
   </head>
   <body style={`--tint:${tint.tint};--tint-ink:${tint.ink}`}>
-    <a class="skip" href="#content">본문으로 건너뛰기</a>
-    <SiteHeader currentMenu={currentMenu} home={home} />
+    <a class="skip" href="#content">{t.skip}</a>
+    <div class="lang-banner" id="lang-banner" hidden>
+      <p>{copy.en.bannerText}</p>
+      <div class="acts">
+        <a id="lang-banner-go" href={enHref}>{copy.en.bannerGo}</a>
+        <button type="button" id="lang-banner-stay">{copy.en.bannerStay}</button>
+      </div>
+    </div>
+    <SiteHeader currentMenu={currentMenu} home={home} locale={locale} />
     {progress && <div class="progress" aria-hidden="true"></div>}
     <slot />
-    {showFooter && <SiteFooter />}
+    {showFooter && <SiteFooter locale={locale} />}
     <script src="/garden.js" defer></script>
     {engage && <script src="/engagement.js" defer></script>}
+    <script is:inline>
+      (function () {
+        var BOT = /googlebot|bingbot|yandex|baiduspider|duckduckbot|slurp|facebookexternalhit|twitterbot|linkedinbot|yeti|naverbot|daumoa|applebot|semrushbot|ahrefsbot|petalbot|bytespider|gptbot|claudebot|amazonbot|ia_archiver/i;
+        if (BOT.test(navigator.userAgent || "")) return;
+        function readCookie(name) {
+          var match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+          return match ? decodeURIComponent(match[1]) : "";
+        }
+        function setLang(value) {
+          document.cookie = "fiori_lang=" + value + "; Path=/; Max-Age=31536000; SameSite=Lax";
+        }
+        function barePath(path) {
+          if (path === "/en") return "/";
+          if (path.indexOf("/en/") === 0) return path.slice(3) || "/";
+          return path;
+        }
+        function toEn(path) {
+          return path === "/" ? "/en" : "/en" + path;
+        }
+        function toKo(path) {
+          if (path === "/en") return "/";
+          return path.replace(/^\/en/, "") || "/";
+        }
+        document.querySelectorAll("[data-set-lang]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            setLang(el.getAttribute("data-set-lang"));
+          });
+        });
+        var path = location.pathname.replace(/\/$/, "") || "/";
+        var bare = barePath(path);
+        var onEn = path === "/en" || path.indexOf("/en/") === 0;
+        var choice = readCookie("fiori_lang");
+        if (choice === "en" && !onEn) {
+          location.replace(toEn(bare));
+          return;
+        }
+        if (choice === "ko" && onEn) {
+          location.replace(toKo(path));
+          return;
+        }
+        if (choice || onEn) return;
+        var navLang = (navigator.language || "").toLowerCase();
+        var koreanLang = navLang.indexOf("ko") === 0;
+        function showBanner() {
+          var banner = document.getElementById("lang-banner");
+          var go = document.getElementById("lang-banner-go");
+          var stay = document.getElementById("lang-banner-stay");
+          if (!banner || !go || !stay) return;
+          go.setAttribute("href", toEn(bare));
+          banner.hidden = false;
+          stay.addEventListener("click", function () {
+            setLang("ko");
+            banner.hidden = true;
+          });
+          go.addEventListener("click", function () {
+            setLang("en");
+          });
+        }
+        if (!koreanLang) {
+          showBanner();
+          return;
+        }
+        fetch("/api/geo", { credentials: "same-origin" })
+          .then(function (response) {
+            return response.ok ? response.json() : { country: null };
+          })
+          .then(function (data) {
+            if (data && data.country && data.country !== "KR") showBanner();
+          })
+          .catch(function () {});
+      })();
+    </script>
   </body>
 </html>

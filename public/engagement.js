@@ -7,8 +7,27 @@
     return Math.max(0, Math.floor(value));
   }
 
+  var english = document.documentElement.lang === "en";
+  var shareCopy = english
+    ? {
+        like: "Like",
+        unlike: "Unlike",
+        copied: "Link copied.",
+        copyFail: "Couldn't copy. Copy the address from the bar.",
+        kakaoOk: "Link copied. Paste it into a KakaoTalk chat to share.",
+        kakaoFail: "Couldn't copy. Paste the address into KakaoTalk.",
+      }
+    : {
+        like: "좋아요",
+        unlike: "좋아요 취소",
+        copied: "링크를 복사했어요.",
+        copyFail: "복사하지 못했어요. 주소창의 링크를 직접 복사해 주세요.",
+        kakaoOk: "링크를 복사했어요. 카카오톡 대화창에 붙여 넣으면 공유돼요.",
+        kakaoFail: "복사하지 못했어요. 주소창의 링크를 카카오톡에 붙여 주세요.",
+      };
+
   function format(value) {
-    return new Intl.NumberFormat("ko-KR").format(value);
+    return new Intl.NumberFormat(english ? "en-US" : "ko-KR").format(value);
   }
 
   function paintCounts(root, views, likes) {
@@ -33,7 +52,7 @@
       var label = button.querySelector("[data-like-label]");
       var heart = button.querySelector("[data-heart]");
       var node = button.querySelector("[data-like-count]");
-      if (label) label.textContent = liked ? "좋아요 취소" : "좋아요";
+      if (label) label.textContent = liked ? shareCopy.unlike : shareCopy.like;
       if (heart) heart.textContent = liked ? "♥" : "♡";
       if (node) node.textContent = format(likeCount);
     });
@@ -68,14 +87,14 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (button) {
       button.addEventListener("click", function () {
         copyText(pageUrl).then(function (ok) {
-          announce(ok ? "링크를 복사했어요." : "복사하지 못했어요. 주소창의 링크를 직접 복사해 주세요.");
+          announce(ok ? shareCopy.copied : shareCopy.copyFail);
         });
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-kakao]"), function (button) {
       button.addEventListener("click", function () {
         copyText(pageUrl).then(function (ok) {
-          announce(ok ? "링크를 복사했어요. 카카오톡 대화창에 붙여 넣으면 공유돼요." : "복사하지 못했어요. 주소창의 링크를 카카오톡에 붙여 주세요.");
+          announce(ok ? shareCopy.kakaoOk : shareCopy.kakaoFail);
         });
       });
     });

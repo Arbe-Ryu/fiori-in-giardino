@@ -5,6 +5,7 @@ import MenuArt from "../components/MenuArt.astro";
 import { articlesInMenu, articlePath, publishedArticles } from "../lib/articles";
 import { displayWord, editionFrom, folio, menusByWeekday, numericDate, articleCount } from "../lib/edition";
 import { readingMinutes } from "../lib/dates";
+import { articleCountLabel, menuText, readLabel, type Locale } from "../lib/i18n";
 import { menus, type Menu } from "../lib/menus";
 
 export function getStaticPaths() {
@@ -16,12 +17,14 @@ export function getStaticPaths() {
 
 interface Props {
   menu: Menu;
+  locale?: Locale;
 }
 
-const { menu } = Astro.props;
-const articles = await articlesInMenu(menu.slug);
-const all = await publishedArticles();
-const edition = editionFrom(all);
+const { menu, locale = "ko" } = Astro.props;
+const text = menuText(menu, locale);
+const articles = await articlesInMenu(menu.slug, locale);
+const all = await publishedArticles(locale);
+const edition = editionFrom(all, locale);
 const garden = menusByWeekday();
 const italianDay: Record<string, string> = {
   월: "lunedì",
@@ -32,51 +35,55 @@ const italianDay: Record<string, string> = {
   토: "sabato",
   일: "domenica",
 };
-const description = `${menu.name}, ${menu.topic}. ${menu.reason}`;
+const description = `${menu.name}, ${text.topic}. ${text.reason}`;
+const vert =
+  locale === "en"
+    ? `The flower of ${menu.dayEn} — ${edition.label}`
+    : `Il fiore del ${italianDay[menu.day]} — ${edition.label}`;
 ---
 
-<Base title={`${menu.name} · ${menu.topic}`} description={description} currentMenu={menu.slug} engage tintMenu={menu.slug}>
+<Base title={`${menu.name} · ${text.topic}`} description={description} currentMenu={menu.slug} engage tintMenu={menu.slug} locale={locale}>
   <main id="content">
     <section class="chero">
       <div class="pic">
-        <MenuArt menu={menu.slug} sizes="100vw" widths={[640, 960, 1280, 1600]} loading="eager" />
+        <MenuArt menu={menu.slug} locale={locale} sizes="100vw" widths={[640, 960, 1280, 1600]} loading="eager" />
       </div>
       <div class="intro">
-        <p class="day caps rv d1">{menu.day}요일의 꽃 · {menu.ko}</p>
+        <p class="day caps rv d1">{text.dayLine}</p>
         <h1 class="rv d1">{menu.name}</h1>
-        <p class="topic rv d2">{menu.topic}</p>
-        <p class="desc rv d3">{menu.reason}</p>
+        <p class="topic rv d2">{text.topic}</p>
+        <p class="desc rv d3">{text.reason}</p>
       </div>
-      <span class="vert caps">Il fiore del {italianDay[menu.day]} — {edition.label}</span>
-      <span class="folio caps">{menu.scene}</span>
+      <span class="vert caps">{vert}</span>
+      <span class="folio caps">{text.scene}</span>
     </section>
 
     <div class="wrap">
       <section class="sec" style="margin-top:6rem">
         <div class="sechead">
           <h2>Articoli</h2>
-          <span class="caps">{articles.length === 0 ? "Prossimamente" : `기사 ${articles.length}편`}</span>
+          <span class="caps">{articleCountLabel(articles.length, locale)}</span>
         </div>
         {
           articles.length === 0 ? (
-            <p class="empty">아직 이 꽃의 기사가 없어요. 글 파일이 추가되면 이 목록에 올라와요.</p>
+            <p class="empty">{locale === "en" ? "No article under this flower yet. It will appear here when the file is added." : "아직 이 꽃의 기사가 없어요. 글 파일이 추가되면 이 목록에 올라와요."}</p>
           ) : (
             articles.map((article, index) => (
-              <a class:list={["spread", { rev: index % 2 === 1 }]} href={articlePath(article.id)} style={index > 0 ? "margin-top:4.5rem" : undefined}>
+              <a class:list={["spread", { rev: index % 2 === 1 }]} href={articlePath(article.id, locale)} style={index > 0 ? "margin-top:4.5rem" : undefined}>
                 <p class="display rv" aria-hidden="true">{displayWord(article.id)}</p>
                 <div class="pic">
                   {
                     article.data.hero ? (
                       <Picture src={article.data.hero} alt={article.data.heroAlt ?? ""} formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 960, 1280]} sizes="(min-width: 900px) 68vw, 100vw" quality={82} loading={index === 0 ? "eager" : "lazy"} class="art" />
                     ) : (
-                      <MenuArt menu={menu.slug} sizes="68vw" />
+                      <MenuArt menu={menu.slug} locale={locale} sizes="68vw" />
                     )
                   }
                 </div>
                 <div class="txt rv">
                   <p class="kick caps">
                     <span class="it">{menu.name}</span>
-                    <span>{menu.topic}</span>
+                    <span>{text.topic}</span>
                     {article.data.topics.map((topic) => <span>{topic}</span>)}
                   </p>
                   <h3>{article.data.title}</h3>
@@ -84,9 +91,9 @@ const description = `${menu.name}, ${menu.topic}. ${menu.reason}`;
                   <dl class="credits caps">
                     <dt>Words</dt><dd>{article.data.author}{article.data.authorRole ? ` · ${article.data.authorRole}` : ""}</dd>
                     <dt>Date</dt><dd>{numericDate(article.data.date)}</dd>
-                    <dt>Read</dt><dd>{readingMinutes(article.body ?? "")}분</dd>
+                    <dt>Read</dt><dd>{readLabel(readingMinutes(article.body ?? "", locale), locale)}</dd>
                   </dl>
-                  <span class="more caps">기사 읽기</span>
+                  <span class="more caps">{locale === "en" ? "Read the article" : "기사 읽기"}</span>
                 </div>
               </a>
             ))
@@ -97,20 +104,21 @@ const description = `${menu.name}, ${menu.topic}. ${menu.reason}`;
       <section class="sec">
         <div class="sechead">
           <h2>Il giardino</h2>
-          <span class="caps">다른 꽃들</span>
+          <span class="caps">{locale === "en" ? "The other flowers" : "다른 꽃들"}</span>
         </div>
         <div class="cal">
           {
             garden.map((item) => {
               const count = articleCount(all, item.slug);
               const isToday = item.slug === edition.flower.slug;
+              const itemText = menuText(item, locale);
               return (
-                <a href={`/${item.slug}`} class:list={[{ today: isToday }]} aria-current={item.slug === menu.slug ? "page" : undefined}>
-                  <span class="wd caps">{item.day}요일의 꽃 · {item.ko}</span>
-                  <div class="pic"><MenuArt menu={item.slug} alt="" sizes="180px" widths={[320, 640]} /></div>
+                <a href={`/${locale === "en" ? "en/" : ""}${item.slug}`} class:list={[{ today: isToday }]} aria-current={item.slug === menu.slug ? "page" : undefined}>
+                  <span class="wd caps">{itemText.dayLine}</span>
+                  <div class="pic"><MenuArt menu={item.slug} locale={locale} alt="" sizes="180px" widths={[320, 640]} /></div>
                   <span class="it">{item.name}</span>
-                  <span class="kt">{item.topic}</span>
-                  <span class="n caps">{count === 0 ? "Prossimamente" : isToday ? `오늘의 꽃 · 기사 ${count}편` : `기사 ${count}편`}</span>
+                  <span class="kt">{itemText.topic}</span>
+                  <span class="n caps">{articleCountLabel(count, locale, isToday)}</span>
                 </a>
               );
             })

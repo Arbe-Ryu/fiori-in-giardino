@@ -1,17 +1,26 @@
 ---
 import { menus } from "../lib/menus";
 import { site } from "../config";
+import { copy, withLocale, type Locale } from "../lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "ko" } = Astro.props;
+const t = copy[locale];
+const homeHref = withLocale("/", locale);
 ---
 
 <footer class="foot">
   <div class="row">
     <ul>
       {menus.map((menu) => (
-        <li><a class="it" href={`/${menu.slug}`}>{menu.name}</a></li>
+        <li><a class="it" href={withLocale(`/${menu.slug}`, locale)}>{menu.name}</a></li>
       ))}
-      <li><a class="caps" href="/about">소개</a></li>
+      <li><a class="caps" href={withLocale("/about", locale)}>{t.about}</a></li>
     </ul>
-    <p>{site.name}. 흰 종이 위에 올리는 패션 지식.</p>
+    <p>{site.name}. {t.footerLine}</p>
   </div>
-  <a class="wordmark" href="/" aria-label="Fiori in giardino 홈">Fiori in giardino</a>
+  <a class="wordmark" href={homeHref} aria-label={t.homeLabel}>Fiori in giardino</a>
 </footer>

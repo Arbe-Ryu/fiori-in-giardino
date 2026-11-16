@@ -8,6 +8,7 @@ import { mergeSources, remapCitations, renderBrandMarkdown } from "../../lib/bra
 import { articlePath, getArticle, publishedArticles } from "../../lib/articles";
 import { readingMinutes } from "../../lib/dates";
 import { displayWord, editionFrom, folio, numericDate } from "../../lib/edition";
+import { copy, menuText, readLabel, type Locale } from "../../lib/i18n";
 import { menuBySlug } from "../../lib/menus";
 import { site } from "../../config";
 
@@ -16,19 +17,27 @@ export async function getStaticPaths() {
   return articles.map((article) => ({ params: { slug: article.id } }));
 }
 
-const slug = Astro.params.slug;
+interface Props {
+  locale?: Locale;
+  slug?: string;
+}
+
+const locale = Astro.props.locale ?? "ko";
+const t = copy[locale];
+const slug = Astro.props.slug ?? Astro.params.slug;
 if (!slug) throw new Error("기사 주소가 없어요.");
-const article = await getArticle(slug);
+const article = await getArticle(slug, locale);
 if (!article) throw new Error(`기사를 찾지 못했어요: ${slug}`);
 
-const all = await publishedArticles();
-const edition = editionFrom(all);
+const all = await publishedArticles(locale);
+const edition = editionFrom(all, locale);
 const menu = menuBySlug(article.data.menu);
+const text = menuText(menu, locale);
 const { Content, headings } = await render(article);
 const toc = headings.filter((heading) => heading.depth === 2);
 
 const brandRef = article.data.brand;
-const brandEntry = brandRef ? await getEntry("brands", brandRef.ref) : undefined;
+const brandEntry = brandRef ? await getEntry(locale === "en" ? "brandsEn" : "brands", brandRef.ref) : undefined;
 if (brandRef && !brandEntry) throw new Error(`브랜드 글을 찾지 못했어요: ${brandRef.ref}`);
 const merged = mergeSources(article.data.sources, brandEntry?.data.sources ?? []);
 const sources = merged.sources;
@@ -36,10 +45,10 @@ const brandHtml = brandEntry
   ? await renderBrandMarkdown(remapCitations(brandEntry.body ?? "", merged.citationMap))
   : "";
 const brandLede = brandEntry?.data.summary ?? "";
-const minutes = readingMinutes(article.body ?? "");
+const minutes = readingMinutes(article.body ?? "", locale);
 const page = folio(all, article.id);
 const next = all.filter((item) => item.id !== article.id).slice(0, 2);
-const canonical = new URL(articlePath(article.id), Astro.site ?? Astro.url).href;
+const canonical = new URL(articlePath(article.id, locale), Astro.site ?? Astro.url).href;
 const shareText = encodeURIComponent(article.data.title);
 const shareUrl = encodeURIComponent(canonical);
 const xHref = `https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`;
@@ -52,7 +61,7 @@ const jsonLd = article.data.draft
       headline: article.data.title,
       description: article.data.summary,
       datePublished: article.data.date.toISOString(),
-      inLanguage: "ko",
+      inLanguage: locale === "en" ? "en" : "ko",
       author: { "@type": "Organization", name: article.data.author },
       publisher: { "@type": "Organization", name: site.name },
       mainEntityOfPage: canonical,
@@ -69,6 +78,7 @@ const jsonLd = article.data.draft
   engage
   progress
   tintMenu={menu.slug}
+  locale={locale}
 >
   <main id="content">
     <article data-article-slug={article.id}>
@@ -77,12 +87,12 @@ const jsonLd = article.data.draft
           <div>
             {
               article.data.draft && (
-                <p class="draft-note caps" role="note">초고 · 자리표시 글이에요. 확인하지 않은 사실과 출처는 들어 있지 않아요.</p>
+                <p class="draft-note caps" role="note">{t.draftNote}</p>
               )
             }
             <p class="kick caps">
               <span class="it">{menu.name}</span>
-              <span>{menu.topic}</span>
+              <span>{text.topic}</span>
               {article.data.topics.map((topic) => <span>{topic}</span>)}
               {page && <span>p. {page}</span>}
             </p>
@@ -96,10 +106,10 @@ const jsonLd = article.data.draft
             <dt>Date</dt>
             <dd>{numericDate(article.data.date)}</dd>
             <dt>Read</dt>
-            <dd>{minutes}분</dd>
+            <dd>{readLabel(minutes, locale)}</dd>
             <div class="viewrow" data-view-inline hidden>
               <dt>Views</dt>
-              <dd>조회 <span data-view-count>0</span></dd>
+              <dd>{t.views} <span data-view-count>0</span></dd>
             </div>
           </dl>
         </div>
@@ -118,7 +128,7 @@ const jsonLd = article.data.draft
                 class="art"
               />
             ) : (
-              <MenuArt menu={menu.slug} sizes="58vw" loading="eager" />
+              <MenuArt menu={menu.slug} locale={locale} sizes="58vw" loading="eager" />
             )
           }
         </div>
@@ -135,7 +145,7 @@ const jsonLd = article.data.draft
       <div class="abody">
         {
           toc.length > 0 && (
-            <nav class="toc" aria-label="목차">
+            <nav class="toc" aria-label={t.toc}>
               <h2 class="caps">Sommario</h2>
               <ol>
                 {toc.map((heading) => (
@@ -149,7 +159,7 @@ const jsonLd = article.data.draft
           {
             article.data.points.length > 0 && (
               <>
-                <p class="caps" style="color:var(--soft)">이 글에서 다루는 것</p>
+                <p class="caps" style="color:var(--soft)">{t.inThisArticle}</p>
                 <ul>
                   {article.data.points.map((point) => <li>{point}</li>)}
                 </ul>
@@ -173,12 +183,13 @@ const jsonLd = article.data.draft
             heroAlt={brandEntry.data.heroAlt}
             heroCaption={brandEntry.data.heroCaption}
             html={brandHtml}
+            locale={locale}
           />
         )
       }
 
       <section class="sources" aria-labelledby="sources-title">
-        <h2 id="sources-title" class="caps">참고문헌 · 출처</h2>
+        <h2 id="sources-title" class="caps">{t.sources}</h2>
         {
           sources.length > 0 ? (
             <ol>
@@ -190,7 +201,7 @@ const jsonLd = article.data.draft
               ))}
             </ol>
           ) : (
-            <p>{article.data.draft ? "이 초고에는 아직 출처가 없어요." : "출처를 정리하는 중이에요."}</p>
+            <p>{article.data.draft ? t.sourcesDraft : t.sourcesEmpty}</p>
           )
         }
       </section>
@@ -199,8 +210,8 @@ const jsonLd = article.data.draft
         article.data.blogUrl && (
           <div class="pad">
             <a class="blog" href={article.data.blogUrl}>
-              <span class="caps">블로그에서 쉽게 읽기</span>
-              <strong>요약 글로 이동</strong>
+              <span class="caps">{t.blogKicker}</span>
+              <strong>{t.blogCta}</strong>
             </a>
           </div>
         )
@@ -209,14 +220,14 @@ const jsonLd = article.data.draft
       <div class="tools pad">
         <button type="button" class="like" data-like hidden aria-pressed="false">
           <span aria-hidden="true" data-heart>♡</span>
-          <span data-like-label>좋아요</span>
+          <span data-like-label>{t.like}</span>
           <span data-like-count></span>
         </button>
-        <button type="button" data-native-share hidden>공유</button>
-        <button type="button" data-copy>링크 복사</button>
-        <button type="button" data-kakao>카카오톡</button>
+        <button type="button" data-native-share hidden>{t.share}</button>
+        <button type="button" data-copy>{t.copyLink}</button>
+        <button type="button" data-kakao>{t.kakao}</button>
         <a data-share-x href={xHref} target="_blank" rel="noopener noreferrer">X</a>
-        <a data-share-in href={linkedInHref} target="_blank" rel="noopener noreferrer">링크드인</a>
+        <a data-share-in href={linkedInHref} target="_blank" rel="noopener noreferrer">{t.linkedin}</a>
         <p class="share-status" data-share-status role="status"></p>
       </div>
     </article>
@@ -227,25 +238,25 @@ const jsonLd = article.data.draft
           <section class="sec">
             <div class="sechead">
               <h2>Continua a leggere</h2>
-              <span class="caps">다음으로 읽기</span>
+              <span class="caps">{t.nextKicker}</span>
             </div>
             <div class="duo">
               {
                 next.map((item) => {
                   const itemMenu = menuBySlug(item.data.menu);
                   return (
-                    <a href={articlePath(item.id)} class="rv">
+                    <a href={articlePath(item.id, locale)} class="rv">
                       <div class="pic">
                         {
                           item.data.hero ? (
                             <Picture src={item.data.hero} alt={item.data.heroAlt ?? ""} formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 960]} sizes="(min-width: 900px) 40vw, 100vw" quality={82} class="art" />
                           ) : (
-                            <MenuArt menu={item.data.menu} sizes="40vw" />
+                            <MenuArt menu={item.data.menu} locale={locale} sizes="40vw" />
                           )
                         }
                       </div>
                       <p class="no caps">
-                        <span><span class="it" style="font-size:1rem;letter-spacing:0;text-transform:none;color:#111">{itemMenu.name}</span> &nbsp;{itemMenu.topic}</span>
+                        <span><span class="it" style="font-size:1rem;letter-spacing:0;text-transform:none;color:#111">{itemMenu.name}</span> &nbsp;{menuText(itemMenu, locale).topic}</span>
                         <span>p. {folio(all, item.id)}</span>
                       </p>
                       <h3>{item.data.title}</h3>

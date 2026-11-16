@@ -5,6 +5,7 @@
 *,*:before,*:after{box-sizing:border-box}
 html{background:#fff;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.85;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html[lang="en"] body{word-break:normal}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--tint)}
@@ -234,4 +235,16 @@ a:hover .more:after{width:4.2rem}
 .brand .prose h2{font-family:var(--sans);font-style:normal;font-weight:400}
 .draft-note{margin:0 0 1rem;color:var(--tint-ink)}
 .about-main{position:relative}
-@media (max-width:760px){.chero .pic{height:auto}.chero .pic picture,.chero .pic img{height:100%;object-position:78% center}}
+.nav-tools{display:flex;align-items:center;gap:.85rem;flex:none}
+.lang-switch{display:flex;gap:.45rem;font-size:.62rem;letter-spacing:.16em}
+.nav .lang-switch a{letter-spacing:.16em}
+.nav .lang-switch a:after{display:none}
+.nav .lang-switch a[aria-current="true"]{border-bottom:1px solid var(--ink)}
+.lang-banner{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem var(--gut);background:#111;color:#fff;font-size:.92rem;line-height:1.45}
+.lang-banner[hidden]{display:none}
+.lang-banner p{margin:0}
+.lang-banner .acts{display:flex;flex-wrap:wrap;gap:.5rem}
+.lang-banner a,.lang-banner button{color:#fff;background:transparent;border:1px solid #fff;padding:.35rem .75rem;font:inherit;font-size:.78rem;letter-spacing:.06em;cursor:pointer}
+html[lang="en"] .duo h3,html[lang="en"] .duo p,html[lang="en"] .duo .kick,html[lang="en"] .duo .no{word-break:normal;overflow-wrap:break-word}
+html[lang="en"] .nav a small{letter-spacing:.06em;font-size:.56rem}
+@media (max-width:760px){.chero .pic{height:auto}.chero .pic picture,.chero .pic img{height:100%;object-position:78% center}.lang-banner{flex-direction:column;align-items:flex-start}}

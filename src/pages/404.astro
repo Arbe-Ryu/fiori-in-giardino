@@ -4,11 +4,38 @@ import Base from "../layouts/Base.astro";
 
 <Base title="없는 페이지" description="요청한 페이지를 찾지 못했어요." noindex>
   <main id="content">
-    <article class="page-intro">
+    <article class="page-intro" id="missing">
       <p class="caps">404</p>
       <h1>이 꽃길은 아니에요</h1>
       <p>주소를 다시 확인하거나 정원으로 돌아가 주세요.</p>
       <p><a href="/">Fiori in giardino 홈</a></p>
     </article>
   </main>
+  <script is:inline>
+    (function () {
+      var path = location.pathname.replace(/\/$/, "") || "/";
+      var onEn = path === "/en" || path.indexOf("/en/") === 0;
+      if (!onEn) return;
+      document.documentElement.lang = "en";
+      document.title = "Missing page · Fiori in giardino";
+      var heading = document.querySelector("#missing h1");
+      var paragraphs = document.querySelectorAll("#missing p");
+      if (heading) heading.textContent = "This path isn't in the garden";
+      if (paragraphs[1]) paragraphs[1].textContent = "Check the address, or return to the garden.";
+      var home = document.querySelector("#missing a");
+      if (home) {
+        home.setAttribute("href", "/en");
+        home.textContent = "Fiori in giardino home";
+      }
+      document.querySelectorAll("a[href]").forEach(function (link) {
+        var href = link.getAttribute("href");
+        if (!href || href.charAt(0) !== "/" || href.indexOf("/en") === 0 || href.indexOf("/api/") === 0) return;
+        if (href === "/") link.setAttribute("href", "/en");
+        else link.setAttribute("href", "/en" + href);
+      });
+      document.querySelectorAll(".nav-tools a.caps, .foot a.caps").forEach(function (link) {
+        if (link.textContent === "소개") link.textContent = "About";
+      });
+    })();
+  </script>
 </Base>
