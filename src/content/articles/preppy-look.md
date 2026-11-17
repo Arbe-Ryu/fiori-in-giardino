@@ -8,7 +8,7 @@ authorRole: "스타일 에디터"
 hero: ../../assets/articles/preppy-look/hero.png
 heroAlt: "네이비 엠블럼 블레이저와 타탄체크 스커트를 입고 석조 계단에 앉은 여성"
 heroCaption: "프레피룩: 엠블럼 블레이저, 셔츠 칼라, 타탄 스커트, 니삭스"
-blogUrl: "https://fioriingiardino.wordpress.com/2026/11/11/preppy-look/"
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_17.html"
 topics:
   - 프레피룩
   - 아이비 스타일

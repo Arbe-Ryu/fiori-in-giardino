@@ -8,7 +8,7 @@ authorRole: "Pattern editor"
 hero: ../../assets/articles/body-measurements-and-sizing/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left stands a linen-covered dress form, with a cream tape measure coiled in front of it. In the center, thin tissue pattern paper shows bodice and sleeve outlines drawn in nested sizes, beside a wooden ruler, pearl-headed pins and a triangular piece of tailor's chalk. At right lies a single sunflower."
 heroCaption: "A dress form, a tape measure, pattern pieces drawn in nested sizes, and a sunflower, painted in watercolor."
-blogUrl: "https://fioriingiardino.wordpress.com/2026/11/16/body-measurements-and-sizing/"
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/1-4698.html"
 topics:
   - Body measurements
   - Ready-to-wear sizing

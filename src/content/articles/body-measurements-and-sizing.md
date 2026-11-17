@@ -8,7 +8,7 @@ authorRole: "패턴 에디터"
 hero: ../../assets/articles/body-measurements-and-sizing/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에 리넨을 씌운 드레스 폼이 서 있고, 그 앞에 크림색 줄자가 둥글게 감겨 있다. 가운데 얇은 패턴 종이에는 몸판과 소매 윤곽이 크기별로 겹쳐 그려져 있고, 그 곁에 나무 자와 진주 머리 시침핀, 삼각형 재단용 초크가 놓여 있다. 오른쪽에는 해바라기 한 송이가 누워 있다."
 heroCaption: "드레스 폼과 줄자, 치수별로 겹쳐 그린 패턴 조각과 해바라기를 수채화로 그렸다."
-blogUrl: "https://fioriingiardino.wordpress.com/2026/11/16/body-measurements-and-sizing/"
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/1-4698.html"
 topics:
   - 인체 치수
   - 기성복 사이즈

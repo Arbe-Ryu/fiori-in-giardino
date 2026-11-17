@@ -8,7 +8,7 @@ authorRole: "Dress history editor"
 hero: ../../assets/articles/crinoline-to-bustle/hero.png
 heroAlt: "A watercolor still life on white paper. At left stands a bell-shaped cage crinoline, fine steel hoops joined by white tape. At right lie a small cloth bustle wrapped over wire and a pale pink ribbon. Between them and in front, a few stems of pale pink rose and scattered petals."
 heroCaption: "A cage crinoline of the 1860s at left and a small bustle of the 1880s at right, with rose stems between them, painted in watercolor."
-blogUrl: "https://fioriingiardino.wordpress.com/2026/11/12/crinoline-to-bustle/"
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_66.html"
 topics:
   - "Crinoline"
   - "Bustle"

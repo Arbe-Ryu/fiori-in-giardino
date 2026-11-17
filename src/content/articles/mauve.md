@@ -8,7 +8,7 @@ authorRole: "컬러 에디터"
 hero: ../../assets/articles/mauve/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에 연보라색 액체가 담긴 둥근 유리 플라스크와 비스듬히 기댄 유리 막대, 가운데에 접힌 연보라 비단 위의 꼬아 묶은 모브색 실타래, 오른쪽에 보랏빛 줄무늬가 있는 분홍보라 꽃과 둥근 잎의 당아욱 줄기가 있다."
 heroCaption: "모브 용액이 담긴 플라스크와 모브로 물들인 비단 실타래, 그리고 색의 이름이 된 당아욱(mallow) 꽃을 수채화로 그렸다."
-blogUrl: "https://fioriingiardino.wordpress.com/2026/11/13/mauve/"
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_774.html"
 brand:
   id: brand-liberty
   label: "연결 기사 · 브랜드"

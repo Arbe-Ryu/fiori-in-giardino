@@ -8,7 +8,7 @@ authorRole: "Style editor"
 hero: ../../assets/articles/preppy-look/hero.png
 heroAlt: "A woman in a navy crested blazer and a tartan skirt, seated on stone steps."
 heroCaption: "The preppy look: a crested blazer, a shirt collar, a tartan skirt, and knee socks."
-blogUrl: "https://fioriingiardino.wordpress.com/2026/11/11/preppy-look/"
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_17.html"
 topics:
   - Preppy look
   - Ivy style

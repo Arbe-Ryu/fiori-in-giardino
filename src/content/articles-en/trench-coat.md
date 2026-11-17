@@ -8,7 +8,7 @@ authorRole: "Detail editor"
 hero: ../../assets/articles/trench-coat/hero.png
 heroAlt: "A watercolor still life on white paper. At left, a honey-beige double-breasted trench coat lies open, with epaulettes at the shoulders, an extra panel at the chest, a buckled belt with a small D-ring, buckled cuff straps, and dark brown buttons. In the center are a rolled belt and two buttons. At right is a stem of pale purple moth orchid."
 heroCaption: "A beige trench coat with epaulettes, a gun flap, a buckled belt and D-ring, and cuff straps, painted in watercolor with a stem of moth orchid."
-blogUrl: "https://fioriingiardino.wordpress.com/2026/11/14/trench-coat/"
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_835.html"
 brand:
   id: brand-burberry
   label: "Linked story · Brand"
