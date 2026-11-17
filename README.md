@@ -98,7 +98,7 @@ authorRole: "소재 에디터"   # 없어도 돼요
 hero: ../../assets/articles/linen-and-cotton/hero.png # 이 기사만의 그림. 없으면 그 꽃의 수채화가 대신 나와요
 heroAlt: "그림 설명"         # hero가 있으면 꼭 적어요
 heroCaption: "그림 캡션"
-blogUrl: "https://example.wordpress.com/post" # 있을 때만 블로그 카드가 보여요
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post.html" # 블로거 글 주소. 있을 때만 블로그 카드가 보여요
 topics:
   - 섬유
 points:
@@ -140,7 +140,11 @@ draft: false
 
 영어 파일이 없으면 그 글의 `/en/articles/<slug>`는 만들어지지 않아요. 매일 글을 올릴 때 한국어 파일과 영어 파일을 함께 넣어요.
 
-커밋해서 `main`에 푸시하면 Cloudflare Pages가 다시 빌드해요. 하루 한 편이면 파일 하나와 배포 한 번이에요. 블로그 요약 주소는 발행된 뒤에 `blogUrl`을 채워 한 번 더 배포하면 기사 끝에 카드가 붙어요.
+블로그 요약은 [Blogger](https://fioriingiardino.blogspot.com/)에 올려요. 글이 발행되면 그 주소(추적 파라미터 없이)를 한국어 파일과 영어 파일의 `blogUrl`에 같게 적어요. 기사 끝에 블로그 카드가 붙어요.
+
+블로거 글이 쓰는 대표 이미지는 빌드마다 주소가 바뀌는 Astro 그림이 아니라, 고정 경로의 JPEG예요. 기사 히어로를 JPEG로 저장해 `public/blog/<slug>.jpg`에 둬요. 사이트에서는 `https://fiori-in-giardino.pages.dev/blog/<slug>.jpg`로 열려요. `body-measurements-and-sizing`이 그 예예요. 새 기사를 올릴 때마다 이 JPEG와 `blogUrl`을 함께 넣어요.
+
+커밋해서 `main`에 푸시하면 Cloudflare Pages가 다시 빌드해요. 하루 한 편이면 파일 하나와 배포 한 번이에요.
 
 ### 꽃 메뉴
 

@@ -8,7 +8,7 @@ authorRole: "Materials editor"
 hero: ../../assets/articles/nylon/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, a sheer stocking cloth in apricot beige hangs crumpled. In the center, a glass rod sits at an angle in a beaker of clear liquid, and from the tip of the rod a fine white thread is drawn out, running to a wooden spool of white thread at right. At the far right is a sky-blue stem of flowering flax."
 heroCaption: "A sheer stocking cloth, a single thread drawn from a beaker, a spool, and a flax stem, drawn in watercolor."
-blogUrl: "https://fioriingiardino.wordpress.com/2026/11/15/nylon/"
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_396.html"
 brand:
   id: brand-prada
   label: "Linked story · Brand"

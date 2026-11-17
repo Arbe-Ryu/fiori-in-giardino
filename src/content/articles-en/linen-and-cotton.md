@@ -8,7 +8,7 @@ authorRole: "Materials editor"
 hero: ../../assets/articles/linen-and-cotton/hero.png
 heroAlt: "A botanical watercolor on white paper. At left, a flax stem in sky-blue flower with seed pods. At right, a cotton boll open with white fiber and a closed boll. Below them, a loosely woven linen swatch sits beside a finer cotton swatch."
 heroCaption: "Flax, the plant behind linen, at left, and cotton at right. The two small cloths below are a loose linen and a finer cotton, drawn as swatches."
-blogUrl: "https://fioriingiardino.wordpress.com/2026/11/11/linen-and-cotton/"
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post.html"
 topics:
   - Fiber
   - Cellulose

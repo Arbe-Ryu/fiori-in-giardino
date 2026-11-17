@@ -8,7 +8,7 @@ authorRole: "Color editor"
 hero: ../../assets/articles/mauve/hero.png
 heroAlt: "A watercolor still life on white paper. At left, a round glass flask of pale purple liquid and a glass rod leaning against it. In the center, a twisted skein of mauve thread lies on folded pale purple silk. At right, a stem of mallow, with pink-purple flowers striped in violet and round leaves."
 heroCaption: "A flask of mauve solution, a skein of silk dyed mauve, and the mallow flower that gave the color its name, painted in watercolor."
-blogUrl: "https://fioriingiardino.wordpress.com/2026/11/13/mauve/"
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_774.html"
 brand:
   id: brand-liberty
   label: "Linked story · Brand"

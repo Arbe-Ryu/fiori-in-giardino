@@ -8,7 +8,7 @@ authorRole: "디테일 에디터"
 hero: ../../assets/articles/trench-coat/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에 꿀빛 베이지색 더블 브레스트 트렌치코트가 펼쳐져 있고, 어깨의 견장과 가슴 쪽 덧천, 버클이 달린 벨트와 벨트에 달린 작은 D링, 버클이 달린 손목 끈, 어두운 갈색 단추가 보인다. 가운데에는 돌돌 말린 벨트와 단추 두 개가 있고, 오른쪽에는 연보라색 호접란 줄기가 있다."
 heroCaption: "견장과 건 플랩, 버클 벨트와 D링, 손목 끈을 단 베이지 트렌치코트와 호접란 줄기를 수채화로 그렸다."
-blogUrl: "https://fioriingiardino.wordpress.com/2026/11/14/trench-coat/"
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_835.html"
 brand:
   id: brand-burberry
   label: "연결 기사 · 브랜드"

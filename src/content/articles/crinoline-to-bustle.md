@@ -8,7 +8,7 @@ authorRole: "복식사 에디터"
 hero: ../../assets/articles/crinoline-to-bustle/hero.png
 heroAlt: "흰 수채화 종이 위에 그린 수채화 정물. 왼쪽에는 가는 강철 고리를 흰 테이프로 이은 종 모양의 케이지 크리놀린이 서 있고, 오른쪽에는 철사를 감싼 작은 천 버슬과 연분홍 리본이 놓여 있으며, 그 사이와 앞쪽에 연분홍 장미 줄기 몇 가닥과 꽃잎이 흩어져 있다."
 heroCaption: "1860년대의 케이지 크리놀린(왼쪽)과 1880년대의 작은 버슬(오른쪽), 그 사이에 장미 줄기를 수채화로 그렸다."
-blogUrl: "https://fioriingiardino.wordpress.com/2026/11/12/crinoline-to-bustle/"
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_66.html"
 topics:
   - 크리놀린
   - 버슬

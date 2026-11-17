@@ -8,7 +8,7 @@ authorRole: "소재 에디터"
 hero: ../../assets/articles/nylon/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에 살구빛 베이지색의 얇게 비치는 스타킹 천이 구겨진 채 늘어져 있다. 가운데에는 맑은 액체가 담긴 유리 비커에 유리 막대가 비스듬히 꽂혀 있고, 막대 끝에서 가는 흰 실 한 가닥이 뽑혀 나와 오른쪽의 흰 실이 감긴 나무 실패로 이어진다. 맨 오른쪽에는 하늘색 아마꽃 줄기가 있다."
 heroCaption: "비치는 스타킹 천, 비커에서 뽑아낸 실 한 가닥, 실패와 아마꽃을 수채화로 그렸다."
-blogUrl: "https://fioriingiardino.wordpress.com/2026/11/15/nylon/"
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_396.html"
 brand:
   id: brand-prada
   label: "연결 기사 · 브랜드"
