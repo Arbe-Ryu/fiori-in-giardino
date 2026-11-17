@@ -6,8 +6,8 @@ import { site } from "../config";
 import { publishedArticles, articlePath } from "../lib/articles";
 import { articleCount, displayWord, editionFrom, folio, menusByWeekday, numericDate } from "../lib/edition";
 import { readingMinutes } from "../lib/dates";
-import { articleCountLabel, copy, menuText, readLabel, type Locale } from "../lib/i18n";
-import { menuBySlug } from "../lib/menus";
+import { articleCountLabel, copy, menuText, readLabel, withLocale, type Locale } from "../lib/i18n";
+import { menuBySlug, menus } from "../lib/menus";
 import type { Article } from "../lib/articles";
 
 interface Props {
@@ -44,6 +44,22 @@ function href(id: string) {
         <span>{edition.dateLine}</span>
       </div>
       <h1 class="wordmark">Fiori in giardino</h1>
+      <nav class="cover-menu" aria-label={t.navLabel}>
+        <ul>
+          {
+            menus.map((menu) => {
+              const menuHref = withLocale(`/${menu.slug}`, locale);
+              return (
+                <li>
+                  <a href={menuHref}>
+                    <span class="it">{menu.name}</span>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
       <div class="rule2 caps">
         <span>{t.tagline}</span>
         <span>{edition.season}</span>
