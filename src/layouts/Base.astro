@@ -88,7 +88,7 @@ const alternate = localeMeta[otherLocale(locale)];
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
   </head>
-  <body style={`--tint:${tint.tint};--tint-ink:${tint.ink}`}>
+  <body class={home ? "home" : undefined} style={`--tint:${tint.tint};--tint-ink:${tint.ink}`}>
     <a class="skip" href="#content">{t.skip}</a>
     <div class="lang-banner" id="lang-banner" hidden>
       <p>{copy.en.bannerText}</p>
