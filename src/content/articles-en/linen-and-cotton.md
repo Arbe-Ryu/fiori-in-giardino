@@ -17,6 +17,10 @@ points:
   - "Moisture, heat, and strength when wet"
   - "Crease, drape, dyeing, and care"
   - "Environmental footprint, and how to tell the two fibers apart"
+quote:
+  - "Linen and cotton are different buildings made of the same molecule."
+  - "Linen is long and firm. Cotton is short and soft."
+  - "The question is which season the garment will meet."
 sources:
   - title: "Akin, D. E. (2013). Linen Most Useful: Perspectives on Structure, Chemistry, and Enzymes for Retting Flax. ISRN Biotechnology, 186534."
     url: "https://doi.org/10.5402/2013/186534"

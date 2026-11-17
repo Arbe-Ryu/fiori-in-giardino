@@ -18,6 +18,10 @@ points:
   - "1958년 CS215-58, 1970년 PS 42-70, 1983년의 철회, 그리고 커지기만 한 '8'"
   - "치수와 치수 사이의 간격, 그레이딩과 국제 표준 ISO 8559"
   - "국민표준체위조사에서 사이즈코리아까지, '55'의 유래와 KS K 0051"
+quote:
+  - "같은 숫자라도 회사마다 몸이 달랐다."
+  - "가슴둘레만으로는 키를 알 수 없다."
+  - "좋은 사이즈는 좋은 측정에서 시작한다."
 sources:
   - title: "O'Brien, R., & Shelton, W. C. (1941). Women's Measurements for Garment and Pattern Construction. U.S. Department of Agriculture, Miscellaneous Publication No. 454."
     url: "https://archive.org/details/womensmeasuremen454obri"

@@ -22,6 +22,10 @@ points:
   - "1914년 참호와 '트렌치 코트'라는 이름"
   - "견장, 건 플랩, 스톰 실드, D링과 손목 끈, 디테일 해부"
   - "참호에서 거리로, 기능이 장식이 되기까지"
+quote:
+  - "트렌치의 선은 비와 진흙과 총이 만든 모양이다."
+  - "참호의 기능이 거리에서는 리듬이 되었다."
+  - "견장을 읽을 사람이 없어도, 사람들은 그 코트를 입는다."
 sources:
   - title: "Victoria and Albert Museum. The Burberry Trench: Crafting an Icon – Large Print Guide (전시 해설)."
     url: "https://www.vam.ac.uk/info/burberry-trench-crafting-an-icon-large-print-guide"

@@ -17,6 +17,10 @@ points:
   - "수분, 열, 젖었을 때의 강도"
   - "구김, 드레이프, 염색, 관리법"
   - "환경 발자국과 두 섬유를 구별하는 법"
+quote:
+  - "리넨과 면은 같은 분자로 짠 다른 건축물이다."
+  - "리넨은 곧고 단단하고, 면은 짧고 부드럽다."
+  - "어느 쪽이 나은가가 아니라, 어떤 계절을 만나느냐다."
 sources:
   - title: "Akin, D. E. (2013). Linen Most Useful: Perspectives on Structure, Chemistry, and Enzymes for Retting Flax. ISRN Biotechnology, 186534."
     url: "https://doi.org/10.5402/2013/186534"

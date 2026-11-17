@@ -133,16 +133,6 @@ export function numericDate(date: Date) {
   return `${day}.${month}.${date.getUTCFullYear()}`;
 }
 
-export function closingLine(markdown: string) {
-  const blocks = markdown.trim().split(/\n\s*\n/);
-  for (let index = blocks.length - 1; index >= 0; index -= 1) {
-    const block = blocks[index].trim();
-    if (!block || /^[#|>-]/.test(block) || block.startsWith("|")) continue;
-    return block.replace(/\[\d+\]/g, "").replace(/\s+/g, " ").trim();
-  }
-  return "";
-}
-
 export function menusByWeekday() {
   return WEEKDAY_ORDER.map((day) => menus.find((menu) => menu.day === day)).filter((menu): menu is Menu => Boolean(menu));
 }

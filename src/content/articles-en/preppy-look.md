@@ -18,6 +18,10 @@ points:
   - "Brooks Brothers, J. Press, and the standard wardrobe after the war"
   - "VAN in Tokyo, the Miyuki-zoku, and Take Ivy (1965)"
   - "The Official Preppy Handbook (1980), and Ralph Lauren's revival"
+quote:
+  - "Preppy is not a style one person invented."
+  - "British sportswear passed through the American campus and on to Tokyo."
+  - "A single button-down still carries that translation."
 sources:
   - title: "Merriam-Webster. preppy (noun, adjective). Last updated 29 Oct 2026."
     url: "https://www.merriam-webster.com/dictionary/preppy"

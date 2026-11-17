@@ -126,6 +126,7 @@ a:hover .more:after{width:4.2rem}
 .band{margin-top:clamp(5rem,10vw,9rem);background:var(--tint);padding:clamp(4rem,8vw,7rem) var(--gut);text-align:center;position:relative}
 .band blockquote{margin:0 auto;max-width:52rem}
 .band p{margin:0;font-size:clamp(1.35rem,2.6vw,2.1rem);line-height:1.7;letter-spacing:-.03em}
+.band p .line{display:block}
 .band .q{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(5rem,9vw,8rem);line-height:.5;color:var(--tint-ink);margin-bottom:1.4rem}
 .band cite{display:block;margin-top:1.6rem;font-style:normal;color:var(--tint-ink)}
 /* calendar */

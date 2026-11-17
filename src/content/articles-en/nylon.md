@@ -22,6 +22,10 @@ points:
   - "The stocking that became a parachute, and the nylon riots after the war"
   - "How nylon 6,6 and nylon 6 are made, and how they differ from silk"
   - "Nylon in fashion, and the question of regenerated nylon"
+quote:
+  - "Nylon began as a thread pulled from a glass rod."
+  - "It became a stocking, then a parachute."
+  - "It was the first thread made by designing a molecule."
 sources:
   - title: "American Chemical Society. Foundations of Polymer Science: Wallace Carothers and the Development of Nylon (National Historic Chemical Landmark)."
     url: "https://www.acs.org/education/whatischemistry/landmarks/carotherspolymers.html"

@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 import MenuArt from "../components/MenuArt.astro";
 import { site } from "../config";
 import { publishedArticles, articlePath } from "../lib/articles";
-import { articleCount, closingLine, displayWord, editionFrom, folio, menusByWeekday, numericDate } from "../lib/edition";
+import { articleCount, displayWord, editionFrom, folio, menusByWeekday, numericDate } from "../lib/edition";
 import { readingMinutes } from "../lib/dates";
 import { articleCountLabel, copy, menuText, readLabel, type Locale } from "../lib/i18n";
 import { menuBySlug } from "../lib/menus";
@@ -20,7 +20,7 @@ const articles = await publishedArticles(locale);
 const edition = editionFrom(articles, locale);
 const flower = menuText(edition.flower, locale);
 const [lead, next, ...older] = articles;
-const quote = lead ? closingLine(lead.body ?? "") : "";
+const quote = lead?.data.quote ?? [];
 const garden = menusByWeekday();
 
 function credits(article: Article) {
@@ -130,11 +130,15 @@ function href(id: string) {
     </div>
 
     {
-      quote && lead && (
+      quote.length > 0 && lead && (
         <section class="band rv">
           <blockquote>
             <span class="q" aria-hidden="true">“</span>
-            <p>{quote}</p>
+            <p>
+              {quote.map((line) => (
+                <span class="line">{line}</span>
+              ))}
+            </p>
             <cite class="caps">{t.fromArticle(lead.data.title)}</cite>
           </blockquote>
         </section>
