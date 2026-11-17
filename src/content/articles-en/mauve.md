@@ -22,6 +22,10 @@ points:
   - "A patent, the works at Greenford Green, and the name mauve"
   - "The craze in Paris and London, and Punch's mauve measles of 1859"
   - "From magenta to the chemical industry, the chain of aniline colors"
+quote:
+  - "Mauve is a change in how color is made, more than a color found."
+  - "A purple of sea snails and lichen became a purple of the factory."
+  - "In 1856 it began in the residue of a failed experiment."
 sources:
   - title: "Science Museum Group. William Henry Perkin, 1838–1907 (people record cp37617)."
     url: "https://collection.sciencemuseumgroup.org.uk/people/cp37617/william-henry-perkin"

@@ -18,6 +18,10 @@ points:
   - "불과 풍자, 크리놀린을 둘러싼 당시의 소란"
   - "크리놀렛과 첫 번째 버슬(1870~1875)"
   - "내추럴 폼, 두 번째 버슬, 1890년의 퇴장"
+quote:
+  - "크리놀린에서 버슬까지, 부피는 자리를 옮겼다."
+  - "둘레에서 등으로, 다시 소매로."
+  - "강철과 말총이 그 부피를 받쳤다."
 sources:
   - title: "Glasscock, J. (2004, October). Nineteenth-Century Silhouette and Support. Heilbrunn Timeline of Art History, The Metropolitan Museum of Art."
     url: "https://www.metmuseum.org/essays/nineteenth-century-silhouette-and-support"

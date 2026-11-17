@@ -18,6 +18,10 @@ points:
   - "CS215-58 in 1958, PS 42-70 in 1970, the withdrawal of 1983, and the 8 that kept growing"
   - "The steps between sizes: grading, and the international standard ISO 8559"
   - "From Korea's national anthropometric surveys to Size Korea, the origin of 55, and KS K 0051"
+quote:
+  - "The same number meant a different body at every company."
+  - "Bust girth cannot tell you height."
+  - "A good size begins with good measuring."
 sources:
   - title: "O'Brien, R., & Shelton, W. C. (1941). Women's Measurements for Garment and Pattern Construction. U.S. Department of Agriculture, Miscellaneous Publication No. 454."
     url: "https://archive.org/details/womensmeasuremen454obri"

@@ -18,6 +18,10 @@ points:
   - "Fire and satire, the fuss around the crinoline"
   - "The crinolette, and the first bustle of 1870 to 1875"
   - "The natural form, the second bustle, and the exit around 1890"
+quote:
+  - "From crinoline to bustle, the volume changed its place."
+  - "From all the way round, to the back, then to the sleeve."
+  - "Steel and horsehair held that volume up."
 sources:
   - title: "Glasscock, J. (2004, October). Nineteenth-Century Silhouette and Support. Heilbrunn Timeline of Art History, The Metropolitan Museum of Art."
     url: "https://www.metmuseum.org/essays/nineteenth-century-silhouette-and-support"

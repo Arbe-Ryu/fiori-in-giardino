@@ -22,6 +22,10 @@ points:
   - "낙하산이 된 스타킹, 그리고 전후의 '나일론 폭동'"
   - "나일론 6,6과 나일론 6은 어떻게 만들까, 실크와 무엇이 다를까"
   - "패션 속 나일론, 그리고 재생 나일론이라는 질문"
+quote:
+  - "나일론은 유리 막대 끝에서 늘어난 실에서 시작했다."
+  - "스타킹이 되었고, 낙하산이 되었다."
+  - "사람이 분자를 설계해 처음으로 만든 실이다."
 sources:
   - title: "American Chemical Society. Foundations of Polymer Science: Wallace Carothers and the Development of Nylon (National Historic Chemical Landmark)."
     url: "https://www.acs.org/education/whatischemistry/landmarks/carotherspolymers.html"

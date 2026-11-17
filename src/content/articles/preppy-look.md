@@ -18,6 +18,10 @@ points:
   - "브룩스 브라더스, J. 프레스, 전후의 표준 옷장"
   - "도쿄의 VAN과 미유키족, 『테이크 아이비』(1965)"
   - "『오피셜 프레피 핸드북』(1980)과 랄프 로렌의 리바이벌"
+quote:
+  - "프레피는 한 사람이 만든 스타일이 아니다."
+  - "영국 스포츠웨어가 미국 캠퍼스를 거쳐 도쿄로 갔다."
+  - "버튼다운 한 장에도 그 번역이 남아 있다."
 sources:
   - title: "Merriam-Webster. preppy (noun, adjective). Last updated 29 Oct 2026."
     url: "https://www.merriam-webster.com/dictionary/preppy"

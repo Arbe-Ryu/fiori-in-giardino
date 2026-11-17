@@ -22,6 +22,10 @@ points:
   - "특허와 그린퍼드 그린 공장, 그리고 '모브'라는 이름"
   - "파리와 런던의 열풍, 『펀치』의 '모브 홍역'(1859)"
   - "마젠타에서 화학 산업까지, 아닐린 색의 연쇄"
+quote:
+  - "모브는 색의 발견보다, 색을 만드는 방식의 변화다."
+  - "바다달팽이와 지의류의 보라가 공장의 보라가 되었다."
+  - "1856년, 실패한 실험의 찌꺼기가 그 시작이었다."
 sources:
   - title: "Science Museum Group. William Henry Perkin, 1838–1907 (people record cp37617)."
     url: "https://collection.sciencemuseumgroup.org.uk/people/cp37617/william-henry-perkin"

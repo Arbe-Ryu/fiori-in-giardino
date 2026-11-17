@@ -22,6 +22,10 @@ points:
   - "The trenches of 1914, and the name trench coat"
   - "Epaulettes, the gun flap, the storm shield, D-rings, and cuff straps"
   - "From the trench to the street, as a function becomes an ornament"
+quote:
+  - "The trench coat's lines were shaped by rain, mud, and the rifle."
+  - "What was function in the trench became rhythm on the street."
+  - "People still wear the coat with the epaulette."
 sources:
   - title: "Victoria and Albert Museum. The Burberry Trench: Crafting an Icon – Large Print Guide (전시 해설)."
     url: "https://www.vam.ac.uk/info/burberry-trench-crafting-an-icon-large-print-guide"
