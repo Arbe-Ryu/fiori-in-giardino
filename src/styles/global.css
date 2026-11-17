@@ -235,6 +235,13 @@ a:hover .more:after{width:4.2rem}
 .brand .prose h2{font-family:var(--sans);font-style:normal;font-weight:400}
 .draft-note{margin:0 0 1rem;color:var(--tint-ink)}
 .about-main{position:relative}
+.nav-lead{display:flex;align-items:center;gap:.35rem;flex:none;min-width:0}
+.socials{display:flex;align-items:center}
+.nav .social{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:var(--ink)}
+.nav .social svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.nav .social svg .dot{fill:currentColor;stroke:none}
+.nav .social:after{display:none}
+.nav .social:hover{opacity:.45}
 .nav-tools{display:flex;align-items:center;gap:.85rem;flex:none}
 .lang-switch{display:flex;gap:.45rem;font-size:.62rem;letter-spacing:.16em}
 .nav .lang-switch a{letter-spacing:.16em}
