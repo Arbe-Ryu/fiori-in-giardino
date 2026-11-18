@@ -97,8 +97,8 @@ const jsonLd = article.data.draft
               {page && <span>p. {page}</span>}
             </p>
             <p class="display rv d1" aria-hidden="true">{displayWord(article.id)}</p>
-            <h1 class="rv d2">{article.data.title}</h1>
-            <p class="stand rv d3">{article.data.summary}</p>
+            <h1 class="rv d2" data-semantic-wrap={article.data.semanticWrap ? "" : undefined}>{article.data.title}</h1>
+            <p class="stand rv d3" data-semantic-wrap={article.data.semanticWrap ? "" : undefined}>{article.data.summary}</p>
           </div>
           <dl class="credits caps">
             <dt>Words</dt>
@@ -271,5 +271,13 @@ const jsonLd = article.data.draft
       )
     }
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+    {
+      article.data.semanticWrap && (
+        <script>
+          import { runSemanticWrap } from "../../scripts/semantic-wrap";
+          runSemanticWrap();
+        </script>
+      )
+    }
   </main>
 </Base>
