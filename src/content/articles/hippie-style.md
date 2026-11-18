@@ -8,6 +8,7 @@ authorRole: "스타일 에디터"
 hero: ../../assets/articles/hippie-style/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에 가장자리에 긴 술 장식이 늘어진 연갈색 스웨이드 숄더백이 놓여 있다. 가운데에는 붉은빛과 청록빛 페이즐리 무늬 숄이 느슨하게 접혀 있고, 그 위에 나무 구슬과 유리 구슬을 꿴 목걸이 한 줄이 비스듬히 걸쳐 있다. 앞쪽에는 남색과 노란색이 소용돌이처럼 번진 홀치기염색 면 손수건이 접혀 있고, 오른쪽에는 노란 수염이 있는 보랏빛 붓꽃 한 줄기와 칼 모양 잎이 서 있다."
 heroCaption: "술 장식 스웨이드 가방과 페이즐리 숄, 구슬 목걸이와 홀치기염색 손수건, 붓꽃을 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_19.html"
 brand:
   id: brand-etro
   label: "연결 기사 · 브랜드"

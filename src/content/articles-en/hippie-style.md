@@ -8,6 +8,7 @@ authorRole: "Style editor"
 hero: ../../assets/articles/hippie-style/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left lies a light-brown suede shoulder bag with long fringe hanging from its edge. In the center a shawl patterned with red and teal paisley is loosely folded, with a strand of wooden and glass beads draped across it at an angle. In front is a folded cotton handkerchief tie-dyed in swirling indigo and yellow, and at right stands a single purple iris with yellow beards and sword-shaped leaves."
 heroCaption: "A fringed suede bag, a paisley shawl, a bead necklace, a tie-dyed handkerchief, and an iris, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_19.html"
 brand:
   id: brand-etro
   label: "Linked story · Brand"
