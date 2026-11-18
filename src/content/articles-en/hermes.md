@@ -8,6 +8,7 @@ authorRole: "Brand editor"
 hero: ../../assets/articles/hermes/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left lie a harness strap with brass buckles and a coiled leather rein. In the center stands a tan top-handle bag with a padlock clasp on its flap and hand stitching along its edges. In front of it are two needles, a spool of dark brown thread, a wooden stitching clamp, and an awl. At right, an orange silk scarf drawn with fine line patterns lies folded, with pink cosmos flowers beneath it."
 heroCaption: "A harness strap, a bag with a padlock, saddle-stitching tools, a folded silk scarf, and cosmos, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/1837.html"
 topics:
   - Hermès
   - Brand business
