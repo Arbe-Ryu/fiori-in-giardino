@@ -107,6 +107,7 @@ quote:
   - "짧은 핵심 문장."
   - "두 번째 문장."
   - "세 문장까지."
+semanticWrap: true   # 제목, 도입문, 소제목(h2)의 줄바꿈. 새 기사는 한국어와 영어 모두 true
 sources:
   - title: "자료 이름"
     url: "https://example.org/paper"
@@ -129,6 +130,8 @@ draft: false
 
 `quote`는 홈의 색 띠 인용입니다. 짧은 핵심 문장 2개 또는 3개만 적어요. 이야기체로 쓰지 않아요. 표지 기사가 바뀌면 그 글의 `quote`가 띠에 나와요.
 
+`semanticWrap: true`는 그 기사의 제목, 도입문(`summary`), 본문 소제목(h2)에 semantic-wrap 줄바꿈을 적용해요. 앞으로 올리는 기사는 한국어 파일과 영어 파일 모두 `true`로 둬요. 이미 올라간 글은 이 항목이 없으면 줄바꿈이 바뀌지 않아요.
+
 `draft: true`인 글은 사이트에 **초고** 배너와 함께 보이지만 `noindex`이고, 사이트맵과 RSS에는 들어가지 않아요. 발행할 때 `draft: false`로 바꿔요. 초고를 화면에서도 빼려면 `src/config.ts`의 `showDrafts`를 `false`로 바꿔요.
 
 ### 영어판 기사
@@ -140,7 +143,7 @@ draft: false
 | 한국어 | `src/content/articles/<slug>.md` | `/articles/<slug>` |
 | 영어 | `src/content/articles-en/<slug>.md` | `/en/articles/<slug>` |
 
-예: `src/content/articles/nylon.md` 옆에 `src/content/articles-en/nylon.md`를 두면 `/en/articles/nylon`이 생겨요. 프런트매터 항목은 한국어 파일과 같아요. `hero` 경로는 기사 폴더와 깊이가 같아서 그대로 `../../assets/articles/<slug>/hero.png`예요. 그림 파일은 공유해요. `title`, `summary`, `heroAlt`, `heroCaption`, `authorRole`, `topics`, `points`, `quote`, 본문은 영어로 적고, `sources`의 제목과 `url`은 한국어 파일과 같게 둬요. `quote`도 영어 파일에 짧은 문장 2–3개로 다시 적어요. 인용 번호 `[1]`은 그 파일의 `sources` 순서와 맞춰요. 본문에서 다른 기사를 가리킬 때는 `/en/articles/<slug>`를 써요.
+예: `src/content/articles/nylon.md` 옆에 `src/content/articles-en/nylon.md`를 두면 `/en/articles/nylon`이 생겨요. 프런트매터 항목은 한국어 파일과 같아요. `hero` 경로는 기사 폴더와 깊이가 같아서 그대로 `../../assets/articles/<slug>/hero.png`예요. 그림 파일은 공유해요. `title`, `summary`, `heroAlt`, `heroCaption`, `authorRole`, `topics`, `points`, `quote`, 본문은 영어로 적고, `sources`의 제목과 `url`은 한국어 파일과 같게 둬요. `quote`도 영어 파일에 짧은 문장 2–3개로 다시 적어요. `semanticWrap`은 영어 파일에도 `true`로 둬요. 인용 번호 `[1]`은 그 파일의 `sources` 순서와 맞춰요. 본문에서 다른 기사를 가리킬 때는 `/en/articles/<slug>`를 써요.
 
 브랜드 연결 기사도 같아요. 한국어 `src/content/brands/<ref>.md` 옆에 `src/content/brands-en/<ref>.md`를 두고, 영어 기사의 `brand.ref`는 같은 `ref`를 가리켜요. 브랜드 스키마도 같고, 히어로 경로는 `../../assets/brands/<ref>/hero.png`예요.
 
