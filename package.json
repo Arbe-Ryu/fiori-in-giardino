@@ -21,6 +21,9 @@
     "@astrojs/mdx": "^8.1.4",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
+    "@semantic-wrap/core": "^0.4.1",
+    "@semantic-wrap/en": "^0.4.1",
+    "@semantic-wrap/ko": "^0.4.1",
     "astro": "^7.4.10",
     "remark-gfm": "^4.0.1"
   },

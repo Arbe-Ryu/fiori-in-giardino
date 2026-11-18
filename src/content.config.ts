@@ -43,6 +43,7 @@ function articleSchema(image: () => z.ZodTypeAny) {
       topics: z.array(z.string().trim().min(1)).default([]),
       points: z.array(z.string().trim().min(1)).default([]),
       quote: z.array(z.string().trim().min(1)).min(2).max(3),
+      semanticWrap: z.boolean().default(false),
       draft: z.boolean().default(false),
     })
     .superRefine((data, ctx) => {
