@@ -1,8 +1,8 @@
 ---
-title: "Hermès, from an 1837 Paris harness workshop to a family-held luxury house"
+title: "Hermès, 1837. Harness workshop, family house"
 menu: cosmea
 date: 2026-11-18
-summary: "How did a small harness workshop on the Grands Boulevards of Paris become a company with €16 billion in annual sales? This story follows Thierry Hermès's workshop, the 1880 move to 24 rue du Faubourg Saint-Honoré, the zip fastener and the bag, the first silk carré of 1937, the rule that one artisan makes one bag, and the episode that began in 2010 when LVMH revealed a stake of 17%: the family holding H51, the 2013 sanction by France's market regulator (AMF), and the truce of 2014. It draws on Hermès's own filings, the regulator's decision, and major press reports, and sets side by side the places where sources give different numbers."
+summary: "The 1837 Paris harness workshop moved in 1880 to 24 rue du Faubourg Saint-Honoré. The zip, the bag, and the first silk carré of 1937 followed. Annual sales are €16 billion; in 2010 LVMH revealed a stake of 17%, the family holding is H51, and the truce of 2014 followed the 2013 AMF sanction."
 author: "The editors"
 authorRole: "Brand editor"
 hero: ../../assets/articles/hermes/hero.png

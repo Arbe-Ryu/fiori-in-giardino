@@ -103,6 +103,7 @@ function renderLines(element: HTMLElement, lines: string[]) {
   lines.forEach((line, index) => {
     if (index > 0) element.append(document.createElement("br"));
     element.append(line);
+    if (index < lines.length - 1) element.append(" ");
   });
 }
 
@@ -116,7 +117,7 @@ async function modelFor(lang: string): Promise<PhraseModel> {
 }
 
 function wrapElement(element: HTMLElement, model: PhraseModel) {
-  const text = element.getAttribute(SOURCE) ?? (element.textContent ?? "").replace(/\s+/g, " ").trim();
+  const text = element.getAttribute(SOURCE) ?? (element.textContent ?? "").replace(/[ \t\r\n\f]+/g, " ").trim();
   element.setAttribute(SOURCE, text);
   const width = contentWidth(element);
   if (width <= 0 || text.length === 0) return;
@@ -137,7 +138,10 @@ function wrapElement(element: HTMLElement, model: PhraseModel) {
 }
 
 export async function runSemanticWrap() {
-  const elements = [...document.querySelectorAll<HTMLElement>("[data-semantic-wrap]")];
+  const elements = [...new Set([
+    ...document.querySelectorAll<HTMLElement>("[data-semantic-wrap]"),
+    ...document.querySelectorAll<HTMLElement>(".prose h2"),
+  ])];
   if (elements.length === 0) return;
   await document.fonts.ready;
   const model = await modelFor(document.documentElement.lang);
