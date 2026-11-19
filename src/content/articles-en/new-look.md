@@ -8,6 +8,7 @@ authorRole: "Fashion history editor"
 hero: ../../assets/articles/new-look/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At the center, a dress form wears a pale cream silk-shantung jacket, fitted tight at the waist and rounded over padded hips; below it a black wool skirt, finely pleated, spreads wide. On the floor to the left lie a wide-brimmed black hat with a cream band and a pair of white gloves, and on the right a single pale pink rose stands in a glass vase."
 heroCaption: "The Bar suit, with its cream shantung jacket and black pleated skirt, a wide-brimmed hat and gloves, and a pale pink rose, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_20.html"
 brand:
   id: brand-dior
   label: "Linked story · Brand"
