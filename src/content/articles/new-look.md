@@ -8,6 +8,7 @@ authorRole: "복식사 에디터"
 hero: ../../assets/articles/new-look/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 가운데 드레스폼에 허리가 꼭 맞고 엉덩이 부분이 패드로 둥글게 부푼 엷은 크림빛 실크 샨퉁 재킷이 입혀져 있고, 그 아래로 촘촘한 주름이 잡힌 검은 울 치마가 넓게 퍼져 있다. 드레스폼 왼쪽 바닥에는 크림빛 띠를 두른 챙 넓은 검은 모자와 흰 장갑 한 켤레가 놓여 있고, 오른쪽에는 유리 꽃병에 꽂힌 연분홍 장미 한 송이가 서 있다."
 heroCaption: "크림빛 샨퉁 재킷과 검은 주름 치마의 바 슈트, 챙 넓은 모자와 장갑, 연분홍 장미를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_20.html"
 brand:
   id: brand-dior
   label: "연결 기사 · 브랜드"
