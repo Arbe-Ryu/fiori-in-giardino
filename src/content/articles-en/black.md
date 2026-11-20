@@ -8,6 +8,7 @@ authorRole: "Colour editor"
 hero: ../../assets/articles/black/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, a dress form wears a long-sleeved black crepe dress with a round neckline, a thin tie at the waist and a skirt falling below the knee. At right, deep purple-black tulips stand in a white vase, and in front lie a spool of black thread with a loose strand, a looped pearl necklace and a heap of black crepe and lace fabric. Washes of grey and pale blue spread behind them."
 heroCaption: "A long-sleeved black crepe dress, black tulips, a spool of black thread, pearls and a heap of black lace, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_21.html"
 brand:
   id: brand-chanel
   label: "Linked story · Brand"
