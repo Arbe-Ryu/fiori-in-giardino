@@ -8,6 +8,7 @@ authorRole: "컬러 에디터"
 hero: ../../assets/articles/black/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽 드레스폼에 긴소매의 검은 크레이프 드레스가 입혀져 있다. 둥근 목선에 허리를 가는 끈으로 묶었고, 치마는 무릎 아래까지 내려온다. 오른쪽에는 흰 꽃병에 짙은 보랏빛 검은 튤립이 꽂혀 있고, 앞쪽 바닥에는 검은 실이 감긴 실패와 풀린 실 한 가닥, 둥글게 놓인 진주 목걸이, 검은 크레이프와 레이스 천 더미가 놓여 있다. 배경에는 회색과 옅은 푸른빛 물감 번짐이 퍼져 있다."
 heroCaption: "긴소매의 검은 크레이프 드레스와 검은 튤립, 검은 실패와 진주 목걸이, 검은 레이스 천 더미를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_21.html"
 brand:
   id: brand-chanel
   label: "연결 기사 · 브랜드"
