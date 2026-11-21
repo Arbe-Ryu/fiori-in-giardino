@@ -8,6 +8,7 @@ authorRole: "Detail editor"
 hero: ../../assets/articles/pleats/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, a pleated skirt in cream and pale lilac spreads wide; in the centre, a dress form wears a long, slender sleeveless pleated dress gathered at the waist with a thin cord. At right, a pinkish-purple phalaenopsis orchid blooms in a white pot. In front lie a paper pleating mould folded like an accordion and fanned out, a spool of lilac thread and three pins with pink heads. Washes of pale grey and violet spread across the background."
 heroCaption: "A pleated skirt, a long slender pleated dress, an orchid, an accordion-folded paper mould, a spool of thread and pins, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_22.html"
 brand:
   id: brand-issey-miyake
   label: "Linked story · Brand"
