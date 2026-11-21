@@ -8,6 +8,7 @@ authorRole: "디테일 에디터"
 hero: ../../assets/articles/pleats/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에 크림색과 옅은 라일락색이 섞인 주름치마가 넓게 펼쳐져 있고, 가운데 드레스폼에는 허리를 가는 끈으로 모은 민소매의 가늘고 긴 주름 드레스가 입혀져 있다. 오른쪽 흰 화분에는 분홍빛이 도는 보라색 호접란이 피어 있다. 앞쪽에는 아코디언처럼 접혀 부채꼴로 펼쳐진 종이 주름 틀, 라일락색 실이 감긴 실패, 머리가 분홍색인 핀 세 개가 놓여 있다. 배경에는 옅은 회색과 보랏빛 물감 번짐이 퍼져 있다."
 heroCaption: "주름치마와 가늘고 긴 주름 드레스, 호접란, 아코디언처럼 접힌 종이 틀과 실패, 핀을 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_22.html"
 brand:
   id: brand-issey-miyake
   label: "연결 기사 · 브랜드"
