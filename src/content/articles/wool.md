@@ -8,6 +8,7 @@ authorRole: "소재 에디터"
 hero: ../../assets/articles/wool/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에 곱슬곱슬한 크림색 생양털 더미가 넓게 펼쳐져 있고, 가운데에는 크림색 털실 타래 두 개가 비스듬히 놓여 있다. 오른쪽 앞에는 잔 헤링본 무늬의 회색 모직 천이 반듯하게 접혀 있고, 앞쪽에는 두 나무 손잡이 사이에 가는 쇠 바늘이 나란히 박힌 빗이 하나 놓여 있다. 오른쪽 뒤의 유리병에는 하늘색 꽃이 꽂혀 있다."
 heroCaption: "생양털과 털실 타래, 접은 헤링본 모직 천, 쇠 바늘 빗과 하늘색 꽃을 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_23.html"
 brand:
   id: brand-zegna
   label: "연결 기사 · 브랜드"
