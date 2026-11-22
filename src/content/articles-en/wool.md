@@ -8,6 +8,7 @@ authorRole: "Materials editor"
 hero: ../../assets/articles/wool/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, a heap of curly cream raw fleece spreads wide; in the centre, two skeins of cream yarn lie at an angle. At front right, a grey wool cloth with a fine herringbone weave is neatly folded, and in front of it lies a comb with thin steel pins set in a row between two wooden handles. At back right, pale blue flowers stand in a glass jar."
 heroCaption: "Raw fleece, skeins of yarn, a folded herringbone wool cloth, a steel-pinned comb and pale blue flowers, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_23.html"
 brand:
   id: brand-zegna
   label: "Linked story · Brand"
