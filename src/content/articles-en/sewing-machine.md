@@ -8,6 +8,7 @@ authorRole: "Sewing and production editor"
 hero: ../../assets/articles/sewing-machine/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left stands a black antique sewing machine painted with gold scrollwork, its handwheel at the right end. In front lie a wooden spool of ochre thread, a brass thimble and a coiled tape measure. At right, a folded cream cloth shows a single line of stitches, and behind it a sunflower stands in a glass jar."
 heroCaption: "An antique sewing machine with gold scrollwork, a spool, a thimble, a tape measure, stitched cloth and a sunflower, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_24.html"
 semanticWrap: true
 topics:
   - Sewing machine

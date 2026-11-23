@@ -8,6 +8,7 @@ authorRole: "봉제 에디터"
 hero: ../../assets/articles/sewing-machine/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에 금빛 덩굴무늬가 그려진 검은 옛 재봉틀이 놓여 있고, 오른쪽 끝에 손잡이 바퀴가 달려 있다. 앞쪽에는 황토색 실이 감긴 나무 실패와 놋쇠 골무, 둥글게 말린 줄자가 있다. 오른쪽에는 한 줄로 땀이 박힌 크림색 천이 접혀 있고, 그 뒤 유리병에 해바라기 한 송이가 꽂혀 있다."
 heroCaption: "금빛 무늬의 옛 재봉틀과 실패, 골무, 줄자, 땀이 박힌 천과 해바라기를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_24.html"
 semanticWrap: true
 topics:
   - 재봉틀
