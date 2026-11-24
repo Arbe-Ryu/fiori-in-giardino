@@ -8,6 +8,7 @@ authorRole: "Brand editor"
 hero: ../../assets/articles/gucci/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. In the center stands a tan saddle-shaped leather bag with a curved bamboo handle, and at left lies a brown leather loafer with a brass horse-bit ornament. At right, purple irises stand in a glass jar, and in front lie a red and green leather band, a wooden-handled awl and a needle."
 heroCaption: "A bamboo-handled leather bag, a loafer with a horse-bit ornament, a striped band, leather scraps and an iris, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/5992.html"
 semanticWrap: true
 topics:
   - "Gucci"
