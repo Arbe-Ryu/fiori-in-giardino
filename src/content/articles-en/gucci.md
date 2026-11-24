@@ -6,7 +6,7 @@ summary: "How did a small leather shop in Florence become a house with revenue o
 author: "The editors"
 authorRole: "Brand editor"
 hero: ../../assets/articles/gucci/hero.png
-heroAlt: "A watercolor still life on white watercolor paper. In the center stands a tan saddle-shaped leather bag with a curved bamboo handle, and at left lies a brown leather loafer with a brass horse-bit ornament. At right, purple irises stand in a glass jar, and in front lie a red and green striped band, a coil of leather scraps, an awl and a needle."
+heroAlt: "A watercolor still life on white watercolor paper. In the center stands a tan saddle-shaped leather bag with a curved bamboo handle, and at left lies a brown leather loafer with a brass horse-bit ornament. At right, purple irises stand in a glass jar, and in front lie a red and green leather band, a wooden-handled awl and a needle."
 heroCaption: "A bamboo-handled leather bag, a loafer with a horse-bit ornament, a striped band, leather scraps and an iris, painted in watercolor."
 semanticWrap: true
 topics:
