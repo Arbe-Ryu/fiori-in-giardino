@@ -8,6 +8,7 @@ authorRole: "브랜드 에디터"
 hero: ../../assets/articles/gucci/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 가운데에 둥글게 휘어진 대나무 손잡이가 달린 황갈색 안장 모양 가죽 가방이 서 있고, 왼쪽에는 놋쇠 말 재갈 장식이 달린 갈색 가죽 로퍼가 놓여 있다. 오른쪽에는 유리병에 꽂힌 보라색 붓꽃이 있고, 앞쪽에는 빨강과 초록 가죽 띠, 나무 손잡이 송곳과 바늘이 놓여 있다."
 heroCaption: "대나무 손잡이 가죽 가방과 말 재갈 장식의 로퍼, 가죽 띠와 송곳, 붓꽃을 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/5992.html"
 semanticWrap: true
 topics:
   - "구찌"
