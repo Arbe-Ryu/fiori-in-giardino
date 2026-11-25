@@ -8,6 +8,7 @@ authorRole: "스타일 에디터"
 hero: ../../assets/articles/minimalism/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 옅은 베이지 물감이 번진 배경 앞, 왼쪽에는 노치드 라펠에 짙은 단추 하나가 달린 카멜색 울 코트가 금속 고리가 달린 밝은 나무 옷걸이에 걸려 있다. 오른쪽에는 접어 둔 흰 칼라 셔츠가 접힌 회색 니트 위에 놓여 있고, 맨 오른쪽의 물이 담긴 투명한 유리잔에는 긴 초록 잎과 함께 보라색 붓꽃 한 송이가 꽂혀 있다."
 heroCaption: "나무 옷걸이에 걸린 카멜색 코트, 접어 둔 흰 셔츠와 회색 니트, 유리잔의 붓꽃 한 송이를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_26.html"
 brand:
   id: brand-jil-sander
   label: "연결 기사 · 브랜드"
