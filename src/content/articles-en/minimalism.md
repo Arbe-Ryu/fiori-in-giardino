@@ -8,6 +8,7 @@ authorRole: "Style editor"
 hero: ../../assets/articles/minimalism/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. Against a soft beige wash, at left a camel wool coat with notched lapels and a single dark button hangs on a light wooden hanger with a metal hook. At right a folded white collared shirt rests on a folded grey knit, and at far right a single purple iris with long green leaves stands in a clear glass of water."
 heroCaption: "A camel coat on a wooden hanger, a folded white shirt and grey knit, and a single iris in a glass, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_26.html"
 brand:
   id: brand-jil-sander
   label: "Linked story · Brand"
