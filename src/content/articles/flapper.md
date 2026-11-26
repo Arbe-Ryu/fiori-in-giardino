@@ -8,6 +8,7 @@ authorRole: "복식사 에디터"
 hero: ../../assets/articles/flapper/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 밝은 나무 옷걸이에 소매 없는 샴페인빛 드레스가 걸려 있다. 목둘레와 낮은 허리선에 구슬 장식이 줄지어 있고, 그 아래로 여러 단의 술이 늘어진다. 가운데에는 긴 진주 목걸이 한 줄이 세로로 놓여 있고, 오른쪽 위에는 옅은 띠와 작은 리본을 단 빛바랜 장밋빛 클로슈 모자가, 오른쪽 아래에는 물이 담긴 투명한 유리 꽃병에 분홍 장미 한 송이가 꽂혀 있다."
 heroCaption: "나무 옷걸이에 걸린 구슬과 술 장식의 샴페인빛 드레스, 긴 진주 목걸이, 리본을 단 장밋빛 클로슈, 유리병의 분홍 장미를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_27.html"
 brand:
   id: brand-lanvin
   label: "연결 기사 · 브랜드"
