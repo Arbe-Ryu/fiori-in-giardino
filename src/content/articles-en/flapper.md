@@ -8,6 +8,7 @@ authorRole: "Dress history editor"
 hero: ../../assets/articles/flapper/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left a sleeveless champagne-colored dress hangs on a light wooden hanger, with rows of beading at the neckline and along a dropped waist and tiers of fringe falling below. In the middle lies a long single strand of pearls, at upper right a dusty-rose cloche hat with a pale band and a small bow, and at lower right a single pink rose stands in a clear glass vase of water."
 heroCaption: "A beaded and fringed champagne dress on a wooden hanger, a long strand of pearls, a rose-colored cloche with a bow and a pink rose in a glass vase, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_27.html"
 brand:
   id: brand-lanvin
   label: "Linked story · Brand"
