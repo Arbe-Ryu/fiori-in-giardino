@@ -8,6 +8,7 @@ authorRole: "Colour editor"
 hero: ../../assets/articles/red/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At lower left a crimson silk ribbon lies in loose waves. In the middle a pale grey ceramic bowl is filled with dried cochineal, small dark red-black grains. At right a single red tulip with green leaves leans across the picture, and behind it stands a green nopal cactus pad dotted with small spines."
 heroCaption: "A bowl of dried cochineal, a crimson silk ribbon, a red tulip and a nopal cactus pad, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_28.html"
 brand:
   id: brand-valentino
   label: "Linked story · Brand"

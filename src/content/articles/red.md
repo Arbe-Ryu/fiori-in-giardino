@@ -8,6 +8,7 @@ authorRole: "컬러 에디터"
 hero: ../../assets/articles/red/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽 아래에는 물결치듯 구불거리는 진홍빛 실크 리본이 놓여 있다. 가운데에는 옅은 회색빛 도자기 그릇에 검붉은 알갱이 같은 말린 코치닐이 가득 담겨 있다. 오른쪽에는 초록 잎을 단 빨간 튤립 한 송이가 비스듬히 서 있고, 그 뒤로 작은 가시가 점점이 박힌 초록 노팔 선인장 잎 하나가 세워져 있다."
 heroCaption: "말린 코치닐을 담은 그릇과 진홍빛 실크 리본, 빨간 튤립 한 송이와 노팔 선인장 잎을 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_28.html"
 brand:
   id: brand-valentino
   label: "연결 기사 · 브랜드"
