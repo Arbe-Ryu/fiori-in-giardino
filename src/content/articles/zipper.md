@@ -8,6 +8,7 @@ authorRole: "디테일 에디터"
 hero: ../../assets/articles/zipper/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 베이지색 천 테이프에 금빛 금속 이가 촘촘히 박힌 지퍼가 절반쯤 열린 채 놓여 있고, 가운데에 손잡이가 달린 슬라이더가 있으며 열린 쪽 두 테이프가 V자로 벌어져 있다. 가운데에는 옅은 파란색 데님 천이 접혀 말린 채 놓여 있고, 그 위쪽에 연한 실을 감은 나무 실패가 서 있다. 오른쪽에는 연보랏빛 난초 꽃 몇 송이가 달린 가지가 회녹색 잎과 함께 비스듬히 놓여 있다."
 heroCaption: "절반쯤 열린 금속 지퍼와 접힌 옅은 파란 데님, 나무 실패와 연보랏빛 난초 가지를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_29.html"
 brand:
   id: brand-schiaparelli
   label: "연결 기사 · 브랜드"

@@ -8,6 +8,7 @@ authorRole: "Detail editor"
 hero: ../../assets/articles/zipper/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left lies a half-open zipper with close-set gold-coloured metal teeth on beige fabric tape; a slider with a pull tab sits in the middle, and the two tapes of the open end spread apart in a V. In the centre a piece of pale blue denim lies folded and rolled, and above it stands a wooden spool wound with pale thread. At right a sprig of pale purple orchid flowers with grey-green leaves lies at an angle."
 heroCaption: "A half-open metal zipper, folded pale blue denim, a wooden spool and a sprig of pale purple orchids, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_29.html"
 brand:
   id: brand-schiaparelli
   label: "Linked story · Brand"
