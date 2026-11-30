@@ -8,6 +8,7 @@ authorRole: "Pattern editor"
 hero: ../../assets/articles/paper-pattern/hero.png
 heroAlt: "A soft, transparent watercolor still life on white textured paper. At left, pale beige tissue pattern pieces marked with dotted lines overlap, with a wooden-handled tracing wheel and pins with red and blue heads resting on them. In front a yellow tape measure curls in loops, and below the centre lie two pieces of tailor's chalk, one grey-blue and one white. At right a sunflower with green leaves lies on its side."
 heroCaption: "Tissue pattern pieces, a tracing wheel, a tape measure, pins, tailor's chalk and a sunflower, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post.html"
 semanticWrap: true
 topics:
   - Paper patterns

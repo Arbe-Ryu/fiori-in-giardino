@@ -8,6 +8,7 @@ authorRole: "패턴 에디터"
 hero: ../../assets/articles/paper-pattern/hero.png
 heroAlt: "흰 결이 있는 수채화 종이 위의 투명한 수채화 정물. 왼쪽에는 점선이 그려진 옅은 베이지색 얇은 종이 옷본 조각들이 겹쳐 펼쳐져 있고, 그 위에 나무 손잡이의 룰렛과 빨강·파랑 머리의 시침핀이 놓여 있다. 앞쪽에는 노란 줄자가 고리처럼 말려 있고, 가운데 아래에는 회청색과 흰색 초크 두 조각이 있다. 오른쪽에는 초록 잎이 달린 해바라기 한 송이가 비스듬히 누워 있다."
 heroCaption: "얇은 종이 옷본 조각과 룰렛, 줄자, 시침핀, 초크와 해바라기를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post.html"
 semanticWrap: true
 topics:
   - 옷본
