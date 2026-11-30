@@ -8,6 +8,7 @@ authorRole: "Materials editor"
 hero: ../../assets/articles/silk/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left lie a sprig of green mulberry leaves and four white and cream silkworm cocoons; in the centre a glossy cream skein of raw silk is coiled; at right a lustrous champagne-coloured satin cloth spreads in soft folds, with a sprig of pale blue flax flowers laid across it."
 heroCaption: "Silkworm cocoons, mulberry leaves, a cream skein of raw silk, champagne satin and pale blue flax flowers, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_30.html"
 brand:
   id: brand-ratti
   label: "Linked story · Brand"

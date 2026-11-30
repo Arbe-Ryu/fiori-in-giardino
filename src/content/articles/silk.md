@@ -8,6 +8,7 @@ authorRole: "소재 에디터"
 hero: ../../assets/articles/silk/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 초록 뽕잎이 달린 가지와 흰색·크림색 누에고치 네 개가 놓여 있고, 가운데에는 윤기 있는 크림색 생사 타래가 둥글게 감겨 있다. 오른쪽에는 광택이 도는 샴페인빛 새틴 천이 부드럽게 주름져 펼쳐져 있고, 그 위로 옅은 파란색 아마꽃 가지가 비스듬히 놓여 있다."
 heroCaption: "누에고치와 뽕잎, 크림색 생사 타래, 샴페인빛 새틴 천과 옅은 파란 아마꽃을 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/11/blog-post_30.html"
 brand:
   id: brand-ratti
   label: "연결 기사 · 브랜드"
