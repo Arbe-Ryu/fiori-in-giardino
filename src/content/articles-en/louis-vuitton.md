@@ -8,6 +8,7 @@ authorRole: "Brand editor"
 hero: ../../assets/articles/louis-vuitton/hero.png
 heroAlt: "A soft, transparent watercolor still life on white textured paper. In the centre an open, flat-topped travel trunk covered in plain pale grey canvas, with brass corners and clasps, tan wooden slats around the lid and body, and a leather handle at the side. Inside are crumpled white tissue paper and a neatly folded beige garment. A sprig of pink cosmos lies at the lower left, and pale pink and lilac washes bloom behind."
 heroCaption: "A flat-topped trunk in plain grey canvas, tissue paper, a folded garment and cosmos, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/lvmh-1987.html"
 semanticWrap: true
 topics:
   - "Louis Vuitton"

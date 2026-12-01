@@ -8,6 +8,7 @@ authorRole: "브랜드 에디터"
 hero: ../../assets/articles/louis-vuitton/hero.png
 heroAlt: "흰 결이 있는 수채화 종이 위의 투명한 수채화 정물. 가운데에 옅은 회색 캔버스를 씌운 평평한 여행 트렁크가 뚜껑을 연 채 놓여 있다. 모서리와 걸쇠는 놋쇠이고, 뚜껑과 몸통에는 황갈색 나무 살대가 둘러져 있으며 옆면에는 가죽 손잡이가 달려 있다. 안에는 구겨진 흰 박엽지와 곱게 접힌 베이지색 옷이 보인다. 왼쪽 아래에는 분홍 코스모스 한 가지가 누워 있고, 뒤로 옅은 분홍과 연보라 물감이 번져 있다."
 heroCaption: "무늬 없는 회색 캔버스의 평평한 트렁크와 박엽지, 접힌 옷, 코스모스를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/lvmh-1987.html"
 semanticWrap: true
 topics:
   - "루이 비통"
