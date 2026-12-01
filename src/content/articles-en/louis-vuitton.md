@@ -238,7 +238,7 @@ Only rarely has LVMH spoken of Louis Vuitton's size on its own. The 2022 results
 | 2023 | €42,169 million | €16,836 million | 39.9% | LVMH[8][7] |
 | 2024 | €41,060 million | €15,230 million | 37.1% | LVMH[8][7] |
 | 2025 | €37,770 million | €13,209 million | 35.0% | LVMH[21][7] |
-| 2026, January–September | €26,391 million | not reported for the quarter | – | LVMH[18] |
+| Jan–Sep 2026 | €26,391 million | not reported for the quarter | – | LVMH[18] |
 
 In 2025 Fashion & Leather Goods revenue fell 8% as reported and 5% on a constant scope and currency basis, while profit from recurring operations fell 13%, mainly because of currency movements. LVMH explains that 2024 had been boosted by tourist spending in Japan. The business group accounted for 47% of Group revenue of €80,807 million that year.[21][7]
 
