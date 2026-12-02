@@ -8,6 +8,7 @@ authorRole: "Style editor"
 hero: ../../assets/articles/elegance/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, a sleeveless black sheath dress is dressed on a cream dress form with a round gilt finial, a single strand of pearls at its neck. At right, a pair of long white gloves lies on a small white round table with three legs, and beside them a single pale violet iris on a long green stem rests at an angle."
 heroCaption: "A black sheath dress and a strand of pearls on a dress form, with long white gloves and a single iris on a small white table, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_03.html"
 brand:
   id: brand-givenchy
   label: "Linked story · Brand"

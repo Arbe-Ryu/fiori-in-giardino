@@ -8,6 +8,7 @@ authorRole: "스타일 에디터"
 hero: ../../assets/articles/elegance/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 둥근 금빛 손잡이 장식이 달린 크림색 드레스 폼에 소매 없는 검은 시스 드레스가 입혀져 있고, 목에는 진주 목걸이 한 줄이 걸려 있다. 오른쪽에는 다리가 셋인 작은 흰 원형 탁자 위에 긴 흰 장갑 한 켤레가 놓여 있고, 그 옆에 긴 초록 줄기의 연보라색 붓꽃 한 송이가 비스듬히 누워 있다."
 heroCaption: "드레스 폼에 입힌 검은 시스 드레스와 진주 목걸이, 작은 흰 탁자 위의 긴 흰 장갑과 붓꽃 한 송이를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_03.html"
 brand:
   id: brand-givenchy
   label: "연결 기사 · 브랜드"
