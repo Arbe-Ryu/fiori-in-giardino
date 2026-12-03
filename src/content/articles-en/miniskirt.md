@@ -8,6 +8,7 @@ authorRole: "Fashion history editor"
 hero: ../../assets/articles/miniskirt/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, a cream A-line skirt that appears to fall above the knee hangs from a light wooden hanger against the wall, a pale blue-grey shadow washed behind it. At right, a pair of white ankle boots with low heels stands on a small white table, and in front of them a single red rose on a long green stem lies at an angle beside a small bud."
 heroCaption: "A cream A-line miniskirt on a wooden hanger, with white ankle boots and a single red rose on a small white table, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_04.html"
 brand:
   id: brand-courreges
   label: "Linked story · Brand"
