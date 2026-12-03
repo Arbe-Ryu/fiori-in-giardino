@@ -8,6 +8,7 @@ authorRole: "복식사 에디터"
 hero: ../../assets/articles/miniskirt/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽 벽에는 밝은 나무 옷걸이에 무릎 위 길이로 보이는 크림색 A라인 치마가 걸려 있고, 그 뒤로 옅은 회청색 그림자가 번져 있다. 오른쪽에는 작은 흰 탁자 위에 낮은 굽의 흰 앵클부츠 한 켤레가 서 있고, 그 앞에 긴 초록 줄기의 붉은 장미 한 송이와 작은 꽃봉오리가 비스듬히 누워 있다."
 heroCaption: "나무 옷걸이에 걸린 크림색 A라인 미니스커트, 작은 흰 탁자 위의 흰 앵클부츠와 붉은 장미 한 송이를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_04.html"
 brand:
   id: brand-courreges
   label: "연결 기사 · 브랜드"
