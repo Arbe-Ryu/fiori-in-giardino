@@ -8,6 +8,7 @@ authorRole: "Colour editor"
 hero: ../../assets/articles/indigo/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, a length of deep indigo-blue cloth with a coarse weave is folded in layers and hangs against the corner of a small white table. On the table, a white bowl holds blue water with a skein of indigo yarn soaking in it. In front of it lie a sprig of green leaves set in pairs along the stem and a single orange tulip, at an angle, with a pale blue-grey shadow washed behind."
 heroCaption: "A folded length of indigo cloth, a skein of yarn soaking in blue water, a sprig of green leaves and a single orange tulip, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_05.html"
 brand:
   id: brand-levis
   label: "Linked story · Brand"

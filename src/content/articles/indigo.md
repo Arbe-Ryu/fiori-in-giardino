@@ -8,6 +8,7 @@ authorRole: "컬러 에디터"
 hero: ../../assets/articles/indigo/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 짙은 남색 천 한 장이 여러 겹으로 접혀 작은 흰 탁자 모서리에 기대어 늘어져 있고, 천의 결이 거칠게 보인다. 탁자 위에는 흰 사발에 푸른 물이 담겨 있고 그 안에 남색 실타래 하나가 잠겨 있다. 그 앞에는 초록 잎이 마주 달린 가지와 주황색 튤립 한 송이가 비스듬히 누워 있고, 뒤로는 옅은 회청색 그림자가 번져 있다."
 heroCaption: "접힌 남색 천과 푸른 물에 잠긴 실타래, 초록 잎 가지와 주황 튤립 한 송이를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_05.html"
 brand:
   id: brand-levis
   label: "연결 기사 · 브랜드"
