@@ -8,6 +8,7 @@ authorRole: "Detail editor"
 hero: ../../assets/articles/embroidery/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. Left of centre lies a round wooden embroidery hoop with a gold-coloured screw, holding taut white linen on which a purple orchid flower and two buds are worked in smooth satin stitch. A needle threaded with purple floss rests across the hoop. To the upper right a stem of pale purple orchids reaches out; below, four skeins of thread in purple, pink, golden yellow and grey-green lie in a row, and at lower right sit small gold-coloured scissors with a bird-shaped handle."
 heroCaption: "A round wooden hoop with an embroidered purple orchid, a threaded needle, four skeins of floss, gold scissors and an orchid stem, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_06.html"
 brand:
   id: brand-lesage
   label: "Linked story · Brand"

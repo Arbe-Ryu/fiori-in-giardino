@@ -8,6 +8,7 @@ authorRole: "디테일 에디터"
 hero: ../../assets/articles/embroidery/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽 가운데에 금빛 나사가 달린 둥근 나무 수틀이 놓여 있고, 팽팽하게 당긴 흰 리넨 위에 보라색 난초 한 송이와 꽃봉오리 두 개가 매끈한 새틴 스티치로 수놓여 있다. 수틀 위에는 보라색 실을 꿴 바늘 하나가 비스듬히 걸쳐 있다. 오른쪽 위로는 연보라 난초 꽃이 핀 가지가 뻗어 있고, 아래에는 보라, 분홍, 금빛 노랑, 회녹색 실타래 네 개가 나란히 놓여 있으며, 오른쪽 아래에는 새 모양 손잡이가 달린 작은 금빛 가위가 있다."
 heroCaption: "보라색 난초를 수놓은 둥근 나무 수틀과 실을 꿴 바늘, 네 가지 색 실타래와 금빛 가위, 난초 가지를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_06.html"
 brand:
   id: brand-lesage
   label: "연결 기사 · 브랜드"
