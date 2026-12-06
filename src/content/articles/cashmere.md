@@ -8,6 +8,7 @@ authorRole: "소재 에디터"
 hero: ../../assets/articles/cashmere/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에 크림색과 연한 낙타색이 도는 니트 스웨터 한 벌이 느슨하게 접혀 있고, 앞쪽으로 골지 짜임의 소맷부리가 보인다. 스웨터 아래에는 희고 옅은 회색의 보송한 섬유 뭉치가 몇 덩이 놓여 있다. 가운데에는 둥근 판에 가는 쇠 바늘이 촘촘히 박힌 나무 손잡이의 빗이 비스듬히 놓여 있고, 오른쪽 위에는 오트밀색 털실 타래 하나가 있다. 오른쪽 아래에는 파란 아마꽃이 핀 가지 하나가 누워 있다."
 heroCaption: "접은 크림색 니트 스웨터와 보송한 섬유 뭉치, 쇠 바늘이 박힌 나무 빗과 오트밀색 털실 타래, 파란 아마꽃 가지를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_07.html"
 brand:
   id: brand-loro-piana
   label: "연결 기사 · 브랜드"
