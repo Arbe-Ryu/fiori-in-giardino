@@ -8,6 +8,7 @@ authorRole: "Materials editor"
 hero: ../../assets/articles/cashmere/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left a cream knitted sweater with a hint of pale camel lies loosely folded, its ribbed cuff turned towards the viewer. Below it sit a few soft tufts of white and pale grey fibre. At centre lies a wooden-handled comb, its round pad set with close rows of fine metal pins, and at upper right rests a single skein of oatmeal yarn. At lower right a sprig of blue flax flowers lies on the paper."
 heroCaption: "A folded cream knit sweater, soft tufts of fibre, a wooden comb set with metal pins, a skein of oatmeal yarn and a sprig of blue flax, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_07.html"
 brand:
   id: brand-loro-piana
   label: "Linked story · Brand"
