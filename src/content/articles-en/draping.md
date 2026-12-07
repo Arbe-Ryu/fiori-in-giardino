@@ -8,6 +8,7 @@ authorRole: "Pattern editor"
 hero: ../../assets/articles/draping/hero.png
 heroAlt: "A watercolor still life on white textured watercolor paper. At centre stands a cream dress form with a brass finial, its body marked with black lines across the neck, bust, waist and hip and down the centre front and side. A single sheet of pale, unbleached beige cloth is pinned at the shoulder on the left of the picture and falls in long, soft folds below it. In front, at left, lie a round pincushion set with coloured pins and a pair of black-handled shears; at right, a yellow tape measure curls in loops beside a sunflower with green leaves."
 heroCaption: "A dress form marked with lines, a length of cloth pinned at the shoulder, a pincushion, shears, a tape measure and a sunflower, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_08.html"
 semanticWrap: true
 topics:
   - Draping
