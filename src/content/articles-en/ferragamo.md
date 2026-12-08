@@ -8,6 +8,7 @@ authorRole: "Brand editor"
 hero: ../../assets/articles/ferragamo/hero.png
 heroAlt: "A soft, transparent watercolor still life on white textured paper. On the left stands a single sandal with a tall wedge sole that looks like stacked cork, its beige suede straps crossing over the instep and a small buckle on the ankle strap. Behind it is a wooden shoe last; below, an awl with a wooden handle and a loop of brown thread. A rolled cloth tape measure lies in the middle, two pencil sketches of wedge sandals are spread at the lower right, and a glass jar of pink and white cosmos stands at the upper right."
 heroCaption: "A cork wedge sandal, a wooden last, an awl and thread, a tape measure, sandal sketches and cosmos, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/2011.html"
 semanticWrap: true
 topics:
   - "Ferragamo"
