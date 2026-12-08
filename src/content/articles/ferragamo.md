@@ -8,6 +8,7 @@ authorRole: "브랜드 에디터"
 hero: ../../assets/articles/ferragamo/hero.png
 heroAlt: "흰 결이 있는 수채화 종이 위의 투명한 수채화 정물. 왼쪽에 코르크를 겹겹이 쌓은 듯한 높은 웨지 굽 샌들 한 짝이 놓여 있고, 베이지색 스웨이드 끈이 발등에서 엇갈리며 발목 끈에는 작은 버클이 달려 있다. 그 뒤에는 나무 구두골이, 아래에는 나무 손잡이 송곳과 감긴 갈색 실이 있다. 가운데에는 말린 줄자가, 오른쪽 아래에는 웨지 샌들을 그린 연필 스케치 두 장이 펼쳐져 있고, 오른쪽 위 유리병에는 분홍과 흰 코스모스가 꽂혀 있다."
 heroCaption: "코르크 웨지 샌들과 나무 구두골, 송곳과 실, 줄자, 샌들 스케치, 코스모스를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/2011.html"
 semanticWrap: true
 topics:
   - "페라가모"
