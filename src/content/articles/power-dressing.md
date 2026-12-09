@@ -8,6 +8,7 @@ authorRole: "스타일 에디터"
 hero: ../../assets/articles/power-dressing/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 둥근 금빛 손잡이 장식이 달린 드레스 폼에 어깨가 넓고 각진 그레이지색 스커트 수트가 입혀져 있다. 라펠이 달린 재킷 안에는 크림색 톱이 보이고, 아래에는 무릎 길이의 곧은 펜슬 스커트가 있다. 드레스 폼 발치에는 갈색 가죽 서류 가방과 낮은 굽의 회갈색 펌프스 한 켤레가 놓여 있고, 오른쪽의 작은 흰 원형 탁자 위에는 물이 담긴 유리병에 연보라색 붓꽃 한 송이가 꽂혀 있다."
 heroCaption: "드레스 폼에 입힌 어깨 넓은 그레이지 스커트 수트와 가죽 서류 가방, 펌프스, 작은 흰 탁자 위 유리병의 붓꽃 한 송이를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/1980.html"
 brand:
   id: brand-giorgio-armani
   label: "연결 기사 · 브랜드"
