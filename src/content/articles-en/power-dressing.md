@@ -8,6 +8,7 @@ authorRole: "Style editor"
 hero: ../../assets/articles/power-dressing/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, a greige skirt suit with broad, squared shoulders is dressed on a dress form with a round gilt finial; a cream top shows inside the lapelled jacket, above a straight, knee-length pencil skirt. At the foot of the form sit a brown leather briefcase and a pair of low-heeled taupe-grey pumps, and at right a single pale violet iris stands in a glass of water on a small white round table."
 heroCaption: "A broad-shouldered greige skirt suit on a dress form, with a leather briefcase, pumps and a single iris in a glass on a small white table, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/1980.html"
 brand:
   id: brand-giorgio-armani
   label: "Linked story · Brand"
