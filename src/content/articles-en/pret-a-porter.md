@@ -8,6 +8,7 @@ authorRole: "Fashion history editor"
 hero: ../../assets/articles/pret-a-porter/hero.png
 heroAlt: "A watercolor on white watercolor paper. Four wooden hangers hang from a silver metal clothes rail, each garment carrying a small blank paper tag. From left: a short-sleeved yellow A-line dress, a beige coat tied with a belt, a navy double-breasted pea coat and a pale grey knit dress with fringed cuffs and hem. A tape measure is draped over the right end of the rail, and beside it a single pale pink rose stands in a glass of water on a small white wooden stool."
 heroCaption: "A clothes rail with a yellow dress, a beige coat, a navy pea coat and a grey knit dress, each with a blank paper tag, a tape measure and a single pale pink rose in a glass on a small white stool, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_11.html"
 brand:
   id: brand-saint-laurent
   label: "Linked story · Brand"
