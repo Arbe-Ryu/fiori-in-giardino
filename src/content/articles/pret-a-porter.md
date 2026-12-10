@@ -8,6 +8,7 @@ authorRole: "복식사 에디터"
 hero: ../../assets/articles/pret-a-porter/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 그림. 은색 금속 행거에 나무 옷걸이 네 개가 걸려 있고, 옷마다 아무것도 적히지 않은 작은 종이 태그가 달려 있다. 왼쪽부터 반소매의 노란 A라인 원피스, 허리끈을 묶은 베이지색 코트, 두 줄 단추의 남색 피코트, 소맷부리와 밑단에 술 장식이 있는 옅은 회색 니트 원피스다. 행거 오른쪽 끝에는 줄자가 걸쳐 있고, 그 옆 작은 흰 나무 스툴 위에는 물이 담긴 유리병에 연분홍 장미 한 송이가 꽂혀 있다."
 heroCaption: "빈 종이 태그를 단 노란 원피스와 베이지 코트, 남색 피코트, 회색 니트 원피스가 걸린 행거와 줄자, 작은 흰 스툴 위 유리병의 연분홍 장미 한 송이를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_11.html"
 brand:
   id: brand-saint-laurent
   label: "연결 기사 · 브랜드"
