@@ -8,6 +8,7 @@ authorRole: "컬러 에디터"
 hero: ../../assets/articles/camel/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽 벽에는 금속 옷걸이에 걸린 긴 카멜색 코트가 있다. 넓은 라펠과 두 줄 단추가 있고, 같은 천의 허리끈을 앞에서 묶었다. 가운데 바닥에는 카멜색 천이 세 겹으로 접혀 있고, 그 앞에 연한 황갈색 실타래와 놋쇠 골무가 놓여 있다. 오른쪽 작은 흰 나무 스툴 위에는 물이 담긴 유리병에 살구빛 주황 튤립 한 송이가 꽂혀 있다."
 heroCaption: "허리끈을 묶은 긴 카멜색 코트와 접어 둔 카멜색 천, 황갈색 실타래와 놋쇠 골무, 작은 흰 스툴 위 유리병의 살구빛 튤립 한 송이를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_12.html"
 brand:
   id: brand-max-mara
   label: "연결 기사 · 브랜드"
