@@ -8,6 +8,7 @@ authorRole: "Colour editor"
 hero: ../../assets/articles/camel/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. On the left a long camel-coloured coat hangs from a metal hanger, with wide lapels, a double row of buttons and a self belt tied at the front. In the middle a length of camel cloth lies folded in three, with a loose skein of pale tan yarn and a brass thimble in front of it. On the right a single apricot-orange tulip stands in a glass of water on a small white wooden stool."
 heroCaption: "A long belted camel coat, folded camel cloth, a skein of tan yarn, a brass thimble and a single apricot tulip in a glass on a small white stool, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_12.html"
 brand:
   id: brand-max-mara
   label: "Linked story · Brand"
