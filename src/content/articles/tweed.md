@@ -8,6 +8,7 @@ authorRole: "소재 에디터"
 hero: ../../assets/articles/tweed/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 이끼색과 갈색 실이 섞여 사선 무늬를 이룬 거친 트위드 한 장이 두 겹으로 접혀 있고, 가장자리에 올이 풀린 술이 보인다. 가운데에는 회녹색 실을 감은 실패가 들어 있는 나무 북이 비스듬히 놓여 있고, 그 앞에 녹슨 주홍빛 털실 타래 두 개와 헤더꽃 같은 보라색 털실 타래 두 개가 있다. 오른쪽에는 물이 담긴 작은 유리병에 파란 아마꽃 여러 줄기가 꽂혀 있다."
 heroCaption: "두 겹으로 접은 이끼색과 갈색의 트위드, 실패를 품은 나무 북, 녹슨 주홍빛과 보라색 털실 타래, 유리병에 꽂은 파란 아마꽃을 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_14.html"
 brand:
   id: brand-harris-tweed
   label: "연결 기사 · 브랜드"

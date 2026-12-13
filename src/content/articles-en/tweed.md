@@ -8,6 +8,7 @@ authorRole: "Materials editor"
 hero: ../../assets/articles/tweed/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. On the left a rough tweed, its moss-green and brown yarns mixed into a diagonal weave, lies folded in two layers, with frayed fringes at the edge. In the middle a wooden shuttle holding a bobbin wound with grey-green yarn lies at an angle, and in front of it sit two rust-coloured skeins of wool and two heather-purple skeins. On the right several stems of blue flax flowers stand in a small glass bottle of water."
 heroCaption: "A folded moss-and-brown tweed, a wooden shuttle with its bobbin, rust and heather-purple skeins of wool, and blue flax flowers in a glass bottle, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_14.html"
 brand:
   id: brand-harris-tweed
   label: "Linked story · Brand"
