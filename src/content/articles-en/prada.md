@@ -8,6 +8,7 @@ authorRole: "Brand editor"
 hero: ../../assets/articles/prada/hero.png
 heroAlt: "A soft, transparent watercolor still life on white textured paper. On the left stands a black backpack with zipped pockets, a faint diamond texture showing on its surface and no logo. Behind it sits a tan leather travel case with brass corner pieces and a leather handle. In front lie a small silver box with a scrolling pattern on its lid and a loosely folded black cloth; at the lower right is a handbag drawn only in pencil line, and at the upper right a glass vase holds pink and white cosmos."
 heroCaption: "A black nylon backpack, a leather travel case, a silver box, a folded black cloth, a handbag sketch and cosmos, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/1913-1913.html"
 semanticWrap: true
 topics:
   - "Prada"
