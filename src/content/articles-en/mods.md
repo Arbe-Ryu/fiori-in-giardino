@@ -8,6 +8,7 @@ authorRole: "Style editor"
 hero: ../../assets/articles/mods/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At centre, a pale grey-blue single-breasted jacket hangs on a wooden hanger, with notched lapels, a white pocket square and flap pockets. To the right lies a folded olive-green parka with a fur-trimmed hood, and in front of it a pair of brown leather lace-up ankle boots. Below the jacket is a folded white polo shirt; at lower left, a small silver spoon-shaped metal object; and at left, a single pale violet iris stands in a glass of water."
 heroCaption: "A grey-blue jacket on a hanger, a parka with a fur-trimmed hood, a white polo shirt, brown ankle boots and a single iris in a glass, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/1979.html"
 brand:
   id: brand-fred-perry
   label: "Linked story · Brand"
