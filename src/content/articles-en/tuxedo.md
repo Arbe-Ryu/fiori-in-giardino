@@ -8,6 +8,7 @@ authorRole: "Fashion history editor"
 hero: ../../assets/articles/tuxedo/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, a black single-breasted jacket hangs on a wooden hanger; its peaked lapels are faced in glossy satin, it fastens with a single button, and a breast pocket and side pockets are visible. Below the jacket lies a black bow tie, and at centre a white shirt with a finely pleated bib and black studs is folded. To its right stands a pair of glossy black lace-up shoes, and at far right a single red rose stands in a glass vase of water."
 heroCaption: "A black dinner jacket with satin lapels, a black bow tie, a pleated white shirt, black patent shoes and a single red rose in a glass, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_18.html"
 brand:
   id: brand-henry-poole
   label: "Linked story · Brand"

@@ -8,6 +8,7 @@ authorRole: "복식사 에디터"
 hero: ../../assets/articles/tuxedo/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 나무 옷걸이에 검은 싱글 재킷 한 벌이 걸려 있다. 끝이 위로 솟은 피크드 라펠은 광택 있는 공단으로 덮여 있고, 단추 하나로 여미며 가슴 주머니와 옆 주머니가 보인다. 재킷 아래에는 검은 보타이가 놓여 있고, 가운데에는 가슴판에 가는 주름이 잡히고 검은 단추가 달린 흰 셔츠가 개어져 있다. 그 오른쪽에는 광택 있는 검은 끈 구두 한 켤레가, 오른쪽 끝에는 물이 담긴 유리병에 붉은 장미 한 송이가 꽂혀 있다."
 heroCaption: "공단 라펠의 검은 디너 재킷과 검은 보타이, 주름 잡힌 흰 셔츠, 검은 에나멜 구두, 유리병의 붉은 장미 한 송이를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_18.html"
 brand:
   id: brand-henry-poole
   label: "연결 기사 · 브랜드"
