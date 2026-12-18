@@ -8,6 +8,7 @@ authorRole: "Colour editor"
 hero: ../../assets/articles/white/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, a crisp white cotton atelier shirt-coat hangs on a wooden hanger. At centre, a folded swatch of unbleached ecru linen lies beside a folded swatch of bleached white cotton, with a spool of white thread in front. At right, a single white tulip stands in a clear glass bottle of water on a small, pale wooden stool."
 heroCaption: "A white cotton atelier coat on a wooden hanger, folded swatches of ecru linen and white cotton beside a spool of white thread, and a single white tulip in a glass bottle on a small pale wooden stool, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_19.html"
 brand:
   id: brand-maison-margiela
   label: "Linked story · Brand"
