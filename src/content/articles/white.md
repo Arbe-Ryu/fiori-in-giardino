@@ -8,6 +8,7 @@ authorRole: "컬러 에디터"
 hero: ../../assets/articles/white/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 나무 옷걸이에 걸린 빳빳한 흰 면 아틀리에 셔츠 겸 작업 가운이 있다. 가운데에는 표백하지 않은 에크루 리넨 견본과 표백한 흰 면 견본이 나란히 접혀 있고, 그 앞에 흰 실타래가 놓여 있다. 오른쪽에는 작은 밝은 나무 스툴 위로, 물이 담긴 맑은 유리병에 흰 튤립 한 송이가 꽂혀 있다."
 heroCaption: "나무 옷걸이의 흰 면 아틀리에 가운과 나란히 접어 둔 에크루 리넨과 흰 면 견본, 흰 실타래, 작은 밝은 나무 스툴 위 유리병의 흰 튤립 한 송이를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_19.html"
 brand:
   id: brand-maison-margiela
   label: "연결 기사 · 브랜드"
