@@ -8,6 +8,7 @@ authorRole: "디테일 에디터"
 hero: ../../assets/articles/collar/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 빳빳하게 풀을 먹인 16세기식 흰 리넨 러프 칼라가 놓여 있고, 가운데에는 클래식한 흰 면 셔츠 칼라와 단추가 달린 깃 끝이 정갈하게 세워져 있다. 오른쪽에는 작은 흰 도자기 화병에 연한 보랏빛 오르키데아(난초) 한 송이가 꽂혀 있다."
 heroCaption: "풀 먹인 흰 리넨 러프 칼라와 클래식한 흰 면 셔츠 칼라, 그리고 작은 흰 도자기 화병의 연한 보랏빛 난초 한 송이를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/fiori-in-giardino.html"
 brand:
   id: brand-brooks-brothers
   label: "연결 기사 · 브랜드"

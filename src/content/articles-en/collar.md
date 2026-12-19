@@ -8,6 +8,7 @@ authorRole: "Detail editor"
 hero: ../../assets/articles/collar/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left lies a crisp starched white linen ruff collar in the 16th-century style; at centre stands a classic white cotton shirt collar with neat buttoned points; at right, a single pale lavender orchid rests in a small white porcelain vase."
 heroCaption: "A starched white linen ruff collar, a classic white cotton shirt collar, and a single pale lavender orchid in a small white porcelain vase, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/fiori-in-giardino.html"
 brand:
   id: brand-brooks-brothers
   label: "Linked story · Brand"
