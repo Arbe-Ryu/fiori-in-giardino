@@ -8,6 +8,7 @@ authorRole: "Textiles Editor"
 hero: ../../assets/articles/velvet/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, a fold of deep burgundy-crimson silk velvet catches pale sheen along its ridge and holds deep shadow in its hollow. At center, two slender metal weaving rods—one round and smooth, one square and grooved—lie beside a wooden shuttle wound with crimson silk thread and fine silver shears. At right, three delicate stems of pale blue flax flowers stand in a small clear glass bottle."
 heroCaption: "Deep burgundy silk velvet, two pile rods, a wooden shuttle wound with crimson silk, and blue flax blossoms in a glass bottle, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/fiori-in-giardino_01679529136.html"
 brand:
   id: brand-bevilacqua
   label: "Related Story · Brand"

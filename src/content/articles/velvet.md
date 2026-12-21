@@ -8,6 +8,7 @@ authorRole: "소재 에디터"
 hero: ../../assets/articles/velvet/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 깊은 버건디빛 실크 벨벳 한 장이 부드럽게 접혀 주름 능선마다 은은한 광택과 짙은 그늘을 드리우고 있다. 가운데에는 둥근 쇠 막대와 홈이 파인 네모난 쇠 막대 두 개가 붉은 실크 실을 감은 나무 북, 가느다란 은빛 재단 가위 곁에 놓여 있다. 오른쪽에는 작은 투명 유리병에 연한 파란색 아마꽃 세 줄기가 꽂혀 있다."
 heroCaption: "깊은 버건디빛 실크 벨벳과 두 종류의 파일 막대, 붉은 실크를 감은 나무 북, 유리병에 꽂은 파란 아마꽃을 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/fiori-in-giardino_01679529136.html"
 brand:
   id: brand-bevilacqua
   label: "연결 기사 · 브랜드"
