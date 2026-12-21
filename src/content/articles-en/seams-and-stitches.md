@@ -8,6 +8,7 @@ authorRole: "Sewing Editor"
 hero: ../../assets/articles/seams-and-stitches/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. A piece of indigo denim is crossed by a flat-felled seam with two parallel rows of stitching, and beside it an ivory cotton piece carries lockstitch and overlock stitches. Brass dressmaking shears, several spools of thread, and a steel bobbin lie nearby, with a yellow sunflower stem."
 heroCaption: "Indigo denim with a flat-felled seam, ivory cotton with lockstitch and overlock stitches, brass shears, thread spools, a steel bobbin, and a yellow sunflower, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/301-504.html"
 semanticWrap: true
 topics:
   - "Seams and Stitches"
