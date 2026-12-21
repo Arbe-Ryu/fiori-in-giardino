@@ -8,6 +8,7 @@ authorRole: "봉제 에디터"
 hero: ../../assets/articles/seams-and-stitches/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 인디고 데님 한 조각에는 두 줄 박음질이 나란히 보이는 쌈솔이 지나가고, 그 곁의 아이보리색 면 조각에는 본봉과 오버록 땀이 나 있다. 놋쇠 재단 가위와 실타래 몇 개, 쇠 보빈이 놓여 있고, 노란 해바라기 한 줄기가 함께 그려져 있다."
 heroCaption: "쌈솔이 지나가는 인디고 데님과 본봉·오버록 땀이 놓인 아이보리 면, 놋쇠 가위, 실타래, 쇠 보빈, 노란 해바라기를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/301-504.html"
 semanticWrap: true
 topics:
   - "솔기와 스티치"
