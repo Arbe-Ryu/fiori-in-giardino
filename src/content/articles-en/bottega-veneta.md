@@ -8,6 +8,7 @@ authorRole: "Brand editor"
 hero: ../../assets/articles/bottega-veneta/hero.png
 heroAlt: "A soft, transparent watercolor still life on white textured paper. On the left stands a dark brown tote bag woven in a diagonal leather pattern, with two long handles and no visible logo. In front, pieces of light brown leather and narrow leather strips are spread out, with a brass-handled awl and black scissors resting on them. At the front right sits a small light brown woven clutch with a tiny knot ornament at the center of its lid; behind it, in the middle distance, the facade of an Italian villa with pediments and columns is drawn in faint pencil line. At the right, a glass vase holds pink and white cosmos."
 heroCaption: "A woven leather tote, leather pieces, an awl and scissors, a small woven clutch, a villa sketch and cosmos, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_23.html"
 semanticWrap: true
 topics:
   - "Bottega Veneta"
