@@ -8,6 +8,7 @@ authorRole: "Style editor"
 hero: ../../assets/articles/punk-style/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, Scottish tartan wool in red and black with thin yellow lines is folded in several layers. Above and to the right lies the collar and upper shoulder of a black leather jacket, with two silver safety pins fastened through the lapels. Below the leather, a loosely knitted swatch of charcoal-grey mohair spreads out, and at right a single pale violet iris with a green stem lies diagonally across the mohair."
 heroCaption: "Folded red-and-black tartan wool, a black leather jacket collar fastened with two safety pins, a loosely knitted charcoal mohair swatch and a single iris, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/2013.html"
 brand:
   id: brand-vivienne-westwood
   label: "Linked story · Brand"

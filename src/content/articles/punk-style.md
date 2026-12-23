@@ -8,6 +8,7 @@ authorRole: "스타일 에디터"
 hero: ../../assets/articles/punk-style/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 빨강과 검정, 가는 노란 줄이 교차하는 스코틀랜드 타탄 울 천이 여러 겹 개어져 있다. 그 오른쪽 위에는 검은 가죽 재킷의 칼라와 어깨 윗부분이 놓여 있고, 칼라의 라펠에는 은빛 안전핀 두 개가 꽂혀 있다. 가죽 아래에는 성기게 뜬 숯빛 회색 모헤어 편물 조각이 펼쳐져 있고, 오른쪽에는 연보라색 붓꽃 한 송이와 초록 줄기가 모헤어 위에 비스듬히 놓여 있다."
 heroCaption: "개어 놓은 빨강·검정 타탄 울과 안전핀 두 개를 꽂은 검은 가죽 재킷 칼라, 성기게 뜬 숯빛 모헤어 편물, 붓꽃 한 송이를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/2013.html"
 brand:
   id: brand-vivienne-westwood
   label: "연결 기사 · 브랜드"
