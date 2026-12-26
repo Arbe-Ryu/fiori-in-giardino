@@ -8,6 +8,7 @@ authorRole: "디테일 에디터"
 hero: ../../assets/articles/buttons/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 작은 둥근 단추가 세로로 다섯 개 달린 흰 셔츠 앞섶이 접혀 있다. 가운데에는 구멍이 네 개인 옅은 보랏빛 자개 단추 네 개와 갈색 단추 하나, 짙은 갈색의 뿔 단추 하나, 실을 촘촘히 감은 둥근 단추가 흩어져 있고, 그 뒤에 흰 실을 감은 나무 실패와 가는 바늘이 놓여 있다. 오른쪽에는 푸른 꽃무늬가 있는 흰 도자기 화병에 연보라색 난초 한 송이가 꽂혀 있다."
 heroCaption: "작은 단추를 단 흰 셔츠 앞섶과 자개·뿔·실로 감싼 단추, 흰 실 실패와 바늘, 연보라색 난초 한 송이를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_27.html"
 brand:
   id: brand-mercier
   label: "연결 기사 · 브랜드"

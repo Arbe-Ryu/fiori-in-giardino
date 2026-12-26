@@ -8,6 +8,7 @@ authorRole: "Detail editor"
 hero: ../../assets/articles/buttons/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, the front of a white shirt with five small round buttons in a vertical row is folded. At centre, four pale violet mother-of-pearl buttons with four holes, a brown button, a dark brown horn button and a round button tightly wound with thread are scattered, with a wooden spool of white thread and a fine needle behind them. At right, a white porcelain vase with a blue floral pattern holds a single pale lavender orchid."
 heroCaption: "The front of a white shirt with small buttons, mother-of-pearl, horn and thread-wound buttons, a spool of white thread with a needle, and a single pale lavender orchid, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_27.html"
 brand:
   id: brand-mercier
   label: "Linked story · Brand"
