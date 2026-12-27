@@ -8,6 +8,7 @@ authorRole: "소재 에디터"
 hero: ../../assets/articles/rayon/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 크림색 나무 펄프 시트가 여러 장 쌓여 있고, 가운데에는 상아색 레이온 실타래 두 개가 놓여 있다. 그 오른쪽에는 옅은 황금빛 끈끈한 액체가 담긴 유리 비커가 있고, 비커 앞에는 작은 구멍이 촘촘히 뚫린 둥근 금속 원판이 놓여 있다. 오른쪽 끝에는 물이 담긴 유리병에 옅은 파란색 아마꽃 몇 송이가 꽂혀 있다."
 heroCaption: "크림색 나무 펄프 시트와 상아색 레이온 실타래 두 개, 옅은 황금빛 액체가 담긴 유리 비커와 구멍이 뚫린 둥근 금속 방사구, 옅은 파란색 아마꽃을 꽂은 유리병을 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_28.html"
 brand:
   id: brand-lenzing
   label: "연결 기사 · 브랜드"
