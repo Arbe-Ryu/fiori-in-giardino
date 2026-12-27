@@ -8,6 +8,7 @@ authorRole: "Materials editor"
 hero: ../../assets/articles/rayon/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, several cream-colored wood-pulp sheets are stacked, and at centre lie two skeins of ivory rayon yarn. To their right stands a glass beaker of pale golden, viscous liquid, with a small round metal disc pierced with many tiny holes in front of it. At the far right, a glass bottle of water holds a few pale blue flax flowers."
 heroCaption: "Stacked cream wood-pulp sheets, two skeins of ivory rayon yarn, a glass beaker of pale golden liquid with a small perforated metal spinneret disc, and a glass bottle of pale blue flax flowers, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_28.html"
 brand:
   id: brand-lenzing
   label: "Linked story · Brand"
