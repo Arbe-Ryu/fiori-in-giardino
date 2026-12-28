@@ -8,6 +8,7 @@ authorRole: "패턴 에디터"
 hero: ../../assets/articles/pattern-grading/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 가운데에는 마닐라색 판지로 된 앞판 패턴 한 장이 있고, 가장자리를 따라 박음질처럼 보이는 이중 윤곽선이 둘러져 있으며, 모서리와 곡선이 꺾이는 곳마다 작은 점이 찍혀 있다. 왼쪽에는 격자가 그려진 투명 자와 둥글게 말린 크림색 줄자가 있고, 왼쪽 위에는 놋쇠 고리에 판지 패턴 몇 장이 걸려 있다. 오른쪽에는 깎은 연필과 나무 손잡이 송곳, 초록 잎이 달린 노란 해바라기 한 송이가 놓여 있다."
 heroCaption: "박음질 같은 이중 윤곽선이 둘러진 마닐라색 앞판 패턴 한 장과 격자가 그려진 투명 자, 말린 줄자, 놋쇠 고리에 걸린 판지 패턴, 연필과 송곳, 해바라기 한 송이를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_29.html"
 semanticWrap: true
 topics:
   - "패턴 그레이딩"
