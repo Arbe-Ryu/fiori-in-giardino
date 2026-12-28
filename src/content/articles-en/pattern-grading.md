@@ -8,6 +8,7 @@ authorRole: "Pattern Editor"
 hero: ../../assets/articles/pattern-grading/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. In the centre is a single front bodice pattern piece of manila card, edged with a double outline that looks like stitching, with a small dot at each corner and at each point where the curve turns. On the left lie a clear ruler with a printed grid and a loosely curled cream tape measure, and at the top left a few card pattern pieces hang from a brass hook. On the right are a sharpened pencil, a wooden-handled awl, and a single yellow sunflower with green leaves."
 heroCaption: "A single manila front bodice pattern edged with a double stitched-looking outline, a clear grid ruler, a curled tape measure, card pattern pieces on a brass hook, a pencil and an awl, and a sunflower, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_29.html"
 semanticWrap: true
 topics:
   - "Pattern Grading"
