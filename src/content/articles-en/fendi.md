@@ -8,6 +8,7 @@ authorRole: "Brand Editor"
 hero: ../../assets/articles/fendi/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. In the center, a caramel-brown leather shoulder bag with a gold clasp rests on a cream and light-brown fur stole. On the left, a wooden-handled awl, two sewing needles and brown thread lie on pieces of tan leather; on the right are a white marble column capital and a glass jar holding pink and white cosmos."
 heroCaption: "A watercolor of a caramel-brown leather shoulder bag on cream and light-brown fur, with leatherworking tools, a white marble column capital and cosmos flowers in a glass jar."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_30.html"
 semanticWrap: true
 topics:
   - "Fendi"

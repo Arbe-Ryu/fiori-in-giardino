@@ -8,6 +8,7 @@ authorRole: "브랜드 에디터"
 hero: ../../assets/articles/fendi/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 가운데에는 금색 잠금장치가 달린 캐러멜색 가죽 숄더백이 크림색과 연갈색 모피 숄 위에 놓여 있다. 왼쪽에는 황갈색 가죽 조각 위에 나무 손잡이 송곳과 바느질 바늘 두 개, 갈색 실이 있고, 오른쪽에는 흰 대리석 기둥머리와 분홍·흰 코스모스를 꽂은 유리병이 있다."
 heroCaption: "크림색과 연갈색 모피 위의 캐러멜색 가죽 숄더백, 가죽 공예 도구, 흰 대리석 기둥머리, 유리병에 꽂은 코스모스를 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_30.html"
 semanticWrap: true
 topics:
   - "펜디"
