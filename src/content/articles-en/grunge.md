@@ -8,6 +8,7 @@ authorRole: "Style editor"
 hero: ../../assets/articles/grunge/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At upper left, a red, black and mustard plaid flannel shirt is spread out, with a pale floral slip dress on thin straps lying in front of it. At lower left is a piece of faded denim with frayed edges. On the right are a pair of worn black lace-up combat boots, a slouchy grey knit beanie and a small glass jar of purple irises."
 heroCaption: "A red, black and mustard plaid flannel shirt, a pale floral slip dress, worn black combat boots, a grey knit beanie, frayed denim and a small glass jar of purple irises, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_31.html"
 brand:
   id: brand-marc-jacobs
   label: "Linked story · Brand"
