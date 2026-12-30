@@ -8,6 +8,7 @@ authorRole: "스타일 에디터"
 hero: ../../assets/articles/grunge/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽 위에는 빨강·검정·머스터드색 체크무늬 플란넬 셔츠가 펼쳐져 있고, 그 앞에 가는 어깨끈이 달린 연한 꽃무늬 슬립 드레스가 놓여 있다. 왼쪽 아래에는 올이 풀린 빛바랜 데님 조각이 있고, 오른쪽에는 닳은 검은색 끈 전투화 한 켤레와 늘어진 회색 니트 비니, 보라색 붓꽃을 꽂은 작은 유리병이 있다."
 heroCaption: "빨강·검정·머스터드색 체크 플란넬 셔츠, 연한 꽃무늬 슬립 드레스, 닳은 검은 전투화, 회색 니트 비니, 올 풀린 데님, 보라색 붓꽃을 꽂은 작은 유리병을 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2026/12/blog-post_31.html"
 brand:
   id: brand-marc-jacobs
   label: "연결 기사 · 브랜드"
