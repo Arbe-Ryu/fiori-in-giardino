@@ -6,7 +6,7 @@ heroAlt: "A watercolor still life on white watercolor paper. At upper left, a gr
 heroCaption: "A green-and-white chain-link print wrap dress on a wooden hanger, a sketchbook with a wrap-dress drawing and a pencil, fabric swatches, gold hoop earrings and a glass vase of red roses, painted in watercolor."
 sources:
   - title: "Lor, N. (2025). Diane von Fürstenberg, un imprimé pour la liberté. Musée Mode & Dentelle, Brussels / ICOM Costume Committee."
-    url: "Diane von Fürstenberg, un imprimé pour la liberté"
+    url: "https://costume.mini.icom.museum/wp-content/uploads/sites/10/2025/01/Lor_article_VF.pdf"
     note: "Birth and education in Brussels and beyond, Angelo Ferretti's factory in Como, pattern T72 and publicity from September 1973, sources of her prints, \"Woman Before Fashion\""
   - title: "Moore, B. (2005, November 25). The wrap artist. Los Angeles Times."
     url: "https://www.latimes.com/archives/la-xpm-2005-nov-25-et-diane25-story.html"

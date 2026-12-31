@@ -6,7 +6,7 @@ heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽 위에는 초록�
 heroCaption: "나무 옷걸이에 걸린 초록·흰색 사슬 무늬 랩 드레스, 랩 드레스를 그린 스케치북과 연필, 원단 견본, 금색 후프 귀걸이, 빨간 장미를 꽂은 유리 화병을 수채화로 그렸다."
 sources:
   - title: "Lor, N. (2025). Diane von Fürstenberg, un imprimé pour la liberté. Musée Mode & Dentelle, Brussels / ICOM Costume Committee."
-    url: "Diane von Fürstenberg, un imprimé pour la liberté"
+    url: "https://costume.mini.icom.museum/wp-content/uploads/sites/10/2025/01/Lor_article_VF.pdf"
     note: "브뤼셀 출생과 학업, 코모의 앙젤로 페레티 공장, 패턴 T72와 1973년 9월의 홍보, 프린트의 영감, 「Woman Before Fashion」"
   - title: "Moore, B. (2005, November 25). The wrap artist. Los Angeles Times."
     url: "https://www.latimes.com/archives/la-xpm-2005-nov-25-et-diane25-story.html"

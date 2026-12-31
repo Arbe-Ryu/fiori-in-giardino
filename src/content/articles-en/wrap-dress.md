@@ -56,7 +56,7 @@ sources:
     url: "https://fashionhistory.fitnyc.edu/1940-1949/"
     note: "American ready-to-wear during the war, McCardell's Popover and its description as a denim wrap-front dress"
   - title: "Lor, N. (2025). Diane von Fürstenberg, un imprimé pour la liberté. Musée Mode & Dentelle, Brussels / ICOM Costume Committee."
-    url: "Diane von Fürstenberg, un imprimé pour la liberté"
+    url: "https://costume.mini.icom.museum/wp-content/uploads/sites/10/2025/01/Lor_article_VF.pdf"
     note: "Birth and education in Brussels and beyond, Angelo Ferretti's factory in Como, pattern T72 and publicity from September 1973, sources of her prints, \"Woman Before Fashion\""
   - title: "Diane von Furstenberg (official site). WRAP50."
     url: "https://hk.dvf.com/pages/wrap50"
