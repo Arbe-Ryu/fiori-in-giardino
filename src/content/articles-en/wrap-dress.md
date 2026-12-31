@@ -8,6 +8,7 @@ authorRole: "Fashion History Editor"
 hero: ../../assets/articles/wrap-dress/hero.png
 heroAlt: "A watercolor still life on white watercolor paper. At left, a cream wrap dress with short sleeves and a tied sash is laid out, scattered with a small blue and teal floral and geometric print. At top center is a small glass vase of pink garden roses, and at right a folded indigo denim wrap-front dress. Below lie a loosely coiled cloth measuring tape and a pair of tailor's scissors."
 heroCaption: "A cream printed jersey wrap dress with its sash tied, a folded indigo denim wrap-front dress, a measuring tape, tailor's scissors and a glass vase of pink roses, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2027/01/blog-post.html"
 brand:
   id: brand-diane-von-furstenberg
   label: "Linked story · Brand"
