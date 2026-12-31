@@ -8,6 +8,7 @@ authorRole: "복식사 에디터"
 hero: ../../assets/articles/wrap-dress/hero.png
 heroAlt: "흰 수채화 종이 위의 수채화 정물. 왼쪽에는 짧은 소매에 허리끈을 묶은 크림색 랩 드레스가 펼쳐져 있고, 작은 파랑·청록색 꽃무늬와 기하학 무늬가 흩어져 있다. 가운데 위에는 분홍 정원 장미를 꽂은 작은 유리 화병이 있고, 오른쪽에는 앞섶이 겹친 인디고 데님 랩 원피스가 접혀 있다. 아래에는 둥글게 풀린 천 줄자와 재단 가위가 놓여 있다."
 heroCaption: "허리끈을 묶은 크림색 프린트 저지 랩 드레스, 접어 둔 인디고 데님 랩 원피스, 줄자와 재단 가위, 분홍 장미를 꽂은 유리 화병을 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2027/01/blog-post.html"
 brand:
   id: brand-diane-von-furstenberg
   label: "연결 기사 · 브랜드"
