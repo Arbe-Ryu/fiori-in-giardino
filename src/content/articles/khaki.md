@@ -8,6 +8,7 @@ authorRole: "컬러 에디터"
 hero: ../../assets/articles/khaki/hero.png
 heroAlt: "흰 수채화 종이에 겹쳐 놓은 종이 위의 수채화 정물. 왼쪽에는 카키색 면 능직 바지가 접혀 있고, 가운데에는 놋쇠 단추가 달린 군복풍의 카키색 드릴 재킷이 놓여 있다. 앞쪽에는 황토색 염료를 담은 작은 질그릇 사발과 실이 감긴 나무 실패, 마른 풀이 있고, 오른쪽에는 연노란 튤립과 마른 풀을 꽂은 작은 유리 화병이 있다."
 heroCaption: "종이 위에 놓인 카키색 면 능직 바지와 놋쇠 단추의 카키색 드릴 재킷, 황토색 염료를 담은 질그릇 사발, 나무 실패, 마른 풀, 연노란 튤립을 꽂은 유리 화병을 수채화로 그렸다."
+blogUrl: "https://fioriingiardino.blogspot.com/2027/01/blog-post_02.html"
 brand:
   id: brand-dockers
   label: "연결 기사 · 브랜드"
