@@ -8,6 +8,7 @@ authorRole: "Colour editor"
 hero: ../../assets/articles/khaki/hero.png
 heroAlt: "A watercolor still life on sheets of paper laid over white watercolor paper. At left, a pair of khaki cotton twill trousers is folded, and in the centre lies a khaki drill military-style jacket with brass buttons. In front are a small earthenware bowl of ochre dye, a wooden spool of thread and dried grass, and at right a small glass vase holds pale yellow tulips and dried grasses."
 heroCaption: "Khaki cotton twill trousers and a khaki drill jacket with brass buttons laid on paper, with an earthenware bowl of ochre dye, a wooden spool of thread, dried grasses and a glass vase of pale yellow tulips, painted in watercolor."
+blogUrl: "https://fioriingiardino.blogspot.com/2027/01/blog-post_02.html"
 brand:
   id: brand-dockers
   label: "Linked story · Brand"
